@@ -3,4 +3,6 @@
 credential
 hako-**
 hako/template/jsons/name.json
+hako/tool/**.json
+hako/tool/**.txt
 tour
