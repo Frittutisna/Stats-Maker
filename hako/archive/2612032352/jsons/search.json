@@ -802,73 +802,6 @@
         "start_sample": 50
     },
     {
-        "romaji": "Anju to Zushioumaru",
-        "english": "The Littlest Warrior",
-        "song": "Anju to Zushioumaru",
-        "artist_raw": "Coro Stella Gasshou-dan",
-        "artist_arr": [
-            "Coro Stella Gasshou-dan"
-        ],
-        "composer": "Chuuji Kinoshita",
-        "arranger": "Chuuji Kinoshita",
-        "type": "Opening 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=3527",
-        "anime_type": "Movie",
-        "vintage": "Summer 1961",
-        "genres_raw": [
-            "Fantasy"
-        ],
-        "tags_raw": [
-            "Historical",
-            "Tragedy",
-            "Coming of Age",
-            "Time Skip",
-            "Mythology",
-            "Slavery",
-            "Archery",
-            "Musical Theater",
-            "Animals"
-        ],
-        "difficulty": "20.27",
-        "video_url": "https://naedist.animemusicquiz.com/npuy0p.mp3",
-        "guessers_flat": [
-            "asdf",
-            "YoshiApelao",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: asdf (3.84)",
-            "Team musteflott: musteflott (6.41), YoshiApelao (4.13)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "asdf"
-        ],
-        "correct_teams_flat": [
-            4,
-            7,
-            7
-        ],
-        "alts": [],
-        "start_sample": 50
-    },
-    {
         "romaji": "Aozora Shoujo-tai",
         "english": "801 T.T.S. Airbats",
         "song": "Taiyou ga Atatameta Kimochi",
@@ -1197,6 +1130,75 @@
         ],
         "alts": [],
         "start_sample": 67
+    },
+    {
+        "romaji": "Aria the Crepuscolo",
+        "english": "Aria the Crepuscolo",
+        "song": "Coccoro",
+        "artist_raw": "Eri Kawai & Ryou Hirohashi",
+        "artist_arr": [
+            "Eri Kawai & Ryou Hirohashi"
+        ],
+        "composer": "Mina Kubota",
+        "arranger": "Mina Kubota",
+        "type": "Insert",
+        "chanting": "Yes",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=24066",
+        "anime_type": "Movie",
+        "vintage": "Winter 2021",
+        "genres_raw": [
+            "Fantasy",
+            "Sci-Fi",
+            "Slice of Life"
+        ],
+        "tags_raw": [
+            "Space",
+            "Iyashikei",
+            "Work",
+            "Foreign",
+            "Tanned Skin"
+        ],
+        "difficulty": "27.21",
+        "video_url": "https://eudist.animemusicquiz.com/8pbyti.mp3",
+        "guessers_flat": [
+            "asdf",
+            "ShiinaMahiru",
+            "Altina"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: asdf (3.50)",
+            "Team Mami: ShiinaMahiru (12.97), Altina (9.59)"
+        ],
+        "listers_flat": [
+            "asdf"
+        ],
+        "listers_hover": [
+            "Team ArisuTachibana: asdf",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [
+            "asdf"
+        ],
+        "correct_teams_flat": [
+            4,
+            8,
+            8
+        ],
+        "alts": [
+            "Aria the Natural"
+        ],
+        "start_sample": 13
     },
     {
         "romaji": "Armitage III",
@@ -2134,6 +2136,77 @@
         "start_sample": 20
     },
     {
+        "romaji": "Binan Koukou Chikyuu Bouei-bu Love! Love!",
+        "english": "Cute High Earth Defense Club Love! Love!",
+        "song": "Futten Toppa☆LOVE IS POWER☆",
+        "artist_raw": "Chikyuu Bouei-bu",
+        "artist_arr": [
+            "Chikyuu Bouei-bu"
+        ],
+        "composer": "eba",
+        "arranger": "eba",
+        "type": "Opening 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=18235",
+        "anime_type": "TV",
+        "vintage": "Summer 2016",
+        "genres_raw": [
+            "Comedy",
+            "Mahou Shoujo",
+            "Slice of Life"
+        ],
+        "tags_raw": [
+            "Magic",
+            "Parody",
+            "Super Power",
+            "School Club",
+            "Henshin",
+            "Idol",
+            "Aliens",
+            "Episodic",
+            "Urban Fantasy",
+            "Twins",
+            "Urban",
+            "Cute Boys Doing Cute Things"
+        ],
+        "difficulty": "24.42",
+        "video_url": "https://eudist.animemusicquiz.com/k9dn83.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "mitsorubi"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: Orfey (19.77), mitsorubi (15.65)",
+            "Team Mami: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [
+            "mitsorubi",
+            "orfey"
+        ],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            4
+        ],
+        "alts": [],
+        "start_sample": 56
+    },
+    {
         "romaji": "Binbougami ga!",
         "english": "Good Luck Girl!",
         "song": "Service-kai no Uta",
@@ -2198,6 +2271,56 @@
         ],
         "alts": [],
         "start_sample": 15
+    },
+    {
+        "romaji": "Biriken Nandemo Shoukai",
+        "english": "Biriken Nandemo Shoukai",
+        "song": "DREAM OF YOU",
+        "artist_raw": "Mitsuko Horie",
+        "artist_arr": [
+            "Mitsuko Horie"
+        ],
+        "composer": "Tsunehiro Izumi",
+        "arranger": "Ryou Kawakami",
+        "type": "Insert",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=2283",
+        "anime_type": "TV",
+        "vintage": "Spring 1989",
+        "genres_raw": [
+            "Comedy"
+        ],
+        "tags_raw": [
+            "Kids",
+            "Animals"
+        ],
+        "difficulty": "26.52",
+        "video_url": "https://eudist.animemusicquiz.com/s6vzc4.mp3",
+        "guessers_flat": [],
+        "guessers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [],
+        "alts": [],
+        "start_sample": 18
     },
     {
         "romaji": "Bishoujo Senshi Sailor Moon R",
@@ -2314,80 +2437,6 @@
         ],
         "difficulty": "29.79",
         "video_url": "https://eudist.animemusicquiz.com/2o4hky.mp3",
-        "guessers_flat": [
-            "asdf",
-            "YoshiApelao",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: asdf (6.94)",
-            "Team musteflott: musteflott (5.53), YoshiApelao (3.60)"
-        ],
-        "listers_flat": [
-            "YoshiApelao"
-        ],
-        "listers_hover": [
-            "Team musteflott: YoshiApelao",
-            "Team ArisuTachibana: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "asdf"
-        ],
-        "correct_teams_flat": [
-            4,
-            7,
-            7
-        ],
-        "alts": [],
-        "start_sample": 58
-    },
-    {
-        "romaji": "Bishounen Tanteidan",
-        "english": "Pretty Boy Detective Club",
-        "song": "Beautiful Reasoning",
-        "artist_raw": "Bishounen Tanteidan",
-        "artist_arr": [
-            "Bishounen Tanteidan"
-        ],
-        "composer": "Masatomo Ota",
-        "arranger": "Masatomo Ota",
-        "type": "Ending 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=23985",
-        "anime_type": "TV",
-        "vintage": "Spring 2021",
-        "genres_raw": [
-            "Comedy",
-            "Mystery",
-            "Sci-Fi"
-        ],
-        "tags_raw": [
-            "School Club",
-            "Coming of Age",
-            "Male Harem",
-            "Meta",
-            "Crossdressing",
-            "Episodic",
-            "Philosophy",
-            "Primarily Child Cast",
-            "Conspiracy",
-            "Detective",
-            "Cute Boys Doing Cute Things",
-            "Femboy"
-        ],
-        "difficulty": "29.79",
-        "video_url": "https://naedist.animemusicquiz.com/2o4hky.mp3",
         "guessers_flat": [
             "asdf",
             "YoshiApelao",
@@ -2662,6 +2711,101 @@
         "correct_teams_flat": [],
         "alts": [],
         "start_sample": 11
+    },
+    {
+        "romaji": "Black★★Rock Shooter: Dawn Fall",
+        "english": "Black★★Rock Shooter: Dawn Fall",
+        "song": "EMPRESS",
+        "artist_raw": "Cassie Wei",
+        "artist_arr": [
+            "Cassie Wei"
+        ],
+        "composer": "Yasunori Nishiki",
+        "arranger": "Yasunori Nishiki",
+        "type": "Insert",
+        "chanting": "Yes",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=24731",
+        "anime_type": "TV",
+        "vintage": "Spring 2022",
+        "genres_raw": [
+            "Action",
+            "Sci-Fi"
+        ],
+        "tags_raw": [
+            "Military",
+            "Tragedy",
+            "Full CGI",
+            "CGI",
+            "Post-Apocalyptic",
+            "Nudity",
+            "Cyberpunk",
+            "Primarily Adult Cast",
+            "War",
+            "Alternate Universe",
+            "Time Skip",
+            "Guns",
+            "Yandere",
+            "Motorcycles",
+            "Tanks",
+            "Robots",
+            "Foreign",
+            "Amnesia",
+            "Reincarnation",
+            "Ships",
+            "Environmental",
+            "Philosophy",
+            "LGBTQ+ Themes",
+            "Artificial Intelligence",
+            "Dissociative Identities",
+            "Cult",
+            "Cyborg",
+            "Orphan",
+            "Desert",
+            "Coastal",
+            "Estranged Family",
+            "Vocal Synth"
+        ],
+        "difficulty": "37.30",
+        "video_url": "https://eudist.animemusicquiz.com/97vdmk.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "zokie",
+            "ShiinaMahiru",
+            "ArisuTachibana",
+            "mitsorubi",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (17.68), Orfey (18.04), mitsorubi (16.60)",
+            "Team Mami: Mami (17.00), ShiinaMahiru (14.74), zokie (17.32)"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            8,
+            8,
+            4,
+            4,
+            8
+        ],
+        "alts": [],
+        "start_sample": 60
     },
     {
         "romaji": "Blade Runner: Black Out 2022",
@@ -2973,6 +3117,77 @@
         ],
         "alts": [],
         "start_sample": 0
+    },
+    {
+        "romaji": "Boushoku no Berserk",
+        "english": "Berserk of Gluttony",
+        "song": "Ao no Genseki",
+        "artist_raw": "EverdreaM",
+        "artist_arr": [
+            "EverdreaM"
+        ],
+        "composer": "ROCK★PANDA",
+        "arranger": "ROCK★PANDA",
+        "type": "Ending 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=26508",
+        "anime_type": "TV",
+        "vintage": "Fall 2023",
+        "genres_raw": [
+            "Action",
+            "Adventure",
+            "Drama",
+            "Fantasy",
+            "Romance"
+        ],
+        "tags_raw": [
+            "Magic",
+            "Swordplay",
+            "Bullying",
+            "Revenge",
+            "Lost Civilization",
+            "Travel",
+            "Class Struggle"
+        ],
+        "difficulty": "24.38",
+        "video_url": "https://eudist.animemusicquiz.com/d2oa31.mp3",
+        "guessers_flat": [
+            "ShiinaMahiru",
+            "ArisuTachibana",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (4.91)",
+            "Team Mami: Mami (13.88), ShiinaMahiru (15.89)"
+        ],
+        "listers_flat": [
+            "Mami"
+        ],
+        "listers_hover": [
+            "Team Mami: Mami",
+            "Team ArisuTachibana: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [
+            "arisutachibana"
+        ],
+        "correct_teams_flat": [
+            8,
+            4,
+            8
+        ],
+        "alts": [],
+        "start_sample": 27
     },
     {
         "romaji": "Brave Beats",
@@ -3360,8 +3575,8 @@
             "zist"
         ],
         "lives_taken_flat": [
-            "arronchu",
             "spartric",
+            "arronchu",
             "zist"
         ],
         "lives_saved_flat": [],
@@ -3866,6 +4081,89 @@
         "start_sample": 43
     },
     {
+        "romaji": "Chiikawa",
+        "english": "Chiikawa",
+        "song": "Hitorigotsu",
+        "artist_raw": "Makoto Tanaka",
+        "artist_arr": [
+            "Makoto Tanaka"
+        ],
+        "composer": "Shugo Tokumaru",
+        "arranger": "Shugo Tokumaru",
+        "type": "Ending 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=24912",
+        "anime_type": "TV",
+        "vintage": "Spring 2022",
+        "genres_raw": [
+            "Comedy",
+            "Slice of Life"
+        ],
+        "tags_raw": [
+            "Kids",
+            "Iyashikei",
+            "Slapstick",
+            "Food",
+            "Work",
+            "Dystopian",
+            "Outdoor Activities",
+            "Surreal Comedy",
+            "Chibi",
+            "Agender",
+            "Philosophy",
+            "Animals",
+            "Primarily Child Cast",
+            "Cosmic Horror",
+            "Chimera",
+            "Found Family",
+            "Primarily Animal Cast"
+        ],
+        "difficulty": "29.75",
+        "video_url": "https://eudist.animemusicquiz.com/3jcg9i.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "asdf",
+            "Altina",
+            "ArisuTachibana"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (3.10), Orfey (14.24), asdf (3.07)",
+            "Team Mami: Altina (8.11)"
+        ],
+        "listers_flat": [
+            "asdf",
+            "ArisuTachibana"
+        ],
+        "listers_hover": [
+            "Team ArisuTachibana: ArisuTachibana, asdf",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [
+            "altina"
+        ],
+        "correct_teams_flat": [
+            4,
+            4,
+            8,
+            4
+        ],
+        "alts": [
+            "Nanka Chiisakute Kawaii Yatsu"
+        ],
+        "start_sample": 1
+    },
+    {
         "romaji": "Chikyuu Bouei Kazoku",
         "english": "The Daichis: Earth's Defense Family",
         "song": "MIRROR MIRROR",
@@ -4133,6 +4431,51 @@
         "start_sample": 19
     },
     {
+        "romaji": "Chouon Senshi Borgman: Madnight☆Gigs!",
+        "english": "Sonic Soldier Borgman: Madnight☆Gigs!",
+        "song": "Yamanaide Happy Rain",
+        "artist_raw": "Yoshino Takamori",
+        "artist_arr": [
+            "Yoshino Takamori"
+        ],
+        "composer": "Takayuki Baba",
+        "arranger": "Hiromoto Tobisawa",
+        "type": "Insert",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=25368",
+        "anime_type": "OVA",
+        "vintage": "Winter 1989",
+        "genres_raw": [],
+        "tags_raw": [],
+        "difficulty": "19.76",
+        "video_url": "https://eudist.animemusicquiz.com/q9a2gu.mp3",
+        "guessers_flat": [],
+        "guessers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [],
+        "alts": [],
+        "start_sample": 192
+    },
+    {
         "romaji": "Chuunibyou demo Koi ga Shitai! Ren",
         "english": "Love, Chunibyo & Other Delusions!: Heart Throb",
         "song": "VOICE",
@@ -4331,9 +4674,9 @@
             "zokie"
         ],
         "lives_taken_flat": [
+            "altina",
             "zokie",
-            "shiinamahiru",
-            "altina"
+            "shiinamahiru"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -4474,85 +4817,10 @@
         ],
         "alts": [
             "Code Geass: Lelouch of the Rebellion Remake Movies",
-            "Code Geass: Lelouch of the Rebellion R2",
             "Code Geass: Lelouch of the Rebellion",
-            "Code Geass: Hangyaku no Lelouch R2",
-            "Code Geass: Hangyaku no Lelouch Remake Movies",
-            "Code Geass: Hangyaku no Lelouch"
-        ],
-        "start_sample": 84
-    },
-    {
-        "romaji": "Code Geass: Hangyaku no Lelouch Special Edition 'Black Rebellion'",
-        "english": "Code Geass: Lelouch of the Rebellion Special Edition 'Black Rebellion'",
-        "song": "Innocent Days",
-        "artist_raw": "Hitomi",
-        "artist_arr": [
-            "Hitomi"
-        ],
-        "composer": "Hitomi Kuroishi",
-        "arranger": "Hitomi Kuroishi",
-        "type": "Opening 1",
-        "chanting": "Yes",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=15380",
-        "anime_type": "OVA",
-        "vintage": "Winter 2008",
-        "genres_raw": [
-            "Action",
-            "Drama",
-            "Mecha",
-            "Sci-Fi"
-        ],
-        "tags_raw": [
-            "Military",
-            "Super Power",
-            "School Club"
-        ],
-        "difficulty": "55.36",
-        "video_url": "https://naedist.animemusicquiz.com/rcbmvc.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "Ilffam",
-            "musteflott",
-            "karira40"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: Orfey (14.82)",
-            "Team musteflott: musteflott (19.50), Ilffam (7.60), karira40 (18.26)"
-        ],
-        "listers_flat": [
-            "Orfey"
-        ],
-        "listers_hover": [
-            "Team ArisuTachibana: Orfey",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "orfey"
-        ],
-        "correct_teams_flat": [
-            4,
-            7,
-            7,
-            7
-        ],
-        "alts": [
-            "Code Geass: Lelouch of the Rebellion Remake Movies",
             "Code Geass: Lelouch of the Rebellion R2",
-            "Code Geass: Lelouch of the Rebellion",
-            "Code Geass: Hangyaku no Lelouch R2",
             "Code Geass: Hangyaku no Lelouch Remake Movies",
+            "Code Geass: Hangyaku no Lelouch R2",
             "Code Geass: Hangyaku no Lelouch"
         ],
         "start_sample": 84
@@ -5074,9 +5342,9 @@
             "zokie"
         ],
         "lives_taken_flat": [
-            "mami",
+            "altina",
             "shiinamahiru",
-            "altina"
+            "mami"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -5481,71 +5749,6 @@
         "start_sample": 0
     },
     {
-        "romaji": "Denki-gai no Honya-san",
-        "english": "Denki-Gai",
-        "song": "Uma no Hone CM Song",
-        "artist_raw": "Denki-gai Young Mates",
-        "artist_arr": [
-            "Denki-gai Young Mates"
-        ],
-        "composer": "Hiroshi Takaki",
-        "arranger": "Hiroshi Takaki",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=16137",
-        "anime_type": "TV",
-        "vintage": "Fall 2014",
-        "genres_raw": [
-            "Comedy",
-            "Slice of Life"
-        ],
-        "tags_raw": [
-            "Seinen",
-            "Otaku Culture",
-            "Primarily Adult Cast",
-            "Love Triangle",
-            "Work",
-            "Urban"
-        ],
-        "difficulty": "27.60",
-        "video_url": "https://naedist.animemusicquiz.com/7woynu.mp3",
-        "guessers_flat": [
-            "asdf",
-            "ArisuTachibana",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: ArisuTachibana (3.85), asdf (2.82)",
-            "Team musteflott: musteflott (7.22)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "musteflott"
-        ],
-        "correct_teams_flat": [
-            4,
-            4,
-            7
-        ],
-        "alts": [],
-        "start_sample": 0
-    },
-    {
         "romaji": "Denkou Chou Tokkyuu Hikarian",
         "english": "Denkou Chou Tokkyuu Hikarian",
         "song": "Bla Love Blatcher",
@@ -5874,8 +6077,8 @@
             "zist"
         ],
         "lives_taken_flat": [
-            "arronchu",
-            "amamiyasora"
+            "amamiyasora",
+            "arronchu"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -6265,8 +6468,8 @@
             7
         ],
         "alts": [
-            "Shin Chan",
-            "Crayon Shin-chan"
+            "Crayon Shin-chan",
+            "Shin Chan"
         ],
         "start_sample": 26
     },
@@ -6403,8 +6606,8 @@
         ],
         "alts": [
             "Dokidoki! Precure",
-            "Eiga Precure All Stars: Haru no Carnival♪",
-            "Glitter Force Doki Doki"
+            "Glitter Force Doki Doki",
+            "Eiga Precure All Stars: Haru no Carnival♪"
         ],
         "start_sample": 59
     },
@@ -6636,97 +6839,6 @@
         ],
         "difficulty": "73.15",
         "video_url": "https://eudist.animemusicquiz.com/0i029r.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "asdf",
-            "ArisuTachibana",
-            "mitsorubi",
-            "Ilffam",
-            "musteflott",
-            "karira40"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: ArisuTachibana (4.74), Orfey (4.76), asdf (8.54), mitsorubi (5.89)",
-            "Team musteflott: musteflott (11.22), Ilffam (5.17), karira40 (7.25)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            4,
-            4,
-            4,
-            4,
-            7,
-            7,
-            7
-        ],
-        "alts": [
-            "Heartcatch Precure!",
-            "Eiga Precure All Stars: Haru no Carnival♪"
-        ],
-        "start_sample": 20
-    },
-    {
-        "romaji": "Eiga Precure All Stars DX3: Mirai ni Todoke! Sekai o Tsunagu☆Niji-iro no Hana",
-        "english": "Eiga Precure All Stars DX3: Mirai ni Todoke! Sekai o Tsunagu☆Niji-iro no Hana",
-        "song": "Alright! Heartcatch Precure!",
-        "artist_raw": "Aya Ikeda",
-        "artist_arr": [
-            "Aya Ikeda"
-        ],
-        "composer": "Hideaki Takatori",
-        "arranger": "Hiroaki Kagoshima",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=12127",
-        "anime_type": "Movie",
-        "vintage": "Winter 2011",
-        "genres_raw": [
-            "Action",
-            "Drama",
-            "Fantasy",
-            "Mahou Shoujo"
-        ],
-        "tags_raw": [
-            "Kids",
-            "Magic",
-            "Swordplay",
-            "Super Power",
-            "Cute Girls Doing Cute Things",
-            "Henshin",
-            "Alternate Universe",
-            "Crossover",
-            "Superhero",
-            "Witch",
-            "Dragons",
-            "Isekai",
-            "Archery",
-            "Samurai",
-            "Urban Fantasy",
-            "Animals",
-            "Tokusatsu",
-            "Urban",
-            "Dinosaurs",
-            "Desert",
-            "Fairy"
-        ],
-        "difficulty": "73.15",
-        "video_url": "https://naedist.animemusicquiz.com/0i029r.mp3",
         "guessers_flat": [
             "Orfey",
             "asdf",
@@ -7116,8 +7228,8 @@
             1
         ],
         "alts": [
-            "The iDOLM@STER Cinderella Girls Theater: Extra Stage",
-            "Cinderella Girls Gekijou: Extra Stage"
+            "Cinderella Girls Gekijou: Extra Stage",
+            "The iDOLM@STER Cinderella Girls Theater: Extra Stage"
         ],
         "start_sample": 38
     },
@@ -7187,6 +7299,66 @@
         ],
         "alts": [],
         "start_sample": 60
+    },
+    {
+        "romaji": "Everyday Host",
+        "english": "Everyday Host",
+        "song": "Veritas",
+        "artist_raw": "Koutaro Nishiyama",
+        "artist_arr": [
+            "Koutaro Nishiyama"
+        ],
+        "composer": "Gesshoku Kaigi",
+        "arranger": "Gesshoku Kaigi",
+        "type": "Ending 7",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=34192",
+        "anime_type": "TV",
+        "vintage": "Spring 2025",
+        "genres_raw": [
+            "Comedy"
+        ],
+        "tags_raw": [
+            "Shoujo",
+            "Slapstick",
+            "Primarily Adult Cast",
+            "Work",
+            "Cute Boys Doing Cute Things",
+            "Manzai"
+        ],
+        "difficulty": "20.90",
+        "video_url": "https://eudist.animemusicquiz.com/76nd1yyxaz7prtjx.mp3",
+        "guessers_flat": [
+            "asdf"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: asdf (5.55)",
+            "Team Mami: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [
+            "asdf"
+        ],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4
+        ],
+        "alts": [],
+        "start_sample": 1
     },
     {
         "romaji": "eX-Driver",
@@ -7509,91 +7681,6 @@
         ],
         "difficulty": "55.28",
         "video_url": "https://eudist.animemusicquiz.com/ec6iin.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "asdf",
-            "ArisuTachibana",
-            "YoshiApelao",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: ArisuTachibana (3.67), Orfey (6.25), asdf (4.82)",
-            "Team musteflott: musteflott (3.31), YoshiApelao (3.11)"
-        ],
-        "listers_flat": [
-            "Orfey",
-            "asdf",
-            "ArisuTachibana"
-        ],
-        "listers_hover": [
-            "Team ArisuTachibana: ArisuTachibana, Orfey, asdf",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            4,
-            4,
-            4,
-            7,
-            7
-        ],
-        "alts": [],
-        "start_sample": 30
-    },
-    {
-        "romaji": "Fate/Zero",
-        "english": "Fate/Zero",
-        "song": "Sora wa Takaku Kaze wa Utau",
-        "artist_raw": "Luna Haruna",
-        "artist_arr": [
-            "Luna Haruna"
-        ],
-        "composer": "Yuki Kajiura",
-        "arranger": "Sorao Mori",
-        "type": "Ending 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=14122",
-        "anime_type": "TV",
-        "vintage": "Spring 2012",
-        "genres_raw": [
-            "Action",
-            "Drama",
-            "Fantasy",
-            "Supernatural"
-        ],
-        "tags_raw": [
-            "Magic",
-            "Swordplay",
-            "Vampire",
-            "Tragedy",
-            "CGI",
-            "Gore",
-            "Battle Royale",
-            "Anti-Hero",
-            "Primarily Adult Cast",
-            "War",
-            "Guns",
-            "Mythology",
-            "Urban Fantasy",
-            "Philosophy",
-            "Death Game",
-            "Body Horror",
-            "Religion",
-            "Spearplay"
-        ],
-        "difficulty": "55.28",
-        "video_url": "https://naedist.animemusicquiz.com/ec6iin.mp3",
         "guessers_flat": [
             "Orfey",
             "asdf",
@@ -8157,74 +8244,8 @@
             "musteflott"
         ],
         "lives_taken_flat": [
-            "musteflott",
-            "yoshiapelao"
-        ],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            7,
-            7
-        ],
-        "alts": [],
-        "start_sample": 28
-    },
-    {
-        "romaji": "Gakuen Babysitters",
-        "english": "School Babysitters",
-        "song": "Endless happy world",
-        "artist_raw": "Daisuke Ono",
-        "artist_arr": [
-            "Daisuke Ono"
-        ],
-        "composer": "Takuya Watanabe",
-        "arranger": "Takuya Watanabe",
-        "type": "Opening 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=19400",
-        "anime_type": "TV",
-        "vintage": "Winter 2018",
-        "genres_raw": [
-            "Comedy",
-            "Slice of Life"
-        ],
-        "tags_raw": [
-            "Shoujo",
-            "Iyashikei",
-            "School Club",
-            "Family Life",
-            "Chibi",
-            "Primarily Child Cast",
-            "Cute Boys Doing Cute Things",
-            "Parenthood"
-        ],
-        "difficulty": "28.00",
-        "video_url": "https://naedist.animemusicquiz.com/lbt6uc.mp3",
-        "guessers_flat": [
-            "YoshiApelao",
+            "yoshiapelao",
             "musteflott"
-        ],
-        "guessers_hover": [
-            "Team musteflott: musteflott (8.43), YoshiApelao (7.71)",
-            "Team ArisuTachibana: None"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [
-            "musteflott",
-            "yoshiapelao"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -8545,8 +8566,8 @@
             "xeyz"
         ],
         "lives_taken_flat": [
-            "anshiraishi",
-            "rissa"
+            "rissa",
+            "anshiraishi"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -8844,9 +8865,9 @@
             8
         ],
         "alts": [
-            "Gekijouban PriPara & Kiratto Pri☆Chan: Kirakira Memorial Live",
             "PriPara",
-            "Idol Time PriPara"
+            "Idol Time PriPara",
+            "Gekijouban PriPara & Kiratto Pri☆Chan: Kirakira Memorial Live"
         ],
         "start_sample": 53
     },
@@ -8912,67 +8933,6 @@
         "start_sample": 102
     },
     {
-        "romaji": "Gekijouban Tiger & Bunny: The Beginning",
-        "english": "Tiger & Bunny the Movie: The Beginning",
-        "song": "Linear Blue o Kikinagara",
-        "artist_raw": "UNISON SQUARE GARDEN",
-        "artist_arr": [
-            "UNISON SQUARE GARDEN"
-        ],
-        "composer": "Tomoya Tabuchi",
-        "arranger": "UNISON SQUARE GARDEN",
-        "type": "Ending 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=13781",
-        "anime_type": "Movie",
-        "vintage": "Summer 2012",
-        "genres_raw": [
-            "Action",
-            "Comedy",
-            "Mystery"
-        ],
-        "tags_raw": [
-            "Super Power",
-            "CGI",
-            "Henshin",
-            "Superhero",
-            "Tokusatsu"
-        ],
-        "difficulty": "20.35",
-        "video_url": "https://naedist.animemusicquiz.com/xw2qut.mp3",
-        "guessers_flat": [
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team musteflott: musteflott (17.95)",
-            "Team ArisuTachibana: None"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [
-            "musteflott"
-        ],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            7
-        ],
-        "alts": [],
-        "start_sample": 102
-    },
-    {
         "romaji": "Genshiken 2",
         "english": "Genshiken 2",
         "song": "Kujibiki Unbalance",
@@ -9004,85 +8964,6 @@
         ],
         "difficulty": "46.65",
         "video_url": "https://eudist.animemusicquiz.com/xvoev2.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "asdf",
-            "ArisuTachibana",
-            "mitsorubi",
-            "YoshiApelao",
-            "Ilffam",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: ArisuTachibana (7.71), Orfey (5.08), asdf (4.47), mitsorubi (4.89)",
-            "Team musteflott: musteflott (3.80), YoshiApelao (2.69), Ilffam (9.48)"
-        ],
-        "listers_flat": [
-            "Orfey"
-        ],
-        "listers_hover": [
-            "Team ArisuTachibana: Orfey",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            4,
-            4,
-            4,
-            4,
-            7,
-            7,
-            7
-        ],
-        "alts": [
-            "Genshiken",
-            "Kujibiki Unbalance"
-        ],
-        "start_sample": 46
-    },
-    {
-        "romaji": "Genshiken 2",
-        "english": "Genshiken 2",
-        "song": "Kujibiki Unbalance",
-        "artist_raw": "UNDER17",
-        "artist_arr": [
-            "UNDER17"
-        ],
-        "composer": "Haruko Momoi",
-        "arranger": "Masaya Koike",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=7985",
-        "anime_type": "TV",
-        "vintage": "Fall 2007",
-        "genres_raw": [
-            "Comedy",
-            "Slice of Life"
-        ],
-        "tags_raw": [
-            "Parody",
-            "Seinen",
-            "School Club",
-            "Otaku Culture",
-            "Primarily Adult Cast",
-            "Meta",
-            "Video Games",
-            "Cosplay",
-            "College"
-        ],
-        "difficulty": "46.65",
-        "video_url": "https://naedist.animemusicquiz.com/xvoev2.mp3",
         "guessers_flat": [
             "Orfey",
             "asdf",
@@ -9468,67 +9349,6 @@
         "start_sample": 83
     },
     {
-        "romaji": "Ginga Tetsudou 999: Diamond Ring no Kanata e",
-        "english": "Galaxy Express 999: Beyond the Diamond Ring",
-        "song": "Ginga Tetsudou 999",
-        "artist_raw": "Kousuke Atari",
-        "artist_arr": [
-            "Kousuke Atari"
-        ],
-        "composer": "Yukihide Takekawa",
-        "arranger": "solaya",
-        "type": "Ending 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=1000066",
-        "anime_type": "Movie",
-        "vintage": "Summer 2009",
-        "genres_raw": [
-            "Adventure",
-            "Drama",
-            "Sci-Fi"
-        ],
-        "tags_raw": [],
-        "difficulty": "26.58",
-        "video_url": "https://naedist.animemusicquiz.com/o0l1ff.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "asdf",
-            "ArisuTachibana",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: ArisuTachibana (19.11), Orfey (5.52), asdf (8.11)",
-            "Team musteflott: musteflott (11.43)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "musteflott"
-        ],
-        "correct_teams_flat": [
-            4,
-            4,
-            4,
-            7
-        ],
-        "alts": [],
-        "start_sample": 83
-    },
-    {
         "romaji": "Gnosia",
         "english": "Gnosia",
         "song": "call of ender (Anime Ver.)",
@@ -9602,8 +9422,8 @@
             "zokie"
         ],
         "lives_taken_flat": [
-            "zokie",
-            "altina"
+            "altina",
+            "zokie"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -10391,6 +10211,137 @@
         "start_sample": 72
     },
     {
+        "romaji": "Hareluya II Boy",
+        "english": "Hareluya II Boy",
+        "song": "AFTER",
+        "artist_raw": "SPYKE",
+        "artist_arr": [
+            "SPYKE"
+        ],
+        "composer": "Hiroyuki Shibata",
+        "arranger": "Tsutomu Ohira",
+        "type": "Insert",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=2245",
+        "anime_type": "TV",
+        "vintage": "Spring 1997",
+        "genres_raw": [
+            "Action",
+            "Comedy",
+            "Fantasy"
+        ],
+        "tags_raw": [
+            "Slapstick",
+            "Gangs",
+            "Episodic",
+            "Delinquents"
+        ],
+        "difficulty": "26.87",
+        "video_url": "https://eudist.animemusicquiz.com/hq5n0x.mp3",
+        "guessers_flat": [
+            "Orfey"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: Orfey (11.93)",
+            "Team Mami: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [
+            "orfey"
+        ],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4
+        ],
+        "alts": [],
+        "start_sample": 57
+    },
+    {
+        "romaji": "HaruChika: Haruta to Chika wa Seishun Suru",
+        "english": "Haruchika: Haruta & Chika",
+        "song": "Niji o Ametara",
+        "artist_raw": "fhána",
+        "artist_arr": [
+            "fhána"
+        ],
+        "composer": "Junichi Satou",
+        "arranger": "fhána",
+        "type": "Opening 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=17185",
+        "anime_type": "TV",
+        "vintage": "Winter 2016",
+        "genres_raw": [
+            "Music",
+            "Mystery",
+            "Romance",
+            "Slice of Life"
+        ],
+        "tags_raw": [
+            "School Club",
+            "Band",
+            "Love Triangle",
+            "Musical Theater",
+            "Bisexual",
+            "Detective"
+        ],
+        "difficulty": "38.62",
+        "video_url": "https://eudist.animemusicquiz.com/3gruid.mp3",
+        "guessers_flat": [
+            "zokie",
+            "asdf",
+            "ShiinaMahiru",
+            "Altina",
+            "ArisuTachibana",
+            "mitsorubi"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (7.03), asdf (3.85), mitsorubi (17.16)",
+            "Team Mami: ShiinaMahiru (8.53), Altina (16.23), zokie (18.95)"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            8,
+            4,
+            8,
+            8,
+            4,
+            4
+        ],
+        "alts": [],
+        "start_sample": 1
+    },
+    {
         "romaji": "Hayate no Gotoku!",
         "english": "Hayate the Combat Butler!",
         "song": "Proof",
@@ -11094,59 +11045,6 @@
         "start_sample": 11
     },
     {
-        "romaji": "Hungry Heart: Wild Striker",
-        "english": "Hungry Heart: Wild Striker",
-        "song": "Song for Lover",
-        "artist_raw": "Kids Alive",
-        "artist_arr": [
-            "Kids Alive"
-        ],
-        "composer": "Keiji",
-        "arranger": "Kids Alive & Kenichi Asami",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=1793",
-        "anime_type": "TV",
-        "vintage": "Summer 2002",
-        "genres_raw": [
-            "Comedy",
-            "Slice of Life",
-            "Sports"
-        ],
-        "tags_raw": [
-            "Shounen",
-            "School Club",
-            "Football"
-        ],
-        "difficulty": "20.08",
-        "video_url": "https://naedist.animemusicquiz.com/tyorja.mp3",
-        "guessers_flat": [],
-        "guessers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [],
-        "alts": [],
-        "start_sample": 11
-    },
-    {
         "romaji": "Hypnosis Mic: Division Rap Battle - Rhyme Anima",
         "english": "Hypnosis Mic: Division Rap Battle - Rhyme Anima",
         "song": "Kizuna -YOKOHAMA ver.-",
@@ -11397,10 +11295,79 @@
             2
         ],
         "alts": [
-            "Ikkitousen in Kyoto",
-            "Ikki Tousen: Shuugaku Toushi Keppu-roku"
+            "Ikki Tousen: Shuugaku Toushi Keppu-roku",
+            "Ikkitousen in Kyoto"
         ],
         "start_sample": 244
+    },
+    {
+        "romaji": "Inazuma Eleven Go: Chrono Stone",
+        "english": "Inazuma Eleven Go: Chrono Stone",
+        "song": "Kandou Kyouyuu!",
+        "artist_raw": "T-Pistonz+KMC",
+        "artist_arr": [
+            "T-Pistonz+KMC"
+        ],
+        "composer": "TPK",
+        "arranger": "Tomoki Kikuya",
+        "type": "Opening 2",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=14151",
+        "anime_type": "TV",
+        "vintage": "Spring 2012",
+        "genres_raw": [
+            "Adventure",
+            "Sci-Fi",
+            "Sports",
+            "Supernatural"
+        ],
+        "tags_raw": [
+            "Historical",
+            "Kids",
+            "Super Power",
+            "Time Manipulation",
+            "Henshin",
+            "Football"
+        ],
+        "difficulty": "29.53",
+        "video_url": "https://eudist.animemusicquiz.com/yv20rq.mp3",
+        "guessers_flat": [
+            "asdf",
+            "ArisuTachibana",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (6.63), asdf (17.09)",
+            "Team Mami: Mami (8.28)"
+        ],
+        "listers_flat": [
+            "Mami"
+        ],
+        "listers_hover": [
+            "Team Mami: Mami",
+            "Team ArisuTachibana: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [
+            "mami"
+        ],
+        "correct_teams_flat": [
+            4,
+            4,
+            8
+        ],
+        "alts": [],
+        "start_sample": 31
     },
     {
         "romaji": "Innocence",
@@ -11980,9 +11947,9 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [
-            "The Gutsy Frog 2",
             "Shin Dokonjou Gaeru",
-            "Manzai Taikouki"
+            "Manzai Taikouki",
+            "The Gutsy Frog 2"
         ],
         "start_sample": 74
     },
@@ -12538,8 +12505,8 @@
         ],
         "alts": [
             "Kaleido Star: New Wings",
-            "Kaleido Star",
-            "Kaleido Star: Aratanaru Tsubasa"
+            "Kaleido Star: Aratanaru Tsubasa",
+            "Kaleido Star"
         ],
         "start_sample": 91
     },
@@ -13011,77 +12978,6 @@
         "start_sample": 86
     },
     {
-        "romaji": "Kidou Senshi Gundam 00",
-        "english": "Mobile Suit Gundam 00",
-        "song": "Unlimited Sky",
-        "artist_raw": "Tommy heavenly⁶",
-        "artist_arr": [
-            "Tommy heavenly⁶"
-        ],
-        "composer": "Chiffon Brownie",
-        "arranger": "Chiffon Brownie",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=10157",
-        "anime_type": "TV",
-        "vintage": "Fall 2008",
-        "genres_raw": [
-            "Action",
-            "Drama",
-            "Mecha",
-            "Sci-Fi"
-        ],
-        "tags_raw": [
-            "Military",
-            "Space",
-            "War",
-            "Real Robot",
-            "Revenge",
-            "Terrorism",
-            "Conspiracy",
-            "Dissociative Identities"
-        ],
-        "difficulty": "33.88",
-        "video_url": "https://naedist.animemusicquiz.com/fek8x3.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "asdf",
-            "YoshiApelao",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: Orfey (5.47), asdf (9.30)",
-            "Team musteflott: musteflott (8.84), YoshiApelao (6.22)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            4,
-            4,
-            7,
-            7
-        ],
-        "alts": [
-            "Kidou Senshi Gundam Double O"
-        ],
-        "start_sample": 86
-    },
-    {
         "romaji": "Kidou Senshi SD Gundam no Gyakushuu",
         "english": "Mobile Suit SD Gundam's Counterattack",
         "song": "Aimai Me Your Steady GIRL...?!",
@@ -13140,8 +13036,8 @@
             2
         ],
         "alts": [
-            "Mobile Suit SD Gundam Mk V",
-            "Kidou Senshi SD Gundam Mk-V"
+            "Kidou Senshi SD Gundam Mk-V",
+            "Mobile Suit SD Gundam Mk V"
         ],
         "start_sample": 64
     },
@@ -13176,72 +13072,6 @@
         ],
         "difficulty": "19.07",
         "video_url": "https://eudist.animemusicquiz.com/5wh0vz.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: Orfey (9.49)",
-            "Team musteflott: musteflott (6.01)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "orfey",
-            "musteflott"
-        ],
-        "correct_teams_flat": [
-            4,
-            7
-        ],
-        "alts": [],
-        "start_sample": 28
-    },
-    {
-        "romaji": "Kikou Souseiki Mospeada",
-        "english": "Genesis Climber Mospeada",
-        "song": "Blue Rain",
-        "artist_raw": "Mine Matsuki",
-        "artist_arr": [
-            "Mine Matsuki"
-        ],
-        "composer": "Yukihide Takekawa",
-        "arranger": "Joe Hisaishi",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=449",
-        "anime_type": "TV",
-        "vintage": "Fall 1983",
-        "genres_raw": [
-            "Action",
-            "Mecha"
-        ],
-        "tags_raw": [
-            "Military",
-            "Idol",
-            "Real Robot",
-            "Motorcycles",
-            "Crossdressing",
-            "Aliens",
-            "Aviation",
-            "Travel"
-        ],
-        "difficulty": "19.07",
-        "video_url": "https://naedist.animemusicquiz.com/5wh0vz.mp3",
         "guessers_flat": [
             "Orfey",
             "musteflott"
@@ -13831,6 +13661,152 @@
         "start_sample": 29
     },
     {
+        "romaji": "Koukou Hoshi Kageki",
+        "english": "Starmyu",
+        "song": "Horizon",
+        "artist_raw": "Natsuki Hanae, Arthur Lounsbery, Kensho Ono",
+        "artist_arr": [
+            "Natsuki Hanae",
+            "Arthur Lounsbery",
+            "Kensho Ono"
+        ],
+        "composer": "Takamitsu Ono",
+        "arranger": "Shoichiro Hirata",
+        "type": "Opening 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=21486",
+        "anime_type": "OVA",
+        "vintage": "Fall 2018",
+        "genres_raw": [
+            "Comedy",
+            "Music"
+        ],
+        "tags_raw": [
+            "Coming of Age",
+            "Idol",
+            "Tsundere",
+            "Dancing",
+            "Musical Theater",
+            "Urban",
+            "Kuudere",
+            "Cute Boys Doing Cute Things"
+        ],
+        "difficulty": "42.29",
+        "video_url": "https://eudist.animemusicquiz.com/qfign8.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "zokie",
+            "ShiinaMahiru",
+            "Altina",
+            "ArisuTachibana",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (13.05), Orfey (13.73)",
+            "Team Mami: Mami (12.83), ShiinaMahiru (12.90), Altina (14.96), zokie (13.99)"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            8,
+            8,
+            8,
+            4,
+            8
+        ],
+        "alts": [
+            "High School Star Musical"
+        ],
+        "start_sample": 4
+    },
+    {
+        "romaji": "Koukou Hoshi Kageki",
+        "english": "Starmyu",
+        "song": "STELLAR TRAIL",
+        "artist_raw": "Natsuki Hanae",
+        "artist_arr": [
+            "Natsuki Hanae"
+        ],
+        "composer": "Takeshi Masuda",
+        "arranger": "Takeshi Masuda",
+        "type": "Insert",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=21981",
+        "anime_type": "TV",
+        "vintage": "Summer 2019",
+        "genres_raw": [
+            "Comedy",
+            "Music",
+            "Slice of Life"
+        ],
+        "tags_raw": [
+            "Coming of Age",
+            "Tsundere",
+            "Dancing",
+            "Musical Theater",
+            "Urban",
+            "Kuudere",
+            "Cute Boys Doing Cute Things"
+        ],
+        "difficulty": "35.07",
+        "video_url": "https://eudist.animemusicquiz.com/qf82y6.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "asdf",
+            "ShiinaMahiru",
+            "ArisuTachibana",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (13.56), Orfey (4.25), asdf (18.20)",
+            "Team Mami: Mami (10.93), ShiinaMahiru (6.71)"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            4,
+            8,
+            4,
+            8
+        ],
+        "alts": [
+            "High School Star Musical"
+        ],
+        "start_sample": 12
+    },
+    {
         "romaji": "Koukou Tekken-den Tough",
         "english": "Shootfighter Tekken",
         "song": "Get Over The Limit",
@@ -14075,8 +14051,8 @@
             2
         ],
         "alts": [
-            "Kuroko's Basketball",
             "Kuroko no Basuke",
+            "Kuroko's Basketball",
             "The basketball which Kuroko plays."
         ],
         "start_sample": 38
@@ -14330,8 +14306,8 @@
             "zist"
         ],
         "lives_taken_flat": [
-            "arronchu",
-            "spartric"
+            "spartric",
+            "arronchu"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -15365,8 +15341,8 @@
             "zist"
         ],
         "lives_taken_flat": [
-            "arronchu",
-            "amamiyasora"
+            "amamiyasora",
+            "arronchu"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -16410,71 +16386,6 @@
         "start_sample": 27
     },
     {
-        "romaji": "Mikan Enikki",
-        "english": "Mikan Enikki",
-        "song": "Dekkai Canvas",
-        "artist_raw": "TARAKO",
-        "artist_arr": [
-            "TARAKO"
-        ],
-        "composer": "TARAKO",
-        "arranger": "Tohru Yukawa",
-        "type": "Ending 2",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=1946",
-        "anime_type": "TV",
-        "vintage": "Fall 1992",
-        "genres_raw": [
-            "Comedy",
-            "Romance",
-            "Slice of Life"
-        ],
-        "tags_raw": [
-            "Shoujo",
-            "Slapstick",
-            "Family Life",
-            "Episodic",
-            "Animals",
-            "Anthropomorphism"
-        ],
-        "difficulty": "17.18",
-        "video_url": "https://naedist.animemusicquiz.com/zfwp5i.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: Orfey (10.33)",
-            "Team musteflott: musteflott (18.09)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "orfey",
-            "musteflott"
-        ],
-        "correct_teams_flat": [
-            4,
-            7
-        ],
-        "alts": [],
-        "start_sample": 27
-    },
-    {
         "romaji": "Minami-ke: Okaeri",
         "english": "Minami-ke: Thirds",
         "song": "Curry no Uta",
@@ -16524,8 +16435,8 @@
             "neoburnz"
         ],
         "lives_taken_flat": [
-            "saikichan",
-            "sakurasaorii"
+            "sakurasaorii",
+            "saikichan"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -17056,8 +16967,8 @@
             5
         ],
         "alts": [
-            "Monster Musume no Iru Nichijou",
-            "Monster Musume: Everyday Life with Monster Girls"
+            "Monster Musume: Everyday Life with Monster Girls",
+            "Monster Musume no Iru Nichijou"
         ],
         "start_sample": 25
     },
@@ -17083,64 +16994,6 @@
         "tags_raw": [],
         "difficulty": "21.28",
         "video_url": "https://eudist.animemusicquiz.com/lxlm98.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "ArisuTachibana",
-            "YoshiApelao",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: ArisuTachibana (18.23), Orfey (5.98)",
-            "Team musteflott: musteflott (5.18), YoshiApelao (7.40)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            4,
-            4,
-            7,
-            7
-        ],
-        "alts": [],
-        "start_sample": 28
-    },
-    {
-        "romaji": "Mori no Youki na Kobito-tachi: Belfy to Lillibit",
-        "english": "The Littl' Bits",
-        "song": "Mori e Oide yo",
-        "artist_raw": "Kumiko Oosugi & Koorogi '73",
-        "artist_arr": [
-            "Kumiko Oosugi & Koorogi '73"
-        ],
-        "composer": "Takeo Watanabe",
-        "arranger": "Yuushi Matsuyama",
-        "type": "Opening 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=1451",
-        "anime_type": "TV",
-        "vintage": "Winter 1980",
-        "genres_raw": [
-            "Adventure",
-            "Comedy"
-        ],
-        "tags_raw": [],
-        "difficulty": "21.28",
-        "video_url": "https://naedist.animemusicquiz.com/lxlm98.mp3",
         "guessers_flat": [
             "Orfey",
             "ArisuTachibana",
@@ -17450,85 +17303,6 @@
         ],
         "difficulty": "60.58",
         "video_url": "https://eudist.animemusicquiz.com/jsgekx.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "asdf",
-            "ArisuTachibana",
-            "mitsorubi",
-            "YoshiApelao",
-            "Ilffam",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: ArisuTachibana (7.30), Orfey (4.12), asdf (2.48), mitsorubi (2.79)",
-            "Team musteflott: musteflott (1.86), YoshiApelao (2.05), Ilffam (2.81)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            4,
-            4,
-            4,
-            4,
-            7,
-            7,
-            7
-        ],
-        "alts": [],
-        "start_sample": 20
-    },
-    {
-        "romaji": "Nanbaka",
-        "english": "The Numbers",
-        "song": "Rin! Rin! Hi! Hi!",
-        "artist_raw": "Hashiguchikanaderiya",
-        "artist_arr": [
-            "Hashiguchikanaderiya"
-        ],
-        "composer": "Hashiguchikanaderiya",
-        "arranger": "Hashiguchikanaderiya",
-        "type": "Opening 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=18956",
-        "anime_type": "ONA",
-        "vintage": "Winter 2017",
-        "genres_raw": [
-            "Action",
-            "Comedy",
-            "Drama"
-        ],
-        "tags_raw": [
-            "Super Power",
-            "Slapstick",
-            "Tragedy",
-            "Anti-Hero",
-            "Revenge",
-            "Bisexual",
-            "Tanned Skin",
-            "Memory Manipulation",
-            "LGBTQ+ Themes",
-            "Dissociative Identities",
-            "Crime",
-            "Prison",
-            "Femboy"
-        ],
-        "difficulty": "60.58",
-        "video_url": "https://naedist.animemusicquiz.com/jsgekx.mp3",
         "guessers_flat": [
             "Orfey",
             "asdf",
@@ -18496,63 +18270,6 @@
         "start_sample": 4
     },
     {
-        "romaji": "Norakuro-kun",
-        "english": "Little Norakuro",
-        "song": "BE MY BOY!",
-        "artist_raw": "MEGU",
-        "artist_arr": [
-            "MEGU"
-        ],
-        "composer": "Kaoru Oohori",
-        "arranger": "Masaaki Oomura",
-        "type": "Ending 2",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=1500",
-        "anime_type": "TV",
-        "vintage": "Fall 1987",
-        "genres_raw": [
-            "Comedy",
-            "Mystery"
-        ],
-        "tags_raw": [],
-        "difficulty": "20.02",
-        "video_url": "https://naedist.animemusicquiz.com/vssmoq.mp3",
-        "guessers_flat": [
-            "Orfey",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: Orfey (18.30)",
-            "Team musteflott: musteflott (9.74)"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "orfey",
-            "musteflott"
-        ],
-        "correct_teams_flat": [
-            4,
-            7
-        ],
-        "alts": [],
-        "start_sample": 4
-    },
-    {
         "romaji": "Nurarihyon no Mago: Gekitou Dai Futsal Taikai! Nuragumi W Cup!!",
         "english": "Nura: Rise of the Yokai Clan Jump Festa 2010 Special",
         "song": "Rai Rai Parade",
@@ -18921,74 +18638,6 @@
         "start_sample": 3
     },
     {
-        "romaji": "Okusama ga Seitokaichou!",
-        "english": "My Wife is the Student Council President",
-        "song": "Koi Suru☆Hiyoko",
-        "artist_raw": "Rekka Katakiri",
-        "artist_arr": [
-            "Rekka Katakiri"
-        ],
-        "composer": "Fuuga Hatori",
-        "arranger": "Fuuga Hatori",
-        "type": "Opening 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=16812",
-        "anime_type": "TV",
-        "vintage": "Summer 2015",
-        "genres_raw": [
-            "Comedy",
-            "Ecchi",
-            "Romance"
-        ],
-        "tags_raw": [
-            "Female Harem",
-            "Seinen",
-            "School Club",
-            "Nudity",
-            "Tsundere"
-        ],
-        "difficulty": "36.98",
-        "video_url": "https://naedist.animemusicquiz.com/d7j956.mp3",
-        "guessers_flat": [
-            "asdf",
-            "YoshiApelao",
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team ArisuTachibana: asdf (5.76)",
-            "Team musteflott: musteflott (6.67), YoshiApelao (3.03)"
-        ],
-        "listers_flat": [
-            "Orfey",
-            "YoshiApelao"
-        ],
-        "listers_hover": [
-            "Team ArisuTachibana: Orfey",
-            "Team musteflott: YoshiApelao"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "asdf"
-        ],
-        "correct_teams_flat": [
-            4,
-            7,
-            7
-        ],
-        "alts": [],
-        "start_sample": 3
-    },
-    {
         "romaji": "Omae wa Mada Gunma o Shiranai: Reiwa-ban",
         "english": "You Don't Know Gunma Yet: Reiwa ver.",
         "song": "Jomo Karuta ~Reiwa-ban",
@@ -19239,9 +18888,9 @@
             7
         ],
         "alts": [
+            "One Piece: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
             "One Piece Special: The Detective Memoirs of Chief Straw Hat Luffy",
             "One Piece",
-            "One Piece: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
             "One Piece: Nenmatsu Tokubetsu Kikaku! Mugiwara no Luffy Oyabun Torimonochou",
             "One Piece Special: Open Upon the Great Sea! A Father's Huge, HUGE Dream!"
         ],
@@ -20144,70 +19793,6 @@
         ],
         "difficulty": "19.13",
         "video_url": "https://eudist.animemusicquiz.com/4aoxmw.mp3",
-        "guessers_flat": [
-            "musteflott"
-        ],
-        "guessers_hover": [
-            "Team musteflott: musteflott (3.93)",
-            "Team ArisuTachibana: None"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [
-            "musteflott"
-        ],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            7
-        ],
-        "alts": [],
-        "start_sample": 132
-    },
-    {
-        "romaji": "Plastic Little",
-        "english": "Plastic Little",
-        "song": "You're Everything",
-        "artist_raw": "Keiko Toge",
-        "artist_arr": [
-            "Keiko Toge"
-        ],
-        "composer": "Keiko Toge",
-        "arranger": "Shingo Kobayashi",
-        "type": "Ending 1",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=289",
-        "anime_type": "OVA",
-        "vintage": "Winter 1994",
-        "genres_raw": [
-            "Action",
-            "Adventure",
-            "Comedy",
-            "Ecchi",
-            "Mecha",
-            "Romance",
-            "Sci-Fi"
-        ],
-        "tags_raw": [
-            "Nudity",
-            "Guns",
-            "Dystopian",
-            "Conspiracy"
-        ],
-        "difficulty": "19.13",
-        "video_url": "https://naedist.animemusicquiz.com/4aoxmw.mp3",
         "guessers_flat": [
             "musteflott"
         ],
@@ -21873,6 +21458,70 @@
         "start_sample": 64
     },
     {
+        "romaji": "Sanjougattai Transformers Go!",
+        "english": "Sanjougattai Transformers Go!",
+        "song": "TRANSFORMERS-Go!",
+        "artist_raw": "Daiki Ise",
+        "artist_arr": [
+            "Daiki Ise"
+        ],
+        "composer": "Unknown",
+        "arranger": "Unknown",
+        "type": "Opening 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=15394",
+        "anime_type": "OVA",
+        "vintage": "Summer 2013",
+        "genres_raw": [
+            "Action",
+            "Supernatural"
+        ],
+        "tags_raw": [],
+        "difficulty": "25.08",
+        "video_url": "https://eudist.animemusicquiz.com/mkngei.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "zokie",
+            "asdf",
+            "ShiinaMahiru",
+            "ArisuTachibana",
+            "mitsorubi",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (7.83), Orfey (7.36), asdf (11.00), mitsorubi (9.66)",
+            "Team Mami: Mami (9.88), ShiinaMahiru (12.00), zokie (10.16)"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            8,
+            4,
+            8,
+            4,
+            4,
+            8
+        ],
+        "alts": [],
+        "start_sample": 60
+    },
+    {
         "romaji": "Sanzoku no Musume Ronja",
         "english": "Ronja the Robber's Daughter",
         "song": "Ookami no Uta",
@@ -22056,8 +21705,8 @@
             1
         ],
         "alts": [
-            "School Rumble: Ichi Gakki Hoshuu",
-            "School Rumble: Extra Class"
+            "School Rumble: Extra Class",
+            "School Rumble: Ichi Gakki Hoshuu"
         ],
         "start_sample": 0
     },
@@ -22440,8 +22089,8 @@
             "zokie"
         ],
         "lives_taken_flat": [
-            "progenitor",
-            "rissa"
+            "rissa",
+            "progenitor"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -22586,6 +22235,73 @@
         ],
         "alts": [],
         "start_sample": 26
+    },
+    {
+        "romaji": "Shakunetsu no Takkyuu Musume",
+        "english": "Scorching Ping Pong Girls",
+        "song": "Bokura no Frontier",
+        "artist_raw": "Wake Up, Girls!",
+        "artist_arr": [
+            "Wake Up",
+            "Girls!"
+        ],
+        "composer": "Keiichi Hirokawa",
+        "arranger": "Keiichi Hirokawa",
+        "type": "Ending 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=18557",
+        "anime_type": "TV",
+        "vintage": "Fall 2016",
+        "genres_raw": [
+            "Sports"
+        ],
+        "tags_raw": [
+            "Yuri",
+            "School Club",
+            "Cute Girls Doing Cute Things",
+            "Table Tennis",
+            "Tsundere",
+            "Chuunibyou",
+            "Kuudere",
+            "Tomboy"
+        ],
+        "difficulty": "22.94",
+        "video_url": "https://eudist.animemusicquiz.com/lvgoer.mp3",
+        "guessers_flat": [
+            "asdf",
+            "ShiinaMahiru",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: asdf (5.90)",
+            "Team Mami: Mami (6.73), ShiinaMahiru (8.74)"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [
+            "asdf"
+        ],
+        "correct_teams_flat": [
+            4,
+            8,
+            8
+        ],
+        "alts": [],
+        "start_sample": 16
     },
     {
         "romaji": "Shaman King",
@@ -22969,8 +22685,8 @@
             "zokie"
         ],
         "lives_taken_flat": [
-            "saikichan",
-            "neoburnz"
+            "neoburnz",
+            "saikichan"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -23407,10 +23123,10 @@
             "piggy"
         ],
         "lives_taken_flat": [
-            "nekko_khayal",
+            "skychael",
             "cipherspunchbag",
-            "piggy",
-            "skychael"
+            "nekko_khayal",
+            "piggy"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -23553,8 +23269,8 @@
             "zist"
         ],
         "lives_taken_flat": [
-            "anshiraishi",
-            "rissa"
+            "rissa",
+            "anshiraishi"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -23950,6 +23666,87 @@
         ],
         "alts": [],
         "start_sample": 12
+    },
+    {
+        "romaji": "Shuumatsu no Walküre",
+        "english": "Record of Ragnarok",
+        "song": "KAMIGAMI",
+        "artist_raw": "Maximum the Hormone",
+        "artist_arr": [
+            "Maximum the Hormone"
+        ],
+        "composer": "Maximum the Ryo-kun",
+        "arranger": "Maximum the Hormone",
+        "type": "Opening 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=24148",
+        "anime_type": "TV",
+        "vintage": "Spring 2021",
+        "genres_raw": [
+            "Action",
+            "Drama",
+            "Fantasy",
+            "Supernatural"
+        ],
+        "tags_raw": [
+            "Historical",
+            "Martial Arts",
+            "Swordplay",
+            "Seinen",
+            "Super Power",
+            "Gore",
+            "Nudity",
+            "Battle Royale",
+            "Primarily Adult Cast",
+            "War",
+            "Survival",
+            "Afterlife",
+            "Mythology",
+            "Gods",
+            "Samurai",
+            "Dissociative Identities",
+            "Spearplay"
+        ],
+        "difficulty": "37.26",
+        "video_url": "https://eudist.animemusicquiz.com/sr3sec.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "zokie",
+            "ArisuTachibana",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (10.94), Orfey (15.24)",
+            "Team Mami: Mami (7.21), zokie (3.25)"
+        ],
+        "listers_flat": [
+            "ArisuTachibana",
+            "Mami"
+        ],
+        "listers_hover": [
+            "Team ArisuTachibana: ArisuTachibana",
+            "Team Mami: Mami"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            8,
+            4,
+            8
+        ],
+        "alts": [],
+        "start_sample": 58
     },
     {
         "romaji": "SKET Dance",
@@ -24439,6 +24236,67 @@
         "start_sample": 93
     },
     {
+        "romaji": "Soreike! Anpanman: Rhythm de Utaou! Anpanman Natsumatsuri",
+        "english": "Soreike! Anpanman: Rhythm de Utaou! Anpanman Natsumatsuri",
+        "song": "Anpanman Ondo '89",
+        "artist_raw": "Dreaming & Anpanman Gasshou-dan",
+        "artist_arr": [
+            "Dreaming & Anpanman Gasshou-dan"
+        ],
+        "composer": "Taku Izumi",
+        "arranger": "Hiroaki Kondou",
+        "type": "Ending 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=20542",
+        "anime_type": "Movie",
+        "vintage": "Summer 2015",
+        "genres_raw": [
+            "Comedy",
+            "Fantasy"
+        ],
+        "tags_raw": [
+            "Kids"
+        ],
+        "difficulty": "22.96",
+        "video_url": "https://eudist.animemusicquiz.com/fxqszd.mp3",
+        "guessers_flat": [
+            "zokie",
+            "asdf"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: asdf (5.36)",
+            "Team Mami: zokie (7.56)"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [
+            "zokie",
+            "asdf"
+        ],
+        "correct_teams_flat": [
+            8,
+            4
+        ],
+        "alts": [
+            "Soreike! Anpanman: Dokin-chan no Dokidoki Calendar"
+        ],
+        "start_sample": 52
+    },
+    {
         "romaji": "Soreyuke! Uchuu Senkan Yamamoto Yohko II",
         "english": "Starship Girl Yamamoto Yohko II",
         "song": "HEARTWARE GIRL -Kimi no Kokoro Kanjitara-",
@@ -24538,8 +24396,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [
-            "Star Driver: Kagayaki no Takuto",
-            "Star Driver"
+            "Star Driver",
+            "Star Driver: Kagayaki no Takuto"
         ],
         "start_sample": 82
     },
@@ -24737,8 +24595,8 @@
             6
         ],
         "alts": [
-            "Strike Witches: 501st JOINT FIGHTER WING Take Off! OVA",
-            "Strike Witches: Gekijouban 501 Butai Hasshin Shimasu!"
+            "Strike Witches: Gekijouban 501 Butai Hasshin Shimasu!",
+            "Strike Witches: 501st JOINT FIGHTER WING Take Off! OVA"
         ],
         "start_sample": 69
     },
@@ -24803,6 +24661,57 @@
         ],
         "alts": [],
         "start_sample": 59
+    },
+    {
+        "romaji": "Sumomomo Momomo: Chijou Saikyou no Yome",
+        "english": "Sumomomo Momomo: The Strongest Bride on Earth",
+        "song": "GOOD LUCK",
+        "artist_raw": "Mi~Ko",
+        "artist_arr": [
+            "Mi~Ko"
+        ],
+        "composer": "Katsuhiko Kurosu",
+        "arranger": "Katsuhiko Kurosu",
+        "type": "Ending 3",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=6555",
+        "anime_type": "TV",
+        "vintage": "Fall 2006",
+        "genres_raw": [
+            "Action",
+            "Comedy",
+            "Romance"
+        ],
+        "tags_raw": [
+            "Martial Arts"
+        ],
+        "difficulty": "14.74",
+        "video_url": "https://eudist.animemusicquiz.com/62qro7.mp3",
+        "guessers_flat": [],
+        "guessers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [],
+        "alts": [],
+        "start_sample": 50
     },
     {
         "romaji": "Super Dragon Ball Heroes",
@@ -26209,57 +26118,6 @@
         "start_sample": 31
     },
     {
-        "romaji": "Tomoe ga Yuku!",
-        "english": "Tomoe ga Yuku!",
-        "song": "Kimagure ONLY WAY",
-        "artist_raw": "Yazz And The Plastic Population",
-        "artist_arr": [
-            "Yazz And The Plastic Population"
-        ],
-        "composer": "George Jackson, Johnny Henderson",
-        "arranger": "The Plastic Population",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=7199",
-        "anime_type": "OVA",
-        "vintage": "Fall 1991",
-        "genres_raw": [
-            "Adventure",
-            "Drama"
-        ],
-        "tags_raw": [
-            "Shoujo",
-            "Crime"
-        ],
-        "difficulty": "10.44",
-        "video_url": "https://naedist.animemusicquiz.com/ic16td.mp3",
-        "guessers_flat": [],
-        "guessers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "listers_flat": [],
-        "listers_hover": [
-            "Team ArisuTachibana: None",
-            "Team musteflott: None"
-        ],
-        "room_players": [
-            "ArisuTachibana",
-            "Ilffam",
-            "Orfey",
-            "YoshiApelao",
-            "asdf",
-            "karira40",
-            "mitsorubi",
-            "musteflott"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [],
-        "alts": [],
-        "start_sample": 31
-    },
-    {
         "romaji": "Tonari no Kaibutsu-kun",
         "english": "My Little Monster",
         "song": "Q&A Recital!",
@@ -26332,6 +26190,67 @@
         ],
         "alts": [],
         "start_sample": 12
+    },
+    {
+        "romaji": "Tottoko Hamtarou: Ham-chans no Mezase! Ham-Ham Kin Medal - Hashire! Hashire! Daisakusen",
+        "english": "Hamtaro: Ham-Ham Games",
+        "song": "Mezase! Goal ~Daiji na Nakama to~",
+        "artist_raw": "Ham-chans",
+        "artist_arr": [
+            "Ham-chans"
+        ],
+        "composer": "Motoyoshi Iwasaki",
+        "arranger": "Motoyoshi Iwasaki",
+        "type": "Ending 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=5156",
+        "anime_type": "OVA",
+        "vintage": "Fall 2004",
+        "genres_raw": [
+            "Adventure",
+            "Comedy",
+            "Fantasy",
+            "Sports"
+        ],
+        "tags_raw": [
+            "Kids",
+            "Athletics",
+            "Animals",
+            "Primarily Animal Cast"
+        ],
+        "difficulty": "16.37",
+        "video_url": "https://eudist.animemusicquiz.com/r7wm5n.mp3",
+        "guessers_flat": [
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team Mami: Mami (19.68)",
+            "Team ArisuTachibana: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [
+            "mami"
+        ],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            8
+        ],
+        "alts": [],
+        "start_sample": 42
     },
     {
         "romaji": "Toushinden",
@@ -26758,6 +26677,65 @@
         "start_sample": 13
     },
     {
+        "romaji": "Uchuujin Pipi",
+        "english": "Uchuujin Pipi",
+        "song": "Uchuujin Pipi",
+        "artist_raw": "Meiko Nakamura",
+        "artist_arr": [
+            "Meiko Nakamura"
+        ],
+        "composer": "Isao Tomita",
+        "arranger": "Isao Tomita",
+        "type": "Opening 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=23337",
+        "anime_type": "TV",
+        "vintage": "Spring 1965",
+        "genres_raw": [],
+        "tags_raw": [
+            "Kids"
+        ],
+        "difficulty": "31.04",
+        "video_url": "https://eudist.animemusicquiz.com/kwkh5g.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "zokie",
+            "asdf",
+            "ArisuTachibana",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (4.54), Orfey (4.82), asdf (2.87)",
+            "Team Mami: Mami (19.55), zokie (3.61)"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            8,
+            4,
+            4,
+            8
+        ],
+        "alts": [],
+        "start_sample": 27
+    },
+    {
         "romaji": "UFO Princess Walküre",
         "english": "UFO Ultramaiden Valkyrie",
         "song": "Save♥",
@@ -26809,6 +26787,141 @@
         ],
         "alts": [],
         "start_sample": 45
+    },
+    {
+        "romaji": "Umeboshi Denka",
+        "english": "Umeboshi Denka",
+        "song": "Umeboshi Denka ga Konnichiwa",
+        "artist_raw": "Susumu Ishikawa & Kazuko Sugiyama",
+        "artist_arr": [
+            "Susumu Ishikawa & Kazuko Sugiyama"
+        ],
+        "composer": "Kunihiko Suzuki",
+        "arranger": "Hajime Hayashi",
+        "type": "Opening 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=1735",
+        "anime_type": "TV",
+        "vintage": "Spring 1969",
+        "genres_raw": [
+            "Comedy"
+        ],
+        "tags_raw": [],
+        "difficulty": "26.17",
+        "video_url": "https://eudist.animemusicquiz.com/mefshr.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "asdf",
+            "ArisuTachibana"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (3.99), Orfey (4.90), asdf (4.68)",
+            "Team Mami: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [
+            "asdf",
+            "arisutachibana",
+            "orfey"
+        ],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            4,
+            4
+        ],
+        "alts": [],
+        "start_sample": 24
+    },
+    {
+        "romaji": "Umibe no Étranger",
+        "english": "The Stranger by the Shore",
+        "song": "Zokkon",
+        "artist_raw": "MONO NO AWARE",
+        "artist_arr": [
+            "MONO NO AWARE"
+        ],
+        "composer": "Shukei Tamaoki",
+        "arranger": "MONO NO AWARE",
+        "type": "Ending 1",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=23373",
+        "anime_type": "Movie",
+        "vintage": "Summer 2020",
+        "genres_raw": [
+            "Drama",
+            "Romance",
+            "Slice of Life"
+        ],
+        "tags_raw": [
+            "Boys' Love",
+            "Primarily Adult Cast",
+            "Age Gap",
+            "Time Skip",
+            "Bullying",
+            "Bisexual",
+            "Writing",
+            "LGBTQ+ Themes",
+            "Cute Boys Doing Cute Things",
+            "Coastal",
+            "Cohabitation"
+        ],
+        "difficulty": "25.03",
+        "video_url": "https://eudist.animemusicquiz.com/ofhke5.mp3",
+        "guessers_flat": [
+            "Orfey",
+            "asdf",
+            "Altina",
+            "ArisuTachibana",
+            "Mami"
+        ],
+        "guessers_hover": [
+            "Team ArisuTachibana: ArisuTachibana (2.52), Orfey (3.75), asdf (5.22)",
+            "Team Mami: Mami (5.60), Altina (5.07)"
+        ],
+        "listers_flat": [
+            "Altina",
+            "ArisuTachibana"
+        ],
+        "listers_hover": [
+            "Team ArisuTachibana: ArisuTachibana",
+            "Team Mami: Altina"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            4,
+            4,
+            8,
+            4,
+            8
+        ],
+        "alts": [],
+        "start_sample": 105
     },
     {
         "romaji": "Undead Unluck",
@@ -26946,8 +27059,8 @@
             "piggy"
         ],
         "lives_taken_flat": [
-            "musteflott",
-            "yoshiapelao"
+            "yoshiapelao",
+            "musteflott"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -28031,9 +28144,9 @@
             "xeyz"
         ],
         "lives_taken_flat": [
-            "nekko_khayal",
             "skychael",
-            "cipherspunchbag"
+            "cipherspunchbag",
+            "nekko_khayal"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -28043,6 +28156,85 @@
         ],
         "alts": [],
         "start_sample": 66
+    },
+    {
+        "romaji": "Yomi no Tsugai",
+        "english": "Daemons of the Shadow Realm",
+        "song": "Yomi no Tsugai",
+        "artist_raw": "KOCHO feat. Sai Endo, SAK., Shiori Hongo, Rinko Matsubara, EUREKA REPUBLIC, Hiromi Matsuoka, Tacto Nasu, Paolo Andrea Di Pietro, Keiichi Takada, Kazuma Teranishi, Akira Suenaga",
+        "artist_arr": [
+            "KOCHO feat. Sai Endo",
+            "SAK.",
+            "Shiori Hongo",
+            "Rinko Matsubara",
+            "EUREKA REPUBLIC",
+            "Hiromi Matsuoka",
+            "Tacto Nasu",
+            "Paolo Andrea Di Pietro",
+            "Keiichi Takada",
+            "Kazuma Teranishi",
+            "Akira Suenaga"
+        ],
+        "composer": "Kenichiro Suehiro",
+        "arranger": "Kenichiro Suehiro",
+        "type": "Insert",
+        "chanting": "Yes",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=36881",
+        "anime_type": "TV",
+        "vintage": "Spring 2026",
+        "genres_raw": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Fantasy",
+            "Supernatural"
+        ],
+        "tags_raw": [
+            "Demons",
+            "Shounen",
+            "Gore",
+            "Guns",
+            "Youkai",
+            "Rural",
+            "Archery",
+            "Urban Fantasy",
+            "Conspiracy",
+            "Anachronism",
+            "Twins",
+            "Found Family",
+            "Proxy Battle",
+            "Creature Taming"
+        ],
+        "difficulty": "5.88",
+        "video_url": "https://eudist.animemusicquiz.com/1fi12o.mp3",
+        "guessers_flat": [],
+        "guessers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "listers_flat": [
+            "zokie",
+            "ArisuTachibana"
+        ],
+        "listers_hover": [
+            "Team ArisuTachibana: ArisuTachibana",
+            "Team Mami: zokie"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [],
+        "alts": [],
+        "start_sample": 35
     },
     {
         "romaji": "Yomigaeru Sora: Rescue Wings",
@@ -28394,6 +28586,68 @@
         "start_sample": 42
     },
     {
+        "romaji": "Yuusha-Ou GaoGaiGar Final Grand Glorious Gathering",
+        "english": "The King of Braves GaoGaiGar Final Grand Glorious Gathering",
+        "song": "Itsuka Hoshi no Umi de -Character Version-",
+        "artist_raw": "Maiko Itou, Sayuri, Konami Yoshida, Tomoe Hanba, Nobuyuki Hiyama, Yumi Kakazu, Ayako Kawasumi",
+        "artist_arr": [
+            "Maiko Itou",
+            "Sayuri",
+            "Konami Yoshida",
+            "Tomoe Hanba",
+            "Nobuyuki Hiyama",
+            "Yumi Kakazu",
+            "Ayako Kawasumi"
+        ],
+        "composer": "Kouhei Tanaka",
+        "arranger": "Takayuki Negishi",
+        "type": "Ending 6",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=5086",
+        "anime_type": "TV",
+        "vintage": "Spring 2005",
+        "genres_raw": [
+            "Action",
+            "Mecha",
+            "Sci-Fi"
+        ],
+        "tags_raw": [
+            "Space",
+            "Super Power",
+            "Super Robot"
+        ],
+        "difficulty": "11.21",
+        "video_url": "https://eudist.animemusicquiz.com/d9sobv.mp3",
+        "guessers_flat": [],
+        "guessers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "listers_flat": [],
+        "listers_hover": [
+            "Team ArisuTachibana: None",
+            "Team Mami: None"
+        ],
+        "room_players": [
+            "Altina",
+            "ArisuTachibana",
+            "Mami",
+            "Orfey",
+            "ShiinaMahiru",
+            "asdf",
+            "mitsorubi",
+            "zokie"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [],
+        "alts": [
+            "The King of Braves GaoGaiGar Final",
+            "Yuusha-Ou GaoGaiGar Final"
+        ],
+        "start_sample": 85
+    },
+    {
         "romaji": "Zegapain ADP",
         "english": "Zegapain ADP",
         "song": "Hane yo Senaka ni",
@@ -28577,8 +28831,8 @@
             "piggy"
         ],
         "lives_taken_flat": [
-            "nekko_khayal",
-            "cipherspunchbag"
+            "cipherspunchbag",
+            "nekko_khayal"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
