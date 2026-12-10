@@ -151,15 +151,28 @@ def parse_challonge_bracket(response, request: BracketRequest, page_url: str) ->
 
     return result
 
+_IMPERSONATIONS = ("chrome", "chrome131", "chrome124", "chrome123")
+
 def load_challonge_matches(url: str) -> dict:
     url = url.strip()
     if not urlsplit(url).scheme: url = "https://" + url
 
-    with Session(impersonate = "chrome123") as session:
-        result = _read_page_response(session.get(url, timeout = 20), url)
-        if isinstance(result, BracketRequest): return parse_challonge_bracket(session.get(result.url, timeout = 20), result, url)
+    last_error = None
 
-        return result
+    for impersonate in _IMPERSONATIONS:
+        try:
+            with Session(impersonate = impersonate) as session:
+                result = _read_page_response(session.get(url, timeout = 20), url)
+                if isinstance(result, BracketRequest): return parse_challonge_bracket(session.get(result.url, timeout = 20), result, url)
+
+                return result
+        except ChallongeFetchError as exc:
+            last_error = exc
+            if "HTTP 403" not in str(exc): raise
+        except Exception as exc: last_error = exc
+
+    if last_error is not None: raise last_error
+    raise ChallongeFetchError(f"Could not fetch {url}")
 
 def parse_challonge_display_leader(display_name: str) -> str:
     player_text = (display_name or "").split("|", 1)[0]

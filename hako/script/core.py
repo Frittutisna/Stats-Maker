@@ -6,6 +6,7 @@ from .config        import *
 from .dataloader    import *
 from .dialog        import *
 from .png           import *
+from .statistics    import fetch_challonge_matches
 from .web           import create_dashboard_html
 from collections    import Counter, defaultdict
 from pathlib        import Path
@@ -79,6 +80,7 @@ class TourAnalyzer:
         self.id_database        = {}
         self.player_acronyms    = {}
         self.main_roster_names  = set()
+        self.challonge_matches  = None
 
         self.player_song_details    = defaultdict(_nested_list_defaultdict)
         self.tour_song_details      = defaultdict(list)
@@ -779,7 +781,8 @@ class TourAnalyzer:
             for item in path_dir.iterdir():
                 if item.is_file(): item.unlink()
 
-        watched_valid = self.missing_list_count <= THRESH_WTCH
+        watched_valid           = self.missing_list_count <= THRESH_WTCH
+        self.challonge_matches  = fetch_challonge_matches(self) if self.use_teams else []
 
         tasks = [
             (create_player_png,     (self, self.elo_map, watched_valid, stage, png_path, self.apps, prefix, self.exp_map, self.base_exp, self.new_players, self.val_str)),

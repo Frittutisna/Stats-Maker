@@ -330,15 +330,7 @@ def compute_tour_stats(analyzer, use_teams: bool, watched: bool) -> list:
 
     return stats
 
-def compute_team_rows(analyzer, assigns: dict, t1_lookup: dict) -> pd.DataFrame:
-    if not getattr(analyzer, "use_teams", False): return pd.DataFrame()
-
-    if not t1_lookup:
-        for tid, players in analyzer.rosters.items():
-            if players:
-                sorted_players = sorted(list(players), key=str.lower)
-                t1_lookup[tid] = sorted_players[0]
-
+def fetch_challonge_matches(analyzer) -> list[dict]:
     chal_matches = []
 
     if getattr(analyzer, "challonge_choice", "No") == "Yes":
@@ -358,8 +350,21 @@ def compute_team_rows(analyzer, assigns: dict, t1_lookup: dict) -> pd.DataFrame:
                 for _, rounds in s_data.get("matches_by_round", {}).items(): chal_matches.extend(rounds)
             except Exception as e: print(f"[!] Failed to fetch Challonge data: {e}")
 
-    alias_map   = {}
-    alias_path  = analyzer.tour_dir / TXT_ALIAS
+    return chal_matches
+
+def compute_team_rows(analyzer, assigns: dict, t1_lookup: dict) -> pd.DataFrame:
+    if not getattr(analyzer, "use_teams", False): return pd.DataFrame()
+
+    if not t1_lookup:
+        for tid, players in analyzer.rosters.items():
+            if players:
+                sorted_players = sorted(list(players), key=str.lower)
+                t1_lookup[tid] = sorted_players[0]
+
+    cached_matches  = getattr(analyzer, "challonge_matches", None)
+    chal_matches    = cached_matches if cached_matches is not None else fetch_challonge_matches(analyzer)
+    alias_map       = {}
+    alias_path      = analyzer.tour_dir / TXT_ALIAS
 
     if alias_path.exists():
         with open(alias_path, "r", encoding = "utf-8") as f:

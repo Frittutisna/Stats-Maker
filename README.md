@@ -1,4 +1,4 @@
-# Hako Stats v1.6.1
+# Hako Stats v1.7.0
 
 ## Changelog
 1. Updated Challonge integration
