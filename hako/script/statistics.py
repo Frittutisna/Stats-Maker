@@ -1,10 +1,8 @@
-import json, re
 import numpy    as np
 import pandas   as pd
 
 from .config        import *
 from .integrations  import *
-from bs4            import BeautifulSoup
 from collections    import defaultdict
 
 def get_threshold_borders(analyzer, df_gr_series) -> list[int]:
@@ -356,21 +354,8 @@ def compute_team_rows(analyzer, assigns: dict, t1_lookup: dict) -> pd.DataFrame:
 
         if chal_link:
             try:
-                html = download_challonge_page(chal_link)
-                soup = BeautifulSoup(html, "lxml")
-
-                for script in soup.find_all("script"):
-                    if script.string and "window._initialStoreState" in script.string:
-                        match = re.search(r"window\._initialStoreState\['TournamentStore'\]\s*=\s*({.*?});", script.string, re.DOTALL)
-
-                        if match:
-                            data_str    = match.group(1).replace("'", '"')
-                            data_str    = re.sub(r",\s*}", "}", data_str)
-                            data_str    = re.sub(r",\s*]", "]", data_str)
-                            s_data      = json.loads(data_str)
-
-                            for _, rounds in s_data.get("matches_by_round", {}).items(): chal_matches.extend(rounds)
-                            break
+                s_data = load_challonge_matches(chal_link)
+                for _, rounds in s_data.get("matches_by_round", {}).items(): chal_matches.extend(rounds)
             except Exception as e: print(f"[!] Failed to fetch Challonge data: {e}")
 
     alias_map   = {}
@@ -400,11 +385,15 @@ def compute_team_rows(analyzer, assigns: dict, t1_lookup: dict) -> pd.DataFrame:
         w_count, l_count, t_count   = 0, 0, 0
 
         for m in chal_matches:
+            if not m.get("player1") or not m.get("player2"): continue
+
             scores = m.get("scores")
             if not isinstance(scores, list) or len(scores) < 2: continue
 
             try                 : s1, s2 = int(scores[0]), int(scores[1])
             except Exception    : continue
+
+            if s1 == s2 and str(m.get("state", "")).casefold() not in {"complete", "completed"}: continue
 
             p1_leader = parse_challonge_display_leader(m["player1"].get("display_name", ""))
             p2_leader = parse_challonge_display_leader(m["player2"].get("display_name", ""))
