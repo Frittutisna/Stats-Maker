@@ -118,7 +118,7 @@ class JSONEditor(tk.Tk):
             selectforeground    = "white",
             font                = self.font_regular,
             bd                  = 0,
-            highlightthickness = 0
+            highlightthickness  = 0
         )
 
         self.new_player_entry.pack(fill = tk.BOTH, expand = True, padx = 5)
