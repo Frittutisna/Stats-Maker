@@ -1,0 +1,3278 @@
+{
+    "prefix": "Watched Tour: R2",
+    "use_teams": true,
+    "watched": true,
+    "num_x": 8,
+    "num_y": 8,
+    "c0": "#C83232",
+    "c1": "#7D327D",
+    "c2": "#3232C8",
+    "json_players": [
+        {
+            "Player": {
+                "count": "Progenitor",
+                "details": []
+            },
+            "Team": "Progenitor",
+            "Tier": "1",
+            "Elo": "53.45",
+            "GR": {
+                "count": 72.41379310344827,
+                "details": [
+                    "21/29",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✓ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "GR Δ": "19.43",
+            "GR Score": 60,
+            "UF": "51.12",
+            "UF Δ": "-78.43",
+            "UF Score": 71,
+            "Total Score": 66,
+            "1/8s": {
+                "count": 1,
+                "details": [
+                    "Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo"
+                ]
+            },
+            "2/8s": {
+                "count": 1,
+                "details": [
+                    "Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (covered by HakoHoka)"
+                ]
+            },
+            "7/8s": {
+                "count": 0,
+                "details": []
+            },
+            "Mean Over-8": "4.81",
+            "Lives Taken": {
+                "count": 2,
+                "details": [
+                    "Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (from Team AitsukiNakuru)",
+                    "Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo (from Team AitsukiNakuru)"
+                ]
+            },
+            "Lives Saved": {
+                "count": 1,
+                "details": [
+                    "Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez (from Team AitsukiNakuru)"
+                ]
+            },
+            "OP GR": {
+                "count": 100.0,
+                "details": [
+                    "5/5",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez"
+                ]
+            },
+            "OP Δ": "45.28",
+            "ED GR": {
+                "count": 90.9090909090909,
+                "details": [
+                    "10/11",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "ED Δ": "27.62",
+            "IN GR": {
+                "count": 46.15384615384615,
+                "details": [
+                    "6/13",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✓ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "IN Δ": "4.38",
+            "Rigs": 17,
+            "Rig Rate": "58.62",
+            "Rig Rate Δ": "19.60",
+            "Solo Rigs": {
+                "count": 2,
+                "details": [
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "Solo Rig Rate": "11.76",
+            "Rig Over-8": "4.35",
+            "Over-8 Δ": "-0.46",
+            "Rig GR": {
+                "count": 88.23529411764706,
+                "details": [
+                    "15/17",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "Rig Δ": "5.12",
+            "Off GR": {
+                "count": 50.0,
+                "details": [
+                    "6/12",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✓ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "Off Δ": "16.33",
+            "Rig Surplus": "19.05",
+            "Mean Difficulty Hit": {
+                "count": 29.489739220463733,
+                "details": [
+                    "Minimum: 19.40",
+                    "Median: 29.57",
+                    "Maximum: 39.37",
+                    "Standard Deviation: 6.28"
+                ]
+            },
+            "Median Vintage Hit": {
+                "count": 2016.75,
+                "details": [
+                    "Minimum: 1982.75",
+                    "Mean: 2015.30",
+                    "Maximum: 2025.5",
+                    "Standard Deviation: 8.99"
+                ]
+            },
+            "Median Time": {
+                "count": 4.53,
+                "details": [
+                    "Minimum: 3.46",
+                    "Mean: 7.28",
+                    "Maximum: 19.81",
+                    "Standard Deviation: 4.76"
+                ]
+            },
+            "Chant GR": {
+                "count": 100.0,
+                "details": [
+                    "2/2",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            }
+        },
+        {
+            "Player": {
+                "count": "AitsukiNakuru",
+                "details": []
+            },
+            "Team": "AitsukiNakuru",
+            "Tier": "1",
+            "Elo": "46.42",
+            "GR": {
+                "count": 58.620689655172406,
+                "details": [
+                    "17/29",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✓ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "GR Δ": "12.20",
+            "GR Score": 45,
+            "UF": "34.86",
+            "UF Δ": "-74.10",
+            "UF Score": 59,
+            "Total Score": 52,
+            "1/8s": {
+                "count": 0,
+                "details": []
+            },
+            "2/8s": {
+                "count": 2,
+                "details": [
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (blocked by PotassiumF)",
+                    "World Dai Star (IN): Etoile by Maria Naganawa (blocked by Bommie)"
+                ]
+            },
+            "7/8s": {
+                "count": 0,
+                "details": []
+            },
+            "Mean Over-8": "5.12",
+            "Lives Taken": {
+                "count": 0,
+                "details": []
+            },
+            "Lives Saved": {
+                "count": 4,
+                "details": [
+                    "Busamen Gachi Fighter (OP1): My Way by TEMPEST (from Team Progenitor)",
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (from PotassiumF in Team Progenitor)",
+                    "World Dai Star (IN): Etoile by Maria Naganawa (from Bommie in Team Progenitor)",
+                    "Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako (from Team Progenitor)"
+                ]
+            },
+            "OP GR": {
+                "count": 80.0,
+                "details": [
+                    "4/5",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez"
+                ]
+            },
+            "OP Δ": "34.58",
+            "ED GR": {
+                "count": 63.63636363636363,
+                "details": [
+                    "7/11",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "ED Δ": "20.13",
+            "IN GR": {
+                "count": 46.15384615384615,
+                "details": [
+                    "6/13",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✓ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "IN Δ": "-4.23",
+            "Rigs": 14,
+            "Rig Rate": "48.28",
+            "Rig Rate Δ": "5.23",
+            "Solo Rigs": {
+                "count": 3,
+                "details": [
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi"
+                ]
+            },
+            "Solo Rig Rate": "21.43",
+            "Rig Over-8": "4.14",
+            "Over-8 Δ": "-0.97",
+            "Rig GR": {
+                "count": 71.42857142857143,
+                "details": [
+                    "10/14",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✓ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "Rig Δ": "-4.46",
+            "Off GR": {
+                "count": 46.666666666666664,
+                "details": [
+                    "7/15",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "Off Δ": "22.64",
+            "Rig Surplus": "17.65",
+            "Mean Difficulty Hit": {
+                "count": 29.75197199670708,
+                "details": [
+                    "Minimum: 19.72",
+                    "Median: 30.57",
+                    "Maximum: 39.37",
+                    "Standard Deviation: 6.25"
+                ]
+            },
+            "Median Vintage Hit": {
+                "count": 2018.75,
+                "details": [
+                    "Minimum: 1982.75",
+                    "Mean: 2016.22",
+                    "Maximum: 2025.5",
+                    "Standard Deviation: 9.10"
+                ]
+            },
+            "Median Time": {
+                "count": 8.137,
+                "details": [
+                    "Minimum: 5.01",
+                    "Mean: 10.54",
+                    "Maximum: 20.11",
+                    "Standard Deviation: 5.42"
+                ]
+            },
+            "Chant GR": {
+                "count": 100.0,
+                "details": [
+                    "2/2",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            }
+        },
+        {
+            "Player": {
+                "count": "Bommie",
+                "details": []
+            },
+            "Team": "Progenitor",
+            "Tier": "2",
+            "Elo": "41.38",
+            "GR": {
+                "count": 55.172413793103445,
+                "details": [
+                    "16/29",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✓ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "GR Δ": "13.74",
+            "GR Score": 81,
+            "UF": "32.48",
+            "UF Δ": "-57.82",
+            "UF Score": 65,
+            "Total Score": 73,
+            "1/8s": {
+                "count": 0,
+                "details": []
+            },
+            "2/8s": {
+                "count": 1,
+                "details": [
+                    "World Dai Star (IN): Etoile by Maria Naganawa (blocked by AitsukiNakuru)"
+                ]
+            },
+            "7/8s": {
+                "count": 0,
+                "details": []
+            },
+            "Mean Over-8": "5.06",
+            "Lives Taken": {
+                "count": 0,
+                "details": []
+            },
+            "Lives Saved": {
+                "count": 1,
+                "details": [
+                    "World Dai Star (IN): Etoile by Maria Naganawa (from AitsukiNakuru)"
+                ]
+            },
+            "OP GR": {
+                "count": 60.0,
+                "details": [
+                    "3/5",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez"
+                ]
+            },
+            "OP Δ": "27.11",
+            "ED GR": {
+                "count": 72.72727272727273,
+                "details": [
+                    "8/11",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "ED Δ": "38.71",
+            "IN GR": {
+                "count": 38.46153846153847,
+                "details": [
+                    "5/13",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✓ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "IN Δ": "-14.34",
+            "Rigs": 15,
+            "Rig Rate": "51.72",
+            "Rig Rate Δ": "10.49",
+            "Solo Rigs": {
+                "count": 0,
+                "details": []
+            },
+            "Solo Rig Rate": "0.00",
+            "Rig Over-8": "4.67",
+            "Over-8 Δ": "-0.40",
+            "Rig GR": {
+                "count": 86.66666666666667,
+                "details": [
+                    "13/15",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✓ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "Rig Δ": "7.65",
+            "Off GR": {
+                "count": 21.428571428571427,
+                "details": [
+                    "3/14",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "Off Δ": "6.42",
+            "Rig Surplus": "6.25",
+            "Mean Difficulty Hit": {
+                "count": 28.993153268573785,
+                "details": [
+                    "Minimum: 19.40",
+                    "Median: 29.75",
+                    "Maximum: 39.37",
+                    "Standard Deviation: 6.40"
+                ]
+            },
+            "Median Vintage Hit": {
+                "count": 2018.875,
+                "details": [
+                    "Minimum: 2012.25",
+                    "Mean: 2018.67",
+                    "Maximum: 2025.5",
+                    "Standard Deviation: 3.44"
+                ]
+            },
+            "Median Time": {
+                "count": 5.609,
+                "details": [
+                    "Minimum: 2.84",
+                    "Mean: 5.88",
+                    "Maximum: 14.14",
+                    "Standard Deviation: 3.05"
+                ]
+            },
+            "Chant GR": {
+                "count": 100.0,
+                "details": [
+                    "2/2",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            }
+        },
+        {
+            "Player": {
+                "count": "PotassiumF",
+                "details": []
+            },
+            "Team": "Progenitor",
+            "Tier": "3",
+            "Elo": "38.10",
+            "GR": {
+                "count": 51.724137931034484,
+                "details": [
+                    "15/29",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "GR Δ": "14.30",
+            "GR Score": 89,
+            "UF": "27.57",
+            "UF Δ": "-51.57",
+            "UF Score": 60,
+            "Total Score": 74,
+            "1/8s": {
+                "count": 0,
+                "details": []
+            },
+            "2/8s": {
+                "count": 1,
+                "details": [
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (blocked by AitsukiNakuru)"
+                ]
+            },
+            "7/8s": {
+                "count": 1,
+                "details": [
+                    "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna"
+                ]
+            },
+            "Mean Over-8": "5.20",
+            "Lives Taken": {
+                "count": 0,
+                "details": []
+            },
+            "Lives Saved": {
+                "count": 1,
+                "details": [
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (from AitsukiNakuru)"
+                ]
+            },
+            "OP GR": {
+                "count": 80.0,
+                "details": [
+                    "4/5",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez"
+                ]
+            },
+            "OP Δ": "44.74",
+            "ED GR": {
+                "count": 54.54545454545454,
+                "details": [
+                    "6/11",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "ED Δ": "20.40",
+            "IN GR": {
+                "count": 38.46153846153847,
+                "details": [
+                    "5/13",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "IN Δ": "-3.75",
+            "Rigs": 9,
+            "Rig Rate": "31.03",
+            "Rig Rate Δ": "3.22",
+            "Solo Rigs": {
+                "count": 1,
+                "details": [
+                    "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ..."
+                ]
+            },
+            "Solo Rig Rate": "11.11",
+            "Rig Over-8": "4.89",
+            "Over-8 Δ": "-0.31",
+            "Rig GR": {
+                "count": 100.0,
+                "details": [
+                    "9/9",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "Rig Δ": "8.37",
+            "Off GR": {
+                "count": 30.0,
+                "details": [
+                    "6/20",
+                    "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "Off Δ": "13.70",
+            "Rig Surplus": "40.00",
+            "Mean Difficulty Hit": {
+                "count": 30.629337588666882,
+                "details": [
+                    "Minimum: 19.89",
+                    "Median: 30.95",
+                    "Maximum: 39.37",
+                    "Standard Deviation: 6.00"
+                ]
+            },
+            "Median Vintage Hit": {
+                "count": 2016.75,
+                "details": [
+                    "Minimum: 1982.75",
+                    "Mean: 2015.47",
+                    "Maximum: 2025.5",
+                    "Standard Deviation: 9.44"
+                ]
+            },
+            "Median Time": {
+                "count": 6.36,
+                "details": [
+                    "Minimum: 3.24",
+                    "Mean: 7.42",
+                    "Maximum: 13.80",
+                    "Standard Deviation: 3.30"
+                ]
+            },
+            "Chant GR": {
+                "count": 100.0,
+                "details": [
+                    "2/2",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            }
+        },
+        {
+            "Player": {
+                "count": "comete",
+                "details": []
+            },
+            "Team": "AitsukiNakuru",
+            "Tier": "2",
+            "Elo": "44.60",
+            "GR": {
+                "count": 48.275862068965516,
+                "details": [
+                    "14/29",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "GR Δ": "3.68",
+            "GR Score": 8,
+            "UF": "20.50",
+            "UF Δ": "-75.49",
+            "UF Score": 15,
+            "Total Score": 12,
+            "1/8s": {
+                "count": 0,
+                "details": []
+            },
+            "2/8s": {
+                "count": 0,
+                "details": []
+            },
+            "7/8s": {
+                "count": 0,
+                "details": []
+            },
+            "Mean Over-8": "5.50",
+            "Lives Taken": {
+                "count": 0,
+                "details": []
+            },
+            "Lives Saved": {
+                "count": 1,
+                "details": [
+                    "Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES) (from Team Progenitor)"
+                ]
+            },
+            "OP GR": {
+                "count": 80.0,
+                "details": [
+                    "4/5",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez"
+                ]
+            },
+            "OP Δ": "12.67",
+            "ED GR": {
+                "count": 63.63636363636363,
+                "details": [
+                    "7/11",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "ED Δ": "20.80",
+            "IN GR": {
+                "count": 23.076923076923077,
+                "details": [
+                    "3/13",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "IN Δ": "-12.31",
+            "Rigs": 9,
+            "Rig Rate": "31.03",
+            "Rig Rate Δ": "-6.03",
+            "Solo Rigs": {
+                "count": 1,
+                "details": [
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz"
+                ]
+            },
+            "Solo Rig Rate": "11.11",
+            "Rig Over-8": "5.22",
+            "Over-8 Δ": "-0.28",
+            "Rig GR": {
+                "count": 66.66666666666666,
+                "details": [
+                    "6/9",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            },
+            "Rig Δ": "-6.37",
+            "Off GR": {
+                "count": 40.0,
+                "details": [
+                    "8/20",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "Off Δ": "13.16",
+            "Rig Surplus": "35.71",
+            "Mean Difficulty Hit": {
+                "count": 32.02328405273645,
+                "details": [
+                    "Minimum: 19.72",
+                    "Median: 31.17",
+                    "Maximum: 39.37",
+                    "Standard Deviation: 5.35"
+                ]
+            },
+            "Median Vintage Hit": {
+                "count": 2016.5,
+                "details": [
+                    "Minimum: 1982.75",
+                    "Mean: 2014.41",
+                    "Maximum: 2021.75",
+                    "Standard Deviation: 9.35"
+                ]
+            },
+            "Median Time": {
+                "count": 5.994,
+                "details": [
+                    "Minimum: 3.07",
+                    "Mean: 7.24",
+                    "Maximum: 14.81",
+                    "Standard Deviation: 3.66"
+                ]
+            },
+            "Chant GR": {
+                "count": 0.0,
+                "details": [
+                    "0/2",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            }
+        },
+        {
+            "Player": {
+                "count": "oolli",
+                "details": []
+            },
+            "Team": "AitsukiNakuru",
+            "Tier": "4",
+            "Elo": "32.26",
+            "GR": {
+                "count": 37.93103448275862,
+                "details": [
+                    "11/29",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "GR Δ": "5.15",
+            "GR Score": 71,
+            "UF": "11.37",
+            "UF Δ": "-54.96",
+            "UF Score": 4,
+            "Total Score": 38,
+            "1/8s": {
+                "count": 0,
+                "details": []
+            },
+            "2/8s": {
+                "count": 0,
+                "details": []
+            },
+            "7/8s": {
+                "count": 0,
+                "details": []
+            },
+            "Mean Over-8": "6.00",
+            "Lives Taken": {
+                "count": 0,
+                "details": []
+            },
+            "Lives Saved": {
+                "count": 0,
+                "details": []
+            },
+            "OP GR": {
+                "count": 60.0,
+                "details": [
+                    "3/5",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez"
+                ]
+            },
+            "OP Δ": "31.32",
+            "ED GR": {
+                "count": 54.54545454545454,
+                "details": [
+                    "6/11",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "ED Δ": "22.65",
+            "IN GR": {
+                "count": 15.384615384615385,
+                "details": [
+                    "2/13",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "IN Δ": "-19.42",
+            "Rigs": 11,
+            "Rig Rate": "37.93",
+            "Rig Rate Δ": "-0.11",
+            "Solo Rigs": {
+                "count": 0,
+                "details": []
+            },
+            "Solo Rig Rate": "0.00",
+            "Rig Over-8": "5.27",
+            "Over-8 Δ": "-0.73",
+            "Rig GR": {
+                "count": 81.81818181818183,
+                "details": [
+                    "9/11",
+                    "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa"
+                ]
+            },
+            "Rig Δ": "8.04",
+            "Off GR": {
+                "count": 11.11111111111111,
+                "details": [
+                    "2/18",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "Off Δ": "3.53",
+            "Rig Surplus": "0.00",
+            "Mean Difficulty Hit": {
+                "count": 32.58286563654041,
+                "details": [
+                    "Minimum: 19.89",
+                    "Median: 31.39",
+                    "Maximum: 39.37",
+                    "Standard Deviation: 5.50"
+                ]
+            },
+            "Median Vintage Hit": {
+                "count": 2018.75,
+                "details": [
+                    "Minimum: 1982.75",
+                    "Mean: 2014.23",
+                    "Maximum: 2021.75",
+                    "Standard Deviation: 10.53"
+                ]
+            },
+            "Median Time": {
+                "count": 5.619,
+                "details": [
+                    "Minimum: 4.08",
+                    "Mean: 8.54",
+                    "Maximum: 17.86",
+                    "Standard Deviation: 4.72"
+                ]
+            },
+            "Chant GR": {
+                "count": 100.0,
+                "details": [
+                    "2/2",
+                    "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            }
+        },
+        {
+            "Player": {
+                "count": "FurLain",
+                "details": []
+            },
+            "Team": "AitsukiNakuru",
+            "Tier": "3",
+            "Elo": "33.52",
+            "GR": {
+                "count": 31.03448275862069,
+                "details": [
+                    "9/29",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✓ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "GR Δ": "-2.95",
+            "GR Score": 12,
+            "UF": "32.89",
+            "UF Δ": "-62.96",
+            "UF Score": 80,
+            "Total Score": 46,
+            "1/8s": {
+                "count": 2,
+                "details": [
+                    "Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori"
+                ]
+            },
+            "2/8s": {
+                "count": 0,
+                "details": []
+            },
+            "7/8s": {
+                "count": 1,
+                "details": [
+                    "Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi"
+                ]
+            },
+            "Mean Over-8": "4.56",
+            "Lives Taken": {
+                "count": 2,
+                "details": [
+                    "Eyedrops (IN): Me ga Megasukashon by Eri Kitamura (from Team Progenitor)",
+                    "Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori (from Team Progenitor)"
+                ]
+            },
+            "Lives Saved": {
+                "count": 1,
+                "details": [
+                    "Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia (from Progenitor/Bommie)"
+                ]
+            },
+            "OP GR": {
+                "count": 60.0,
+                "details": [
+                    "3/5",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez"
+                ]
+            },
+            "OP Δ": "-5.86",
+            "ED GR": {
+                "count": 36.36363636363637,
+                "details": [
+                    "4/11",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "ED Δ": "6.92",
+            "IN GR": {
+                "count": 15.384615384615385,
+                "details": [
+                    "2/13",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✓ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "IN Δ": "-7.38",
+            "Rigs": 7,
+            "Rig Rate": "24.14",
+            "Rig Rate Δ": "5.99",
+            "Solo Rigs": {
+                "count": 1,
+                "details": [
+                    "✓ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura"
+                ]
+            },
+            "Solo Rig Rate": "14.29",
+            "Rig Over-8": "3.57",
+            "Over-8 Δ": "-0.98",
+            "Rig GR": {
+                "count": 85.71428571428571,
+                "details": [
+                    "6/7",
+                    "✓ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✓ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa"
+                ]
+            },
+            "Rig Δ": "-5.69",
+            "Off GR": {
+                "count": 13.636363636363635,
+                "details": [
+                    "3/22",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "Off Δ": "-7.67",
+            "Rig Surplus": "22.22",
+            "Mean Difficulty Hit": {
+                "count": 29.07714802934945,
+                "details": [
+                    "Minimum: 18.56",
+                    "Median: 29.57",
+                    "Maximum: 38.30",
+                    "Standard Deviation: 7.73"
+                ]
+            },
+            "Median Vintage Hit": {
+                "count": 2018.75,
+                "details": [
+                    "Minimum: 2010.75",
+                    "Mean: 2018.17",
+                    "Maximum: 2025.25",
+                    "Standard Deviation: 4.01"
+                ]
+            },
+            "Median Time": {
+                "count": 5.955,
+                "details": [
+                    "Minimum: 4.28",
+                    "Mean: 6.75",
+                    "Maximum: 12.38",
+                    "Standard Deviation: 2.33"
+                ]
+            },
+            "Chant GR": {
+                "count": 0.0,
+                "details": [
+                    "0/2",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            }
+        },
+        {
+            "Player": {
+                "count": "HakoHoka",
+                "details": []
+            },
+            "Team": "Progenitor",
+            "Tier": "4",
+            "Elo": "22.05",
+            "GR": {
+                "count": 17.24137931034483,
+                "details": [
+                    "5/29",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✓ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "GR Δ": "-3.61",
+            "GR Score": 45,
+            "UF": "18.43",
+            "UF Δ": "-32.12",
+            "UF Score": 77,
+            "Total Score": 61,
+            "1/8s": {
+                "count": 1,
+                "details": [
+                    "Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa"
+                ]
+            },
+            "2/8s": {
+                "count": 1,
+                "details": [
+                    "Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (covered by Progenitor)"
+                ]
+            },
+            "7/8s": {
+                "count": 1,
+                "details": [
+                    "Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa"
+                ]
+            },
+            "Mean Over-8": "5.00",
+            "Lives Taken": {
+                "count": 2,
+                "details": [
+                    "Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (from Team AitsukiNakuru)",
+                    "Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa (from Team AitsukiNakuru)"
+                ]
+            },
+            "Lives Saved": {
+                "count": 0,
+                "details": []
+            },
+            "OP GR": {
+                "count": 0.0,
+                "details": [
+                    "0/5",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez"
+                ]
+            },
+            "OP Δ": "-21.79",
+            "ED GR": {
+                "count": 45.45454545454545,
+                "details": [
+                    "5/11",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✓ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "ED Δ": "24.15",
+            "IN GR": {
+                "count": 0.0,
+                "details": [
+                    "0/13",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                ]
+            },
+            "IN Δ": "-20.10",
+            "Rigs": 4,
+            "Rig Rate": "13.79",
+            "Rig Rate Δ": "0.44",
+            "Solo Rigs": {
+                "count": 1,
+                "details": [
+                    "✓ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa"
+                ]
+            },
+            "Solo Rig Rate": "25.00",
+            "Rig Over-8": "4.50",
+            "Over-8 Δ": "-0.50",
+            "Rig GR": {
+                "count": 100.0,
+                "details": [
+                    "4/4",
+                    "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                    "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                    "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "✓ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa"
+                ]
+            },
+            "Rig Δ": "4.98",
+            "Off GR": {
+                "count": 4.0,
+                "details": [
+                    "1/25",
+                    "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                    "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                    "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                    "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                    "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                    "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                    "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                    "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                    "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                    "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            },
+            "Off Δ": "-5.44",
+            "Rig Surplus": "20.00",
+            "Mean Difficulty Hit": {
+                "count": 24.70180537328385,
+                "details": [
+                    "Minimum: 7.24",
+                    "Median: 27.88",
+                    "Maximum: 36.70",
+                    "Standard Deviation: 10.06"
+                ]
+            },
+            "Median Vintage Hit": {
+                "count": 2016.75,
+                "details": [
+                    "Minimum: 2000.0",
+                    "Mean: 2013.50",
+                    "Maximum: 2019.75",
+                    "Standard Deviation: 7.22"
+                ]
+            },
+            "Median Time": {
+                "count": 6.131,
+                "details": [
+                    "Minimum: 4.29",
+                    "Mean: 6.42",
+                    "Maximum: 9.30",
+                    "Standard Deviation: 1.84"
+                ]
+            },
+            "Chant GR": {
+                "count": 0.0,
+                "details": [
+                    "0/2",
+                    "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "✗ Sword Art Online: Alicization (IN): Administrator by Remi"
+                ]
+            }
+        }
+    ],
+    "json_hl_rules": {
+        "Elo": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "GR": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "GR Δ": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "GR Score": {
+            "best_idx": 3,
+            "worst_idx": 4
+        },
+        "UF": {
+            "best_idx": 0,
+            "worst_idx": 5
+        },
+        "UF Δ": {
+            "best_idx": 7,
+            "worst_idx": 0
+        },
+        "UF Score": {
+            "best_idx": 6,
+            "worst_idx": 5
+        },
+        "Total Score": {
+            "best_idx": 3,
+            "worst_idx": 4
+        },
+        "1/8s": {
+            "best_idx": 6,
+            "worst_idx": 1
+        },
+        "2/8s": {
+            "best_idx": 1,
+            "worst_idx": 4
+        },
+        "7/8s": {
+            "best_idx": 5,
+            "worst_idx": 3
+        },
+        "Mean Over-8": {
+            "best_idx": 6,
+            "worst_idx": 5
+        },
+        "Lives Taken": {
+            "best_idx": 7,
+            "worst_idx": 1
+        },
+        "Lives Saved": {
+            "best_idx": 1,
+            "worst_idx": 5
+        },
+        "OP GR": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "OP Δ": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "ED GR": {
+            "best_idx": 0,
+            "worst_idx": 6
+        },
+        "ED Δ": {
+            "best_idx": 2,
+            "worst_idx": 6
+        },
+        "IN GR": {
+            "best_idx": 1,
+            "worst_idx": 7
+        },
+        "IN Δ": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "Rigs": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "Rig Rate": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "Rig Rate Δ": {
+            "best_idx": 0,
+            "worst_idx": 4
+        },
+        "Solo Rigs": {
+            "best_idx": 1,
+            "worst_idx": 2
+        },
+        "Solo Rig Rate": {
+            "best_idx": 7,
+            "worst_idx": 2
+        },
+        "Rig Over-8": {
+            "best_idx": 6,
+            "worst_idx": 5
+        },
+        "Over-8 Δ": {
+            "best_idx": 4,
+            "worst_idx": 6
+        },
+        "Rig GR": {
+            "best_idx": 3,
+            "worst_idx": 4
+        },
+        "Rig Δ": {
+            "best_idx": 3,
+            "worst_idx": 4
+        },
+        "Off GR": {
+            "best_idx": 0,
+            "worst_idx": 7
+        },
+        "Off Δ": {
+            "best_idx": 1,
+            "worst_idx": 6
+        },
+        "Rig Surplus": {
+            "best_idx": 3,
+            "worst_idx": 5
+        },
+        "Mean Difficulty Hit": {
+            "best_idx": 7,
+            "worst_idx": 5
+        },
+        "Median Vintage Hit": {
+            "best_idx": 2,
+            "worst_idx": 4
+        },
+        "Median Time": {
+            "best_idx": 0,
+            "worst_idx": 1
+        },
+        "Chant GR": {
+            "best_idx": 5,
+            "worst_idx": 4
+        }
+    },
+    "json_borders": [
+        6,
+        6
+    ],
+    "json_eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+    ],
+    "json_tour_stats": [
+        {
+            "Metric": "Median Vintage",
+            "Value": {
+                "count": "Winter 2018",
+                "details": []
+            }
+        },
+        {
+            "Metric": "Mean Difficulty",
+            "Value": {
+                "count": "26.73",
+                "details": []
+            }
+        },
+        {
+            "Metric": "Mean GR",
+            "Value": {
+                "count": "46.55",
+                "details": []
+            }
+        },
+        {
+            "Metric": "Total 0/8s",
+            "Value": {
+                "count": "3",
+                "details": [
+                    "Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "Hinata no Aoshigure (IN): Fushigi by Spitz",
+                    "The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd"
+                ]
+            }
+        },
+        {
+            "Metric": "Total 1/8s",
+            "Value": {
+                "count": "4",
+                "details": [
+                    "Eyedrops (IN): Me ga Megasukashon by Eri Kitamura (FurLain)",
+                    "Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo (Progenitor)",
+                    "Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori (FurLain)",
+                    "Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa (HakoHoka)"
+                ]
+            }
+        },
+        {
+            "Metric": "Total 2/8s",
+            "Value": {
+                "count": "3",
+                "details": [
+                    "Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (HakoHoka/Progenitor)",
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (PotassiumF/AitsukiNakuru)",
+                    "World Dai Star (IN): Etoile by Maria Naganawa (Bommie/AitsukiNakuru)"
+                ]
+            }
+        },
+        {
+            "Metric": "Total 7/8s",
+            "Value": {
+                "count": "3",
+                "details": [
+                    "Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa (HakoHoka)",
+                    "Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi (FurLain)",
+                    "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna (PotassiumF)"
+                ]
+            }
+        },
+        {
+            "Metric": "Total 8/8s",
+            "Value": {
+                "count": "1",
+                "details": [
+                    "Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014"
+                ]
+            }
+        },
+        {
+            "Metric": "Total 4-0s",
+            "Value": {
+                "count": "0",
+                "details": []
+            }
+        },
+        {
+            "Metric": "Most Popular Genre",
+            "Value": {
+                "count": "Action (13)",
+                "details": [
+                    "Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                    "Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                    "Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                    "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                    "Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                    "Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                    "Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            }
+        },
+        {
+            "Metric": "Most Popular Tag",
+            "Value": {
+                "count": "Tragedy (10)",
+                "details": [
+                    "Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                    "Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                    "Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                    "Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                    "Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                    "Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                    "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                    "Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                    "Sword Art Online: Alicization (IN): Administrator by Remi",
+                    "Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                ]
+            }
+        },
+        {
+            "Metric": "Most 1/8s",
+            "Value": {
+                "count": "FurLain (2)",
+                "details": [
+                    "Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                    "Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori"
+                ]
+            }
+        },
+        {
+            "Metric": "Most 2/8s",
+            "Value": {
+                "count": "AitsukiNakuru (2)",
+                "details": [
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (blocked by PotassiumF)",
+                    "World Dai Star (IN): Etoile by Maria Naganawa (blocked by Bommie)"
+                ]
+            }
+        },
+        {
+            "Metric": "Most 7/8s",
+            "Value": {
+                "count": "HakoHoka (1, 17.24)",
+                "details": [
+                    "Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa"
+                ]
+            }
+        },
+        {
+            "Metric": "Highest GR Without 1/8s",
+            "Value": {
+                "count": "AitsukiNakuru     (58.62)",
+                "details": []
+            }
+        },
+        {
+            "Metric": "Lowest GR With 1/8s",
+            "Value": {
+                "count": "HakoHoka    (17.24,     1)",
+                "details": [
+                    "Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa"
+                ]
+            }
+        },
+        {
+            "Metric": "Best Solo Rig Converter",
+            "Value": {
+                "count": "HakoHoka (100.00, 1/1)",
+                "details": [
+                    "✓ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa"
+                ]
+            }
+        },
+        {
+            "Metric": "Worst Solo Rig Converter",
+            "Value": {
+                "count": "AitsukiNakuru (0.00, 0/3)",
+                "details": [
+                    "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka (0/8)",
+                    "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo (stolen by Progenitor)",
+                    "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi (7/8)"
+                ]
+            }
+        }
+    ],
+    "json_teams": [
+        {
+            "Team Leader": "Progenitor",
+            "Mean Elo": "38.75",
+            "Mean GR": "49.14",
+            "Total 1/8s": {
+                "count": 2,
+                "details": [
+                    "Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo (Progenitor)",
+                    "Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa (HakoHoka)"
+                ]
+            },
+            "Mean Over-8": "5.02",
+            "Rig Synergy": "54.17",
+            "Off Synergy": "25.00",
+            "Shared Rigs": "29.17"
+        },
+        {
+            "Team Leader": "AitsukiNakuru",
+            "Mean Elo": "39.20",
+            "Mean GR": "43.97",
+            "Total 1/8s": {
+                "count": 2,
+                "details": [
+                    "Eyedrops (IN): Me ga Megasukashon by Eri Kitamura (FurLain)",
+                    "Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori (FurLain)"
+                ]
+            },
+            "Mean Over-8": "5.29",
+            "Rig Synergy": "51.14",
+            "Off Synergy": "21.43",
+            "Shared Rigs": "28.79"
+        }
+    ],
+    "json_team_hl_rules": {
+        "Mean Elo": {
+            "best_idx": 1,
+            "worst_idx": 0
+        },
+        "Mean GR": {
+            "best_idx": 0,
+            "worst_idx": 1
+        },
+        "Total 1/8s": {
+            "best_idx": 0,
+            "worst_idx": 0
+        },
+        "Mean Over-8": {
+            "best_idx": 0,
+            "worst_idx": 1
+        },
+        "Rig Synergy": {
+            "best_idx": 0,
+            "worst_idx": 1
+        },
+        "Off Synergy": {
+            "best_idx": 0,
+            "worst_idx": 1
+        },
+        "Shared Rigs": {
+            "best_idx": 0,
+            "worst_idx": 1
+        }
+    },
+    "json_tier_merged": {
+        "1": [
+            {
+                "Player": "AitsukiNakuru",
+                "GR": {
+                    "count": 58.62,
+                    "details": [
+                        "17/29",
+                        "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                        "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                        "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                        "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                        "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                        "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                        "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                        "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                        "✓ World Dai Star (IN): Etoile by Maria Naganawa",
+                        "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Lives Taken": 0,
+                "Lives Taken Details": [],
+                "Lives Saved": 4.0,
+                "Lives Saved Details": [
+                    "Busamen Gachi Fighter (OP1): My Way by TEMPEST (from Team Progenitor)",
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (from PotassiumF in Team Progenitor)",
+                    "World Dai Star (IN): Etoile by Maria Naganawa (from Bommie in Team Progenitor)",
+                    "Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako (from Team Progenitor)"
+                ],
+                "Contribution Rate": {
+                    "count": 23.53,
+                    "details": [
+                        "4/17",
+                        "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST (saved from Team Progenitor)",
+                        "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (saved from PotassiumF in Team Progenitor)",
+                        "✓ World Dai Star (IN): Etoile by Maria Naganawa (saved from Bommie in Team Progenitor)",
+                        "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako (saved from Team Progenitor)"
+                    ]
+                },
+                "Median Time": {
+                    "count": 8.14,
+                    "details": [
+                        "Minimum: 5.01",
+                        "Mean: 10.54",
+                        "Maximum: 20.11",
+                        "Standard Deviation: 5.42"
+                    ]
+                },
+                "Chanting GR": {
+                    "count": 100.0,
+                    "details": [
+                        "2/2",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                }
+            },
+            {
+                "Player": "Progenitor",
+                "GR": {
+                    "count": 72.41,
+                    "details": [
+                        "21/29",
+                        "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                        "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                        "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                        "✓ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                        "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                        "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                        "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                        "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                        "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                        "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Lives Taken": 2,
+                "Lives Taken Details": [
+                    "Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (from Team AitsukiNakuru)",
+                    "Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo (from Team AitsukiNakuru)"
+                ],
+                "Lives Saved": 1.0,
+                "Lives Saved Details": [
+                    "Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez (from Team AitsukiNakuru)"
+                ],
+                "Contribution Rate": {
+                    "count": 14.29,
+                    "details": [
+                        "3/21",
+                        "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (taken from Team AitsukiNakuru)",
+                        "✓ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo (taken from Team AitsukiNakuru)",
+                        "✗ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez (saved from Team AitsukiNakuru)",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Median Time": {
+                    "count": 4.53,
+                    "details": [
+                        "Minimum: 3.46",
+                        "Mean: 7.28",
+                        "Maximum: 19.81",
+                        "Standard Deviation: 4.76"
+                    ]
+                },
+                "Chanting GR": {
+                    "count": 100.0,
+                    "details": [
+                        "2/2",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                }
+            }
+        ],
+        "2": [
+            {
+                "Player": "Bommie",
+                "GR": {
+                    "count": 55.17,
+                    "details": [
+                        "16/29",
+                        "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                        "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                        "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                        "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                        "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                        "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                        "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                        "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                        "✓ World Dai Star (IN): Etoile by Maria Naganawa",
+                        "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Lives Taken": 0,
+                "Lives Taken Details": [],
+                "Lives Saved": 1.0,
+                "Lives Saved Details": [
+                    "World Dai Star (IN): Etoile by Maria Naganawa (from AitsukiNakuru)"
+                ],
+                "Contribution Rate": {
+                    "count": 6.25,
+                    "details": [
+                        "1/16",
+                        "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✗ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✓ World Dai Star (IN): Etoile by Maria Naganawa (saved from AitsukiNakuru)",
+                        "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Median Time": {
+                    "count": 5.61,
+                    "details": [
+                        "Minimum: 2.84",
+                        "Mean: 5.88",
+                        "Maximum: 14.14",
+                        "Standard Deviation: 3.05"
+                    ]
+                },
+                "Chanting GR": {
+                    "count": 100.0,
+                    "details": [
+                        "2/2",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                }
+            },
+            {
+                "Player": "comete",
+                "GR": {
+                    "count": 48.28,
+                    "details": [
+                        "14/29",
+                        "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                        "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                        "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                        "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                        "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                        "✓ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                        "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                        "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                        "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                        "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Lives Taken": 0,
+                "Lives Taken Details": [],
+                "Lives Saved": 1.0,
+                "Lives Saved Details": [
+                    "Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES) (from Team Progenitor)"
+                ],
+                "Contribution Rate": {
+                    "count": 7.14,
+                    "details": [
+                        "1/14",
+                        "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES) (saved from Team Progenitor)",
+                        "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen"
+                    ]
+                },
+                "Median Time": {
+                    "count": 5.99,
+                    "details": [
+                        "Minimum: 3.07",
+                        "Mean: 7.24",
+                        "Maximum: 14.81",
+                        "Standard Deviation: 3.66"
+                    ]
+                },
+                "Chanting GR": {
+                    "count": 0.0,
+                    "details": [
+                        "0/2",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                }
+            }
+        ],
+        "3": [
+            {
+                "Player": "PotassiumF",
+                "GR": {
+                    "count": 51.72,
+                    "details": [
+                        "15/29",
+                        "✓ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                        "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                        "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                        "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                        "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                        "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✓ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✓ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                        "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                        "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                        "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                        "✓ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✓ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Lives Taken": 0,
+                "Lives Taken Details": [],
+                "Lives Saved": 1.0,
+                "Lives Saved Details": [
+                    "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (from AitsukiNakuru)"
+                ],
+                "Contribution Rate": {
+                    "count": 6.67,
+                    "details": [
+                        "1/15",
+                        "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✓ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (saved from AitsukiNakuru)",
+                        "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Median Time": {
+                    "count": 6.36,
+                    "details": [
+                        "Minimum: 3.24",
+                        "Mean: 7.42",
+                        "Maximum: 13.80",
+                        "Standard Deviation: 3.30"
+                    ]
+                },
+                "Chanting GR": {
+                    "count": 100.0,
+                    "details": [
+                        "2/2",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                }
+            },
+            {
+                "Player": "FurLain",
+                "GR": {
+                    "count": 31.03,
+                    "details": [
+                        "9/29",
+                        "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                        "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                        "✓ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                        "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                        "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                        "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✓ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✓ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                        "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                        "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                        "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                        "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Lives Taken": 2,
+                "Lives Taken Details": [
+                    "Eyedrops (IN): Me ga Megasukashon by Eri Kitamura (from Team Progenitor)",
+                    "Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori (from Team Progenitor)"
+                ],
+                "Lives Saved": 1.0,
+                "Lives Saved Details": [
+                    "Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia (from Progenitor/Bommie)"
+                ],
+                "Contribution Rate": {
+                    "count": 33.33,
+                    "details": [
+                        "3/9",
+                        "✓ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura (taken from Team Progenitor)",
+                        "✗ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✓ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia (saved from Progenitor/Bommie)",
+                        "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✓ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori (taken from Team Progenitor)"
+                    ]
+                },
+                "Median Time": {
+                    "count": 5.96,
+                    "details": [
+                        "Minimum: 4.28",
+                        "Mean: 6.75",
+                        "Maximum: 12.38",
+                        "Standard Deviation: 2.33"
+                    ]
+                },
+                "Chanting GR": {
+                    "count": 0.0,
+                    "details": [
+                        "0/2",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                }
+            }
+        ],
+        "4": [
+            {
+                "Player": "HakoHoka",
+                "GR": {
+                    "count": 17.24,
+                    "details": [
+                        "5/29",
+                        "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                        "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                        "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                        "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                        "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                        "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                        "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                        "✓ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                        "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                        "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Lives Taken": 2,
+                "Lives Taken Details": [
+                    "Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (from Team AitsukiNakuru)",
+                    "Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa (from Team AitsukiNakuru)"
+                ],
+                "Lives Saved": 0.0,
+                "Lives Saved Details": [],
+                "Contribution Rate": {
+                    "count": 40.0,
+                    "details": [
+                        "2/5",
+                        "✓ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (taken from Team AitsukiNakuru)",
+                        "✗ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✓ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa (taken from Team AitsukiNakuru)"
+                    ]
+                },
+                "Median Time": {
+                    "count": 6.13,
+                    "details": [
+                        "Minimum: 4.29",
+                        "Mean: 6.42",
+                        "Maximum: 9.30",
+                        "Standard Deviation: 1.84"
+                    ]
+                },
+                "Chanting GR": {
+                    "count": 0.0,
+                    "details": [
+                        "0/2",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                }
+            },
+            {
+                "Player": "oolli",
+                "GR": {
+                    "count": 37.93,
+                    "details": [
+                        "11/29",
+                        "✗ Busamen Gachi Fighter (OP1): My Way by TEMPEST",
+                        "✓ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka",
+                        "✗ Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ...",
+                        "✗ Eyedrops (IN): Me ga Megasukashon by Eri Kitamura",
+                        "✗ Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo",
+                        "✓ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Hinata no Aoshigure (IN): Fushigi by Spitz",
+                        "✗ Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno",
+                        "✗ Idoly Pride (ED3): réaliser by TRINITYAiLE",
+                        "✓ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES)",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✓ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✓ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✗ Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri",
+                        "✗ Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia",
+                        "✓ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✓ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✓ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi",
+                        "✗ The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd",
+                        "✗ Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ...",
+                        "✗ Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa",
+                        "✗ World Dai Star (IN): Etoile by Maria Naganawa",
+                        "✗ Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen",
+                        "✗ Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako"
+                    ]
+                },
+                "Lives Taken": 0,
+                "Lives Taken Details": [],
+                "Lives Saved": 0.0,
+                "Lives Saved Details": [],
+                "Contribution Rate": {
+                    "count": 0.0,
+                    "details": [
+                        "0/11",
+                        "✗ Choujikuu Yousai Macross (ED2): Runner by Mari Iijima",
+                        "✗ Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014",
+                        "✗ Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa",
+                        "✗ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✗ Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi",
+                        "✗ Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana",
+                        "✗ Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura",
+                        "✗ Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO",
+                        "✗ Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna",
+                        "✗ Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez",
+                        "✗ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                },
+                "Median Time": {
+                    "count": 5.62,
+                    "details": [
+                        "Minimum: 4.08",
+                        "Mean: 8.54",
+                        "Maximum: 17.86",
+                        "Standard Deviation: 4.72"
+                    ]
+                },
+                "Chanting GR": {
+                    "count": 100.0,
+                    "details": [
+                        "2/2",
+                        "✓ Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold",
+                        "✓ Sword Art Online: Alicization (IN): Administrator by Remi"
+                    ]
+                }
+            }
+        ]
+    },
+    "json_songs": [
+        {
+            "vintage": 1982.0,
+            "difficulty": 37.53,
+            "correct_count": 5
+        },
+        {
+            "vintage": 2014.0,
+            "difficulty": 27.42,
+            "correct_count": 4
+        },
+        {
+            "vintage": 2025.0,
+            "difficulty": 28.94,
+            "correct_count": 4
+        },
+        {
+            "vintage": 2016.0,
+            "difficulty": 30.95,
+            "correct_count": 5
+        },
+        {
+            "vintage": 2010.0,
+            "difficulty": 29.57,
+            "correct_count": 4
+        },
+        {
+            "vintage": 2014.0,
+            "difficulty": 36.12,
+            "correct_count": 6
+        },
+        {
+            "vintage": 2021.0,
+            "difficulty": 23.03,
+            "correct_count": 2
+        },
+        {
+            "vintage": 2016.0,
+            "difficulty": 18.56,
+            "correct_count": 1
+        },
+        {
+            "vintage": 2000.0,
+            "difficulty": 21.13,
+            "correct_count": 2
+        },
+        {
+            "vintage": 2021.0,
+            "difficulty": 31.39,
+            "correct_count": 6
+        },
+        {
+            "vintage": 2013.0,
+            "difficulty": 21.23,
+            "correct_count": 0
+        },
+        {
+            "vintage": 2023.0,
+            "difficulty": 29.38,
+            "correct_count": 1
+        },
+        {
+            "vintage": 2018.0,
+            "difficulty": 7.24,
+            "correct_count": 1
+        },
+        {
+            "vintage": 2023.0,
+            "difficulty": 22.53,
+            "correct_count": 0
+        },
+        {
+            "vintage": 2016.0,
+            "difficulty": 36.7,
+            "correct_count": 8
+        },
+        {
+            "vintage": 2015.0,
+            "difficulty": 27.01,
+            "correct_count": 4
+        },
+        {
+            "vintage": 2019.0,
+            "difficulty": 39.37,
+            "correct_count": 6
+        },
+        {
+            "vintage": 2012.0,
+            "difficulty": 30.57,
+            "correct_count": 7
+        },
+        {
+            "vintage": 2020.0,
+            "difficulty": 38.3,
+            "correct_count": 7
+        },
+        {
+            "vintage": 2025.0,
+            "difficulty": 19.38,
+            "correct_count": 1
+        },
+        {
+            "vintage": 2020.0,
+            "difficulty": 18.06,
+            "correct_count": 0
+        },
+        {
+            "vintage": 2016.0,
+            "difficulty": 19.72,
+            "correct_count": 4
+        },
+        {
+            "vintage": 2012.0,
+            "difficulty": 21.12,
+            "correct_count": 4
+        },
+        {
+            "vintage": 2021.0,
+            "difficulty": 35.8,
+            "correct_count": 4
+        },
+        {
+            "vintage": 2019.0,
+            "difficulty": 27.88,
+            "correct_count": 7
+        },
+        {
+            "vintage": 2023.0,
+            "difficulty": 25.76,
+            "correct_count": 2
+        },
+        {
+            "vintage": 2018.0,
+            "difficulty": 19.89,
+            "correct_count": 5
+        },
+        {
+            "vintage": 2018.0,
+            "difficulty": 19.4,
+            "correct_count": 3
+        },
+        {
+            "vintage": 2020.0,
+            "difficulty": 31.1,
+            "correct_count": 5
+        }
+    ],
+    "json_matrix_songs": {
+        "7-0": [
+            "Choujikuu Yousai Macross (ED2): Runner by Mari Iijima (Fall 1982/37.53: 5/8)"
+        ],
+        "5-4": [
+            "Yowamushi Pedal: Re:Ride (IN): Glory Road by Team Hakone Gakuen (Summer 2014/27.42: 4/8)",
+            "Star Driver: Kagayaki no Takuto (OP1): GRAVITY Ø by Aqua Timez (Fall 2010/29.57: 4/8)"
+        ],
+        "5-7": [
+            "Busamen Gachi Fighter (OP1): My Way by TEMPEST (Summer 2025/28.94: 4/8)"
+        ],
+        "6-5": [
+            "Okusama ga Seitokaichou!+! (OP1): Kirakira☆Explorer by Rekka Katakiri (Fall 2016/30.95: 5/8)"
+        ],
+        "7-4": [
+            "Nourin (OP2): Himitsu no Door kara Ai ni Kite by Yukari Tamura (Winter 2014/36.12: 6/8)"
+        ],
+        "4-6": [
+            "Tropical-Rouge! Precure (IN): Nakayoshi no Uta ~Issho ni ... by Fairouz Ai, Yumiri Hanamori, ... (Winter 2021/23.03: 2/8)",
+            "The iDOLM@STER Million Live! (IN): Orange no Kioku by MILLIONSTARS Team3rd (Fall 2023/22.53: 0/8)"
+        ],
+        "3-5": [
+            "Eyedrops (IN): Me ga Megasukashon by Eri Kitamura (Summer 2016/18.56: 1/8)",
+            "Hundred (IN): My Prayer by Mayu Yoshioka & Kaya Okuno (Spring 2016/19.72: 4/8)",
+            "Sword Art Online: Alicization (IN): Administrator by Remi (Fall 2018/19.89: 5/8)",
+            "Ore ga Suki nano wa Imouto dakedo Imouto ja Nai (ED1): Ki・Shou・Ten・Ketsu・Jo・Ha・Kyuu by Junjou no Afilia (Fall 2018/19.40: 3/8)"
+        ],
+        "4-2": [
+            "Doraemon: Obaa-chan no Omoide (ED1): Hug Shiyou by Yukihide Takekawa & T's ... (Winter 2000/21.13: 2/8)"
+        ],
+        "6-6": [
+            "Shin no Nakama ja Nai to Yuusha no Party o ... (ED1): Minna Onaji by JYOCHO (Fall 2021/31.39: 6/8)",
+            "Made in Abyss: Fukaki Tamashii no Reimei (IN): Tozo Hanoline by Kevin Penkin ft. Úyanga Bold (Winter 2020/31.10: 5/8)"
+        ],
+        "4-4": [
+            "Hinata no Aoshigure (IN): Fushigi by Spitz (Fall 2013/21.23: 0/8)",
+            "Zetsuen no Tempest (ED2): Boku-tachi no Uta by Tomohisa Sako (Fall 2012/21.12: 4/8)"
+        ],
+        "5-6": [
+            "Gekijouban Pole Princess!! (IN): Saintly Pride by Yoshino Nanjo (Fall 2023/29.38: 1/8)",
+            "World Dai Star (IN): Etoile by Maria Naganawa (Spring 2023/25.76: 2/8)"
+        ],
+        "1-5": [
+            "Uchuu no Hou: Reimei-hen (ED1): Eiga \"Uchuu no Hou\" Theme Kyoku by Ryuho Okawa & Yuichi Mizusawa (Fall 2018/7.24: 1/8)"
+        ],
+        "7-5": [
+            "Hibike! Euphonium 2 (ED3): Hibike! Euphonium (Last Ver.) by Freshman Wind Ensemble 2014 (Fall 2016/36.70: 8/8)",
+            "Mob Psycho 100 II (ED2): Memo Sepia by sajou no hana (Winter 2019/39.37: 6/8)"
+        ],
+        "5-5": [
+            "Kokoro ga Sakebitagatterun Da. (IN): Over The Rainbow by Natsumi Kiyoura (TWEEDEES) (Summer 2015/27.01: 4/8)",
+            "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni ... (ED2): Saisho kara Zutto by Riko Azuna (Fall 2019/27.88: 7/8)"
+        ],
+        "6-4": [
+            "Mahoutsukai Nara Miso o Kue! (ED1): Sign by livetune adding Yun*chi (Spring 2012/30.57: 7/8)"
+        ],
+        "7-6": [
+            "Josee to Tora to Sakana-tachi (OP1): Take Me Far Away by Ai Ichikawa (Fall 2020/38.30: 7/8)",
+            "Idoly Pride (ED3): réaliser by TRINITYAiLE (Winter 2021/35.80: 4/8)"
+        ],
+        "3-7": [
+            "Summer Pockets (IN): Hiyoku no Chou-tachi by Natsumi Takamori (Spring 2025/19.38: 1/8)"
+        ],
+        "3-6": [
+            "Dai-501 Tougou Sentou Koukuu-dan Strike Witches: ... (IN): Negai no Tomoshibi by Rie Tanaka (Fall 2020/18.06: 0/8)"
+        ]
+    },
+    "json_scatter": [
+        {
+            "acronym": "BOM",
+            "name": "Bommie",
+            "over8": 5.06,
+            "vintage": 2018.88,
+            "seasonal_vintage": "Fall 2018",
+            "gr": 55.17,
+            "rig_gr": 86.67,
+            "performance": 73,
+            "rig_rate": 51.72
+        },
+        {
+            "acronym": "HAK",
+            "name": "HakoHoka",
+            "over8": 5.0,
+            "vintage": 2016.75,
+            "seasonal_vintage": "Fall 2016",
+            "gr": 17.24,
+            "rig_gr": 100.0,
+            "performance": 61,
+            "rig_rate": 13.79
+        },
+        {
+            "acronym": "COM",
+            "name": "comete",
+            "over8": 5.5,
+            "vintage": 2016.5,
+            "seasonal_vintage": "Summer 2016",
+            "gr": 48.28,
+            "rig_gr": 66.67,
+            "performance": 12,
+            "rig_rate": 31.03
+        },
+        {
+            "acronym": "AIT",
+            "name": "AitsukiNakuru",
+            "over8": 5.12,
+            "vintage": 2018.75,
+            "seasonal_vintage": "Fall 2018",
+            "gr": 58.62,
+            "rig_gr": 71.43,
+            "performance": 52,
+            "rig_rate": 48.28
+        },
+        {
+            "acronym": "PRO",
+            "name": "Progenitor",
+            "over8": 4.81,
+            "vintage": 2016.75,
+            "seasonal_vintage": "Fall 2016",
+            "gr": 72.41,
+            "rig_gr": 88.24,
+            "performance": 66,
+            "rig_rate": 58.62
+        },
+        {
+            "acronym": "FUR",
+            "name": "FurLain",
+            "over8": 4.56,
+            "vintage": 2018.75,
+            "seasonal_vintage": "Fall 2018",
+            "gr": 31.03,
+            "rig_gr": 85.71,
+            "performance": 46,
+            "rig_rate": 24.14
+        },
+        {
+            "acronym": "POT",
+            "name": "PotassiumF",
+            "over8": 5.2,
+            "vintage": 2016.75,
+            "seasonal_vintage": "Fall 2016",
+            "gr": 51.72,
+            "rig_gr": 100.0,
+            "performance": 74,
+            "rig_rate": 31.03
+        },
+        {
+            "acronym": "OOL",
+            "name": "oolli",
+            "over8": 6.0,
+            "vintage": 2018.75,
+            "seasonal_vintage": "Fall 2018",
+            "gr": 37.93,
+            "rig_gr": 81.82,
+            "performance": 38,
+            "rig_rate": 37.93
+        }
+    ],
+    "json_arrows": [
+        {
+            "acronym": "BOM",
+            "name": "Bommie",
+            "x_start": 4.67,
+            "y_start": 2018.75,
+            "seasonal_vintage_start": "Fall 2018",
+            "x_end": 5.06,
+            "y_end": 2018.88,
+            "x_hit": 4.85,
+            "y_hit": 2018.0,
+            "seasonal_vintage_end": "Fall 2018",
+            "rig_gr": 86.67,
+            "gr": 55.17,
+            "rig_rate": 51.72
+        },
+        {
+            "acronym": "HAK",
+            "name": "HakoHoka",
+            "x_start": 4.5,
+            "y_start": 2017.75,
+            "seasonal_vintage_start": "Fall 2017",
+            "x_end": 5.0,
+            "y_end": 2016.75,
+            "x_hit": 4.5,
+            "y_hit": 2017.0,
+            "seasonal_vintage_end": "Fall 2016",
+            "rig_gr": 100.0,
+            "gr": 17.24,
+            "rig_rate": 13.79
+        },
+        {
+            "acronym": "COM",
+            "name": "comete",
+            "x_start": 5.22,
+            "y_start": 2018.75,
+            "seasonal_vintage_start": "Fall 2018",
+            "x_end": 5.5,
+            "y_end": 2016.5,
+            "x_hit": 6.17,
+            "y_hit": 2017.5,
+            "seasonal_vintage_end": "Summer 2016",
+            "rig_gr": 66.67,
+            "gr": 48.28,
+            "rig_rate": 31.03
+        },
+        {
+            "acronym": "AIT",
+            "name": "AitsukiNakuru",
+            "x_start": 4.14,
+            "y_start": 2020.38,
+            "seasonal_vintage_start": "Spring 2020",
+            "x_end": 5.12,
+            "y_end": 2018.75,
+            "x_hit": 5.2,
+            "y_hit": 2019.0,
+            "seasonal_vintage_end": "Fall 2018",
+            "rig_gr": 71.43,
+            "gr": 58.62,
+            "rig_rate": 48.28
+        },
+        {
+            "acronym": "PRO",
+            "name": "Progenitor",
+            "x_start": 4.35,
+            "y_start": 2018.75,
+            "seasonal_vintage_start": "Fall 2018",
+            "x_end": 4.81,
+            "y_end": 2016.75,
+            "x_hit": 4.8,
+            "y_hit": 2016.0,
+            "seasonal_vintage_end": "Fall 2016",
+            "rig_gr": 88.24,
+            "gr": 72.41,
+            "rig_rate": 58.62
+        },
+        {
+            "acronym": "FUR",
+            "name": "FurLain",
+            "x_start": 3.57,
+            "y_start": 2020.75,
+            "seasonal_vintage_start": "Fall 2020",
+            "x_end": 4.56,
+            "y_end": 2018.75,
+            "x_hit": 3.83,
+            "y_hit": 2019.5,
+            "seasonal_vintage_end": "Fall 2018",
+            "rig_gr": 85.71,
+            "gr": 31.03,
+            "rig_rate": 24.14
+        },
+        {
+            "acronym": "POT",
+            "name": "PotassiumF",
+            "x_start": 4.89,
+            "y_start": 2016.75,
+            "seasonal_vintage_start": "Fall 2016",
+            "x_end": 5.2,
+            "y_end": 2016.75,
+            "x_hit": 4.89,
+            "y_hit": 2016.0,
+            "seasonal_vintage_end": "Fall 2016",
+            "rig_gr": 100.0,
+            "gr": 51.72,
+            "rig_rate": 31.03
+        },
+        {
+            "acronym": "OOL",
+            "name": "oolli",
+            "x_start": 5.27,
+            "y_start": 2019.0,
+            "seasonal_vintage_start": "Winter 2019",
+            "x_end": 6.0,
+            "y_end": 2018.75,
+            "x_hit": 5.78,
+            "y_hit": 2018.0,
+            "seasonal_vintage_end": "Fall 2018",
+            "rig_gr": 81.82,
+            "gr": 37.93,
+            "rig_rate": 37.93
+        }
+    ],
+    "json_explanations": {
+        "Player": "★ New player<br>▲ Subbed in<br>▼ Subbed out",
+        "GR Score": "0-100 score measuring this player's GR against their Elo<br>50 means they're playing to expectations",
+        "UF": "Usefulness<br>Calculates this player's contribution to their team, scaled by Elo and songs played",
+        "UF Score": "0-100 score measuring this player's UF against their Elo<br>50 means they're playing to expectations",
+        "Total Score": "(GR Score + UF Score) / 2<br>50 means they're playing to expectations",
+        "Mean Over-8": "Average of correct guessers across songs this player/team guessed correctly",
+        "Lives Taken": "Count of points won against the opposing team<br>Correct guessers exclusively on their team",
+        "Lives Saved": "Count of blocks achieved against the opposing team<br>Lone correct guesser for their team whilst the opposing team also has correct guesser(s)",
+        "Solo Rigs": "Count of songs exclusively from this player's list",
+        "Rig Over-8": "Average of correct guessers across songs from this player's list",
+        "Over-8 Δ": "Rig Over-8 - Mean Over-8<br>Calculates the difficulty gap between this player's list and correct guesses",
+        "Rig Surplus": "100 * (Correct - Rig) / Correct<br>Calculates this player's performance against their own list<br>Positive value means they're playing above their rig count",
+        "Median Time": "Median guess time across songs this player guessed correctly",
+        "Total 4-0s": "Count of songs where all players from one team guessed correctly and all players from the other team missed",
+        "Rig Synergy": "Average team guess rate across songs from its own members' lists",
+        "Off Synergy": "Average team guess rate across songs from the opposing team member's lists",
+        "Shared Rigs": "Calculates how much songs are shared across its own members' lists",
+        "Contribution Rate": "100 * (Lives Taken + Saved) / Correct<br>Calculates how much of this player's correct guesses directly contributed to the scoreline",
+        "Best Solo Rig Converter": "100 * Solo from Solo Rig / Solo Rig<br>Shows the best player at converting their own solo rig into a solo",
+        "Worst Solo Rig Converter": "100 * Solo from Solo Rig / Solo Rig<br>Shows the worst player at converting their own solo rig into a solo"
+    },
+    "generated_timestamp": 1797167393892
+}
