@@ -723,7 +723,8 @@ function renderTierCharts() {
     if (globalChartMode === "RATE") rangeC1 = [0, 105];
     else                            rangeC1 = (c1Sub === "BASE" || c1Sub === "OVER-8") ? [0, absoluteMaxCorrectsC1 + 1] : null;
 
-    const titleC1       = `<span style="font-size: 30px;"><b>${displayTitleC1}</b></span>`;
+    const isMobile      = window.innerWidth <= 640;
+    const titleC1       = `<span style="font-size: ${isMobile ? 20 : 30}px;"><b>${displayTitleC1}</b></span>`;
     const hasLegends    = (c1Sub === "OVER-8" || (globalChartMode === "COUNT" && c1Sub === "BASE"));
 
     const layoutC1 = {
@@ -731,23 +732,23 @@ function renderTierCharts() {
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         title           : {text: titleC1, yref: 'container', y: 15, yanchor: 'top', font: {color: textColor}},
-        xaxis           : {type: 'linear', tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true, range: rangeC1},
-        yaxis           : {type: 'category', tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false, ticksuffix: " "},
+        xaxis           : {type: 'linear',      tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true,     range       : rangeC1},
+        yaxis           : {type: 'category',    tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false,    ticksuffix  : " "},
         bargap          : 0.0,
         barmode         : 'stack',
-        margin          : {l: 150, r: 0, t: hasLegends ? 100 : 50, b: 25},
-        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: 15}}, 
+        margin          : {l: isMobile ? 95 : 150, r: isMobile ? 8 : 0, t: hasLegends ? (isMobile ? 90 : 100) : (isMobile ? 45 : 50), b: 25},
+        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}}, 
         showlegend      : hasLegends,
         legend          : { 
-            font            : {color: textColor},
+            font            : {color: textColor, size: isMobile ? 10 : 12},
             orientation     : "h", 
             yanchor         : "bottom",
             y               : 1.01, 
             xanchor         : "center",
-            x               : 0.40, 
+            x               : isMobile ? 0.5 : 0.40, 
             traceorder      : "normal",
             entrywidthmode  : "pixels",
-            entrywidth      : (globalChartMode === "COUNT" && c1Sub === "BASE") ? 40 : 20
+            entrywidth      : (globalChartMode === "COUNT" && c1Sub === "BASE") ? (isMobile ? 32 : 40) : (isMobile ? 16 : 20)
         }
     };
 
@@ -1000,30 +1001,30 @@ function renderTierCharts() {
     }
 
     let rangeC2     = globalChartMode === "RATE" ? [0, 105] : [0, absoluteMaxCorrectsC2 + 1];
-    const titleC2   = `<span style="font-size: 30px;"><b>${displayTitleC2}</b></span>`;
+    const titleC2   = `<span style="font-size: ${isMobile ? 20 : 30}px;"><b>${displayTitleC2}</b></span>`;
 
     const layoutC2 = {
         font            : {family: 'Segoe UI', color: textColor},
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         title           : {text: titleC2, yref: 'container', y: 15, yanchor: 'top', font: {color: textColor}},
-        xaxis           : {type: 'linear', tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true, range: rangeC2},
-        yaxis           : {type: 'category', tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false, ticksuffix: " "},
+        xaxis           : {type: 'linear',      tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true,     range       : rangeC2},
+        yaxis           : {type: 'category',    tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false,    ticksuffix  : " "},
         bargap          : 0.0,
         barmode         : 'stack',
-        margin          : {l: 150, r: 0, t: 100, b: 25},
-        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: 15}}, 
+        margin          : {l: isMobile ? 95 : 150, r: isMobile ? 8 : 0, t: isMobile ? 90 : 100, b: 25},
+        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}}, 
         showlegend      : true,
         legend          : { 
-            font            : {color: textColor},
+            font            : {color: textColor, size: isMobile ? 10 : 12},
             orientation     : "h", 
             yanchor         : "bottom",
             y               : 1.01, 
             xanchor         : "center",
-            x               : 0.425, 
+            x               : isMobile ? 0.5 : 0.425, 
             traceorder      : "normal",
             entrywidthmode  : "pixels",
-            entrywidth      : 80
+            entrywidth      : isMobile ? 60 : 80
         }
     };
 
@@ -1181,18 +1182,18 @@ function renderTierCharts() {
     else if (c3Mode === "MAX")      displayTitleC3 = "Maximum Time";
     else if (c3Mode === "STDEV")    displayTitleC3 = "Time Standard Deviation";
 
-    const titleC3 = `<span style="font-size: 30px;"><b>${displayTitleC3}</b></span>`;
+    const titleC3 = `<span style="font-size: ${isMobile ? 20 : 30}px;"><b>${displayTitleC3}</b></span>`;
 
     const layoutC3 = {
         font            : {family: 'Segoe UI', color: textColor},
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         title           : {text: titleC3, yref: 'container', y: 15, yanchor: 'top', font: {color: textColor}},
-        xaxis           : {tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true, range: [0, 21], tickmode: 'array', tickvals: [0, 4, 8, 12, 16, 20]},
-        yaxis           : {tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false, ticksuffix: " "},
+        xaxis           : {tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true,  range       : [0, 21], tickmode: 'array', tickvals: [0, 4, 8, 12, 16, 20]},
+        yaxis           : {tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false, ticksuffix  : " "},
         bargap          : 0.0,
-        margin          : {l: 150, r: 0, t: 50, b: 25},
-        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: 15}},
+        margin          : {l: isMobile ? 95 : 150, r: isMobile ? 8 : 0, t: isMobile ? 45 : 50, b: 25},
+        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}},
         showlegend      : false
     };
 

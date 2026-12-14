@@ -1,9 +1,11 @@
 window.isDarkMode = false;
 
-window.toggleDarkMode = function() {
-    window.isDarkMode   = !window.isDarkMode;
+try {window.isDarkMode = localStorage.getItem("hakoTheme") === "dark"} catch (e) {}
+
+function applyDarkMode(isDark, rerenderCharts = true) {
+    window.isDarkMode   = isDark;
     const darkBtn       = document.getElementById('darkModeToggleBtn');
-    
+
     if (window.isDarkMode) {
         document.body.classList.add('dark-mode');
 
@@ -24,12 +26,22 @@ window.toggleDarkMode = function() {
         }
     }
 
-    if (typeof renderTierCharts         === 'function') renderTierCharts        ();
-    if (typeof renderSongHeatmap        === 'function') renderSongHeatmap       ();
-    if (typeof renderGuessScatterChart  === 'function') renderGuessScatterChart ();
-    if (typeof renderListChart          === 'function') renderListChart         ();
+    if (rerenderCharts) {
+        if (typeof renderTierCharts         === 'function') renderTierCharts        ();
+        if (typeof renderSongHeatmap        === 'function') renderSongHeatmap       ();
+        if (typeof renderGuessScatterChart  === 'function') renderGuessScatterChart ();
+        if (typeof renderListChart          === 'function') renderListChart         ();
 
-    window.dispatchEvent(new Event('resize'));
+        window.dispatchEvent(new Event('resize'));
+    }
+}
+
+applyDarkMode(window.isDarkMode, false);
+
+window.toggleDarkMode = function() {
+    const nextDark = !window.isDarkMode;
+    try {localStorage.setItem("hakoTheme", nextDark ? "dark" : "light")} catch (e) {}
+    applyDarkMode(nextDark, true);
 };
 
 const tabContainer  = document.getElementById('tabContainer');
@@ -39,23 +51,90 @@ const helpAnchor    = document.getElementById('globalHelpWrapper');
 if (use_teams)  tourTabBtn.innerText = "Tour/Team";
 else            tourTabBtn.innerText = "Tour";
 
-if (use_teams)  helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'tier-tab')">Tier</button>`);
-                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'song-tab')">Song</button>`);
-if (watched)    helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'guess-tab')">Guess/List</button>`);
-else            helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'guess-tab')">Guess</button>`);
-                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'search-tab')">Search</button>`);
-                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'quiz-tab')">Quiz</button>`);
+if (use_teams)  helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'tier-tab')">Tier</button>`);
+                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'song-tab')">Song</button>`);
+if (watched)    helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'guess-tab')">Guess/List</button>`);
+else            helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'guess-tab')">Guess</button>`);
+                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'search-tab')">Search</button>`);
+                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'quiz-tab')">Quiz</button>`);
+
+function getDesktopTabButtons() {return Array.from(document.querySelectorAll('.desktop-tab-btn')).map(btn => {
+    const onclickAttr   = btn.getAttribute('onclick') || '';
+    const match         = onclickAttr.match(/'([^']+)'/);
+
+    return {btn, tabId: match ? match[1] : '', label: btn.innerText.trim()};
+}).filter(item => item.tabId)}
+
+function updateMobileTabDropdown(activeTabId) {
+    const toggleBtn = document.getElementById('mobileTabDropdownToggle');
+    const dropdown  = document.getElementById('mobileTabDropdown');
+
+    if (!toggleBtn || !dropdown) return;
+
+    const tabs          = getDesktopTabButtons();
+    const activeTab     = tabs.find(t => t.tabId === activeTabId) || tabs[0];
+    const sizers        = tabs.map(t => `<span class="mobile-tab-sizer" aria-hidden="true">${t.label} <span class="text-[11px] align-middle">▼</span></span>`).join('');
+    toggleBtn.innerHTML = `${sizers}<span><span id="mobileActiveTabLabel">${activeTab ? activeTab.label : ''}</span> <span class="text-[11px] align-middle">▼</span></span>`;
+
+    dropdown.innerHTML = tabs
+        .filter (t => t.tabId !== activeTabId)
+        .map    (t => `<button class="w-full px-3 py-1.5 border-b last:border-0 block text-center font-bold whitespace-nowrap cursor-pointer transition-colors" onclick="selectMobileTab(event, '${t.tabId}')">${t.label}</button>`)
+        .join   ('');
+}
+
+window.toggleMobileTabDropdown = function(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('mobileTabDropdown');
+
+    if (dropdown) {
+        dropdown.classList.toggle('hidden');
+        dropdown.classList.toggle('flex', !dropdown.classList.contains('hidden'));
+    }
+
+    const archiveMenu = document.getElementById('archiveDropdown');
+    if (archiveMenu) archiveMenu.classList.add('hidden');
+
+    document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {if (el.id.includes('Dropdown')) el.classList.add('hidden')});
+};
+
+window.selectMobileTab = function(event, tabId) {
+    event.stopPropagation();
+
+    const match = getDesktopTabButtons().find(t => t.tabId === tabId);
+    switchDashboardTab(match ? {currentTarget: match.btn} : null, tabId);
+
+    const dropdown = document.getElementById('mobileTabDropdown');
+
+    if (dropdown) {
+        dropdown.classList.add      ('hidden');
+        dropdown.classList.remove   ('flex');
+    }
+};
+
+updateMobileTabDropdown('player-tab');
 
 function switchDashboardTab(evt, tabId) {
     if (tabId !== 'quiz-tab' && typeof exitQuizEngine === 'function') exitQuizEngine();
 
-    document.querySelectorAll('.tab-content')   .forEach(el => el.classList.remove('active-content'));
-    document.querySelectorAll('.tab-btn')       .forEach(el => el.classList.remove('active-tab'));
+    document.querySelectorAll('.tab-content')       .forEach(el => el.classList.remove('active-content'));
+    document.querySelectorAll('.desktop-tab-btn')   .forEach(el => el.classList.remove('active-tab'));
 
     const targetTab = document.getElementById(tabId);
+    if (targetTab) targetTab.classList.add('active-content');
 
-    if (targetTab)                  targetTab.classList.add('active-content');
-    if (evt && evt.currentTarget)   evt.currentTarget.classList.add('active-tab');
+    if (evt && evt.currentTarget && evt.currentTarget.classList.contains('desktop-tab-btn')) evt.currentTarget.classList.add('active-tab');
+    else {
+        const match = getDesktopTabButtons().find(t => t.tabId === tabId);
+        if (match) match.btn.classList.add('active-tab');
+    }
+
+    updateMobileTabDropdown(tabId);
+    const mobileDrop = document.getElementById('mobileTabDropdown');
+
+    if (mobileDrop) {
+        mobileDrop.classList.add    ('hidden');
+        mobileDrop.classList.remove ('flex');
+    }
 
     window.dispatchEvent(new Event('resize'));
 
@@ -87,6 +166,13 @@ function switchDashboardTab(evt, tabId) {
 
 window.toggleGlobalGear = function(event) {
     event.stopPropagation();
+    const mobileTabDrop = document.getElementById("mobileTabDropdown");
+
+    if (mobileTabDrop) {
+        mobileTabDrop.classList.add     ("hidden");
+        mobileTabDrop.classList.remove  ("flex");
+    }
+
     const activeTab = document.querySelector('.tab-content.active-content').id;
 
     if (activeTab === 'player-tab') {
@@ -132,6 +218,13 @@ window.toggleGlobalGear = function(event) {
 
 window.toggleGlobalHelp = function(event) {
     event.stopPropagation();
+    const mobileTabDrop = document.getElementById("mobileTabDropdown");
+
+    if (mobileTabDrop) {
+        mobileTabDrop.classList.add     ("hidden");
+        mobileTabDrop.classList.remove  ("flex");
+    }
+
     const activeTab = document.querySelector('.tab-content.active-content').id;
 
     if (activeTab === 'player-tab') {
@@ -191,11 +284,16 @@ window.toggleGlobalHelp = function(event) {
 
 window.toggleArchiveDropdown = function(event) {
     event.stopPropagation();
-    document.getElementById("archiveDropdown").classList.toggle("hidden");
 
-    document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {
-        if (el.id.includes('Dropdown')) el.classList.add('hidden');
-    });
+    document.getElementById("archiveDropdown").classList.toggle("hidden");
+    const mobileTabDrop = document.getElementById("mobileTabDropdown");
+
+    if (mobileTabDrop) {
+        mobileTabDrop.classList.add     ("hidden");
+        mobileTabDrop.classList.remove  ("flex");
+    }
+
+    document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {if (el.id.includes('Dropdown')) el.classList.add('hidden')});
 };
 
 async function populateArchiveDropdown() {
@@ -245,13 +343,32 @@ document.addEventListener("click", () => {
     });
 
     const archiveMenu       = document.getElementById('archiveDropdown');
+    const mobileTabDrop     = document.getElementById('mobileTabDropdown');
+    const quizTimeDrop      = document.getElementById('quizTimeDropdown');
     const quizSampleDrop    = document.getElementById('quizSampleDropdown');
     const quizModeDrop      = document.getElementById('quizModeDropdown');
 
     if (archiveMenu)    archiveMenu     .classList.add('hidden');
+    if (mobileTabDrop)  {mobileTabDrop  .classList.add('hidden'); mobileTabDrop.classList.remove('flex'); }
+    if (quizTimeDrop)   quizTimeDrop    .classList.add('hidden');
     if (quizSampleDrop) quizSampleDrop  .classList.add('hidden');
     if (quizModeDrop)   quizModeDrop    .classList.add('hidden');
 });
+
+let lastIsMobile = window.innerWidth <= 640;
+
+window.addEventListener("resize", debounce(() => {
+    const nowIsMobile = window.innerWidth <= 640;
+
+    if (nowIsMobile !== lastIsMobile) {
+        lastIsMobile = nowIsMobile;
+
+        if (typeof renderTierCharts         === 'function') renderTierCharts        ();
+        if (typeof renderSongHeatmap        === 'function') renderSongHeatmap       ();
+        if (typeof renderGuessScatterChart  === 'function') renderGuessScatterChart ();
+        if (typeof renderListChart          === 'function') renderListChart         ();
+    }
+}, 200));
 
 const stopProp = (e) => e.stopPropagation();
 
@@ -339,8 +456,11 @@ function setupTooltipListeners() {
         if (e.clientX + 15 + tooltipWidth   > window.innerWidth)    xPos = e.pageX - tooltipWidth   - 15;
         if (e.clientY + 15 + tooltipHeight  > window.innerHeight)   yPos = e.pageY - tooltipHeight  - 15;
 
-        if (xPos < window.scrollX) xPos = window.scrollX + 5;
-        if (yPos < window.scrollY) yPos = window.scrollY + 5;
+        const maxLeft = window.scrollX + window.innerWidth - tooltipWidth - 8;
+
+        if (xPos > maxLeft)         xPos = maxLeft;
+        if (xPos < window.scrollX)  xPos = window.scrollX + 8;
+        if (yPos < window.scrollY)  yPos = window.scrollY + 8;
 
         tooltipNode.style.left  = xPos + 'px';
         tooltipNode.style.top   = yPos + 'px';
@@ -379,6 +499,18 @@ function setupTooltipListeners() {
             tooltipNode.classList.remove('is-hovered');
             requestHideTooltip();
         });
+
+        document.addEventListener('touchstart', (e) => {
+            if (tooltipNode.style.display === 'block' && !tooltipNode.contains(e.target) && !e.target.closest('[data-metric], td[data-songs]')) {
+                tooltipNode.classList.remove('is-hovered');
+
+                tooltipNode.style.display           = 'none';
+                tooltipNode.style.backgroundColor   = 'black';
+                tooltipNode.style.color             = 'white';
+                tooltipNode.style.maxHeight         = '';
+                tooltipNode.style.overflowY         = '';
+            }
+        }, {passive: true});
 
         window.addEventListener('wheel', (e) => {
             if (tooltipNode.style.display === 'block') {

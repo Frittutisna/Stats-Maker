@@ -159,11 +159,13 @@ function renderSongHeatmap() {
     const targetNode = document.getElementById('plotlySongChart');
     if (!targetNode) return;
 
-    const isDark    = window.isDarkMode;
-    const textColor = isDark ? '#ffffff' : '#323232';
-    const paperBg   = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
-    const plotBg    = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
-    const gridColor = isDark ? '#3c3c3c' : '#f0f0f0';
+    const isDark                = window.isDarkMode;
+    const isMobile              = window.innerWidth <= 640;
+    const textColor             = isDark ? '#ffffff' : '#323232';
+    const paperBg               = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
+    const plotBg                = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
+    const gridColor             = isDark ? '#3c3c3c' : '#f0f0f0';
+    const responsiveAnnotations = annotations.map(a => ({...a, font: {...a.font, size: isMobile ? (numX > 8 ? 20 : 24) : (numX > 8 ? 50 : 60)}}));
 
     Plotly.newPlot('plotlySongChart', [{
         z           : zValues,
@@ -177,28 +179,28 @@ function renderSongHeatmap() {
         zmax        : 8,
         showscale   : true,
         colorbar    : {
-            title       : {text: '<b>Over-8</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, side: 'right'},
-            thickness   : 25,
+            title       : {text: '<b>Over-8</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, side: 'right'},
+            thickness   : isMobile ? 14 : 25,
             len         : 1.0,
             y           : 0.5,
             yanchor     : 'middle',
             x           : 1,
-            xpad        : -10,
+            xpad        : isMobile ? 2 : -10,
             tickmode    : 'array',
             tickvals    : [0, 3, 5, 8],
             ticktext    : ['0', '3', '5', '8'],
-            tickfont    : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'}
+            tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'}
         }
     }], {
-        font            : {family: 'Segoe UI', size: 50, color: textColor},
+        font            : {family: 'Segoe UI', size: isMobile ? 20 : 50, color: textColor},
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         xaxis           : {
-            title           : {text: '<b>Difficulty</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, pad: 5},
+            title           : {text: '<b>Difficulty</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
             tickmode        : 'array',
             tickvals        : Array.from({length: numX - 1}, (_, i) => i + 0.5),
             ticktext        : xLabels,
-            tickfont        : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'},
+            tickfont        : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             gridcolor       : gridColor,
             showgrid        : true,
             zeroline        : false,
@@ -206,14 +208,15 @@ function renderSongHeatmap() {
             ticks           : 'outside',
             ticklen         : 5,
             tickcolor       : 'rgba(0, 0, 0, 0)',
-            fixedrange      : true
+            fixedrange      : true,
+            constrain       : 'domain'
         },
         yaxis: {
-            title           : {text: '<b>Vintage</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, pad: 5},
+            title           : {text: '<b>Vintage</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
             tickmode        : 'array',
             tickvals        : Array.from({length: numY - 1}, (_, i) => i + 0.5),
             ticktext        : yLabels,
-            tickfont        : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'},
+            tickfont        : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             tickangle       : -90,
             gridcolor       : gridColor,
             showgrid        : true,
@@ -222,10 +225,13 @@ function renderSongHeatmap() {
             ticks           : 'outside',
             ticklen         : 5,
             tickcolor       : 'rgba(0, 0, 0, 0)',
-            fixedrange      : true
+            fixedrange      : true,
+            scaleanchor     : 'x',
+            scaleratio      : 1,
+            constrain       : 'domain'
         },
-        annotations : annotations,
-        margin      : {l: 75, r: 0, t: 25, b: 75}
+        annotations : responsiveAnnotations,
+        margin      : isMobile ? {l: 45, r: 0, t: 10, b: 45} : {l: 75, r: 0, t: 25, b: 75}
     }, {responsive: true, displayModeBar: false});
 
     const songChartDiv = document.getElementById('plotlySongChart');

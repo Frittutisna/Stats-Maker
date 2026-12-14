@@ -1,5 +1,4 @@
 let globalSortState     = {columnName: "Anime", ascending: true};
-let currentSearchLang   = "JP";
 let searchMatrixStates  = {seen: {}, correct: {}, list: {}};
 
 const searchHeadersConfig = [
@@ -104,6 +103,8 @@ window.toggleSearchLanguage = function() {
     const btn               = document.getElementById("langToggleBtn");
     currentSearchLang       = currentSearchLang === "JP" ? "EN" : "JP";
     if (btn) btn.innerText  = currentSearchLang;
+
+    try {localStorage.setItem("hakoLang", currentSearchLang)} catch (e) {}
 
     sortSearchData      ();
     triggerTableRefresh ();

@@ -26,9 +26,17 @@ let globalChartMode         = "RATE";
 let c1Sub                   = "BASE";
 let c2Sub                   = "BOTH";
 let c3Mode                  = "MED";
+let currentSearchLang       = "JP";
+
+try {
+    const savedLang = localStorage.getItem("hakoLang");
+    if (savedLang === "EN" || savedLang === "JP") currentSearchLang = savedLang;
+} catch (e) {}
+
+const initLangBtn = document.getElementById("langToggleBtn");
+if (initLangBtn) initLangBtn.innerText = currentSearchLang;
 
 document.getElementById('dashboardTitle').innerText = prefix;
-
 const dynamicStyles = document.createElement('style');
 
 dynamicStyles.innerHTML = `

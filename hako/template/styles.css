@@ -26,10 +26,17 @@ input[type = number] {-appearance: textfield}
 .table-center-wrapper {
     display                     : flex;
     flex-direction              : column;
-    align-items                 : center;
+    align-items                 : safe center;
     width                       : 100%;
     overflow-x                  : auto;
     -webkit-overflow-scrolling  : touch;
+}
+
+.chart-square-container {
+    width           : 100%;
+    max-width       : 800px;
+    aspect-ratio    : 1 / 1;
+    margin          : 0 auto;
 }
 
 .w-full.overflow-x-auto {align-items: stretch !important}
@@ -89,7 +96,7 @@ input[type = number] {-appearance: textfield}
 .border-group-line td           {border-bottom      : var(--bold-border) !important}
 .border-col-group               {border-right       : var(--bold-border) !important}
 
-#playerStandingsTable, #searchSongsTable {
+#playerStandingsTable, #searchSongsTable, #tourStatsTable, #teamStatsTable {
     margin-left     : auto !important;
     margin-right    : auto !important;
 }
@@ -201,12 +208,14 @@ td[data-songs].highlight-worst:hover::after {background-color: var(--rittu-red)}
 #teamStatsTable               tr td[onclick],
 #tourStatsTable               tr td[onclick] {cursor: pointer !important}
 
-#archiveDropdown a {
+#archiveDropdown a,
+#mobileTabDropdown button {
     background-color    : white;
     color               : black;
 }
 
-#archiveDropdown a:hover {
+#archiveDropdown a:hover,
+#mobileTabDropdown button:hover {
     background-color    : black !important;
     color               : white !important;
 }
@@ -217,8 +226,10 @@ td[data-songs].highlight-worst:hover::after {background-color: var(--rittu-red)}
     -moz-appearance     : none;
 }
 
+#quizTimeSelect,
 #quizSampleSelect,
 #quizModeSelect,
+#quizTimeSelect     option,
 #quizSampleSelect   option,
 #quizModeSelect     option {
     text-align      : center;
@@ -287,12 +298,16 @@ body.dark-mode #darkModeToggleBtn {
     color               : var(--rittu-dark-bg)  !important;
 }
 
+body.dark-mode #mobileTabDropdownToggle,
+body.dark-mode #mobileTabDropdownToggle span {color: black !important}
+
 body.dark-mode .tab-btn:hover:not(.active-tab) {
     background-color    : var(--rittu-dark-row) !important;
     color               : white                 !important;
 }
 
 body.dark-mode #archiveDropdown,
+body.dark-mode #mobileTabDropdown,
 body.dark-mode #playerGuideDropdown,
 body.dark-mode #tierGuideDropdown,
 body.dark-mode #guessGuideDropdown,
@@ -305,6 +320,7 @@ body.dark-mode #tierSettingsDropdown,
 body.dark-mode #guessSettingsDropdown,
 body.dark-mode #quizSettingsDropdown,
 body.dark-mode #quizAutocompleteDropdown,
+body.dark-mode #quizTimeDropdown,
 body.dark-mode #quizSampleDropdown,
 body.dark-mode #quizModeDropdown {
     background-color    : var(--rittu-dark-bg)  !important;
@@ -312,18 +328,21 @@ body.dark-mode #quizModeDropdown {
     color               : white                 !important;
 }
 
-body.dark-mode #archiveDropdown a {
+body.dark-mode #archiveDropdown a,
+body.dark-mode #mobileTabDropdown button {
     background-color    : var(--rittu-dark-bg)  !important;
     color               : white                 !important;
 }
 
-body.dark-mode #archiveDropdown a:hover {
+body.dark-mode #archiveDropdown a:hover,
+body.dark-mode #mobileTabDropdown button:hover {
     background-color    : white                 !important;
     color               : var(--rittu-dark-bg)  !important;
 }
 
 body.dark-mode input[type = "text"],
 body.dark-mode input[type = "number"],
+body.dark-mode #quizTimeSelect,
 body.dark-mode #quizSampleSelect,
 body.dark-mode #quizModeSelect {
     background-color    : var(--rittu-dark-bg)  !important;
@@ -390,4 +409,106 @@ body.dark-mode #quizMcInterfaceBody button[id ^= "quizMcOpt"]:not([style *= "bac
 body.dark-mode #quizMcInterfaceBody button[id ^= "quizMcOpt"]:not([style *= "background-color"]):hover:not(:disabled) {
     background-color    : var(--rittu-dark-row) !important;
     color               : white                 !important;
+}
+
+@media (max-width: 640px) {
+    body {padding: 8px !important}
+
+    #tabContainer {
+        gap             : 2px;
+        padding-bottom  : 4px;
+    }
+
+    .desktop-tab-btn {display: none !important}
+
+    #mobileTabDropdownWrapper {
+        display     : inline-flex !important;
+        align-items : center;
+    }
+
+    #mobileTabDropdownToggle {
+        display         : inline-grid;
+        align-items     : center;
+        justify-items   : center;
+        white-space     : nowrap;
+    }
+
+    #mobileTabDropdownToggle > span {grid-area: 1 / 1}
+
+    .mobile-tab-sizer {
+        visibility      : hidden;
+        height          : 0;
+        overflow        : hidden;
+        pointer-events  : none;
+        white-space     : nowrap;
+    }
+
+    .tab-btn {
+        font-size   : 14px;
+        padding     : 4px 7px;
+    }
+
+    .tab-icon-btn {
+        width           : 32px  !important;
+        padding-left    : 0     !important;
+        padding-right   : 0     !important;
+        text-align      : center;
+    }
+
+    .quiz-controls-floating {
+        position    : static        !important;
+        display     : inline-flex   !important;
+        gap         : 2px           !important;
+    }
+
+    #globalGearWrapper {
+        display     : inline-flex;
+        align-items : center;
+        gap         : 2px;
+    }
+
+    .main-table {max-width: none}
+
+    .main-table th {
+        font-size   : clamp(11px, 3vw, 15px);
+        padding     : 3px 5px;
+    }
+
+    .main-table td {
+        font-size   : clamp(10px, 2.8vw, 14px);
+        padding     : 3px 5px;
+    }
+
+    #searchSongsTable th {font-size: clamp(11px, 3vw, 15px)}
+    #searchSongsTable td {font-size: clamp(10px, 2.8vw, 14px)}
+
+    #customJsTooltip {
+        font-size: 12px;
+        max-width: calc(100vw - 16px);
+    }
+
+    #playerGuideDropdown,
+    #tierGuideDropdown,
+    #guessGuideDropdown,
+    #songGuideDropdown,
+    #searchGuideDropdown,
+    #quizGuideDropdown,
+    #playerColumnSettingsDropdown,
+    #columnSettingsDropdown,
+    #tierSettingsDropdown,
+    #guessSettingsDropdown,
+    #quizSettingsDropdown {
+        position    : fixed                 !important;
+        left        : 50%                   !important;
+        right       : auto                  !important;
+        top         : 50%                   !important;
+        transform   : translate(-50%, -50%) !important;
+        width       : calc(100vw - 24px)    !important;
+        max-width   : 420px                 !important;
+        max-height  : 75vh                  !important;
+        overflow-y  : auto                  !important;
+        z-index     : 9998                  !important;
+    }
+
+    .quiz-header-grid {grid-template-columns: minmax(4.5rem, 1fr) minmax(0, auto) minmax(2rem, 1fr) !important}
 }

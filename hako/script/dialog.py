@@ -274,14 +274,22 @@ class TourMetadataDialog(UnifiedDialog):
         self.has_ant_creds  = ant_cred_path.exists()
         self.tour_dir       = tour_dir
         saved_mode          = None
+        saved_theme         = None
 
         if self.tour_dir and (self.tour_dir / TXT_MODE).exists():
             try:
                 with open(self.tour_dir / TXT_MODE, "r", encoding = "utf-8") as f: saved_mode = f.read().strip()
             except Exception: pass
 
-        initial_mode    = saved_mode if saved_mode in ["Tour", "Ant"] else ("Ant" if self.has_ant_creds else "Tour")
+        if self.tour_dir and (self.tour_dir / TXT_THEME).exists():
+            try:
+                with open(self.tour_dir / TXT_THEME, "r", encoding = "utf-8") as f: saved_theme = f.read().strip()
+            except Exception: pass
+
+        initial_mode    = saved_mode    if saved_mode   in ["Tour", "Ant"]      else ("Ant" if self.has_ant_creds else "Tour")
+        initial_theme   = saved_theme   if saved_theme  in ["Light", "Dark"]    else "Light"
         self.mode_var   = tk.StringVar(value = initial_mode)
+        self.theme_var  = tk.StringVar(value = initial_theme)
 
         left_frame   = ttk.Frame(self.container)
         mid_frame    = ttk.Frame(self.container)
@@ -291,10 +299,10 @@ class TourMetadataDialog(UnifiedDialog):
         if not (self.has_ant_creds and self.mode_var.get() == "Ant"):  mid_frame    .pack(side = tk.LEFT, fill = tk.BOTH, expand = True, padx = 10)
         right_frame                                                                 .pack(side = tk.LEFT, fill = tk.BOTH, expand = True, padx = 10)
 
-        if self.has_ant_creds:
-            f_mode_container = ttk.Frame(left_frame)
-            f_mode_container.pack(anchor = "w", pady = (0, 8))
+        f_mode_container = ttk.Frame(left_frame)
+        f_mode_container.pack(anchor = "w", pady = (0, 8))
 
+        if self.has_ant_creds:
             lbl_tour = ttk.Label(f_mode_container, text = "Tour", font = ("Segoe UI", 10, "bold"))
             lbl_tour.pack(side = tk.LEFT, padx = (0, 5))
 
@@ -302,7 +310,7 @@ class TourMetadataDialog(UnifiedDialog):
             self.toggle_canvas.pack(side = tk.LEFT)
 
             lbl_ant = ttk.Label(f_mode_container, text = "Ant", font = ("Segoe UI", 10, "bold"))
-            lbl_ant.pack(side = tk.LEFT, padx = (5, 0))
+            lbl_ant.pack(side = tk.LEFT, padx = (5, 16))
 
             def toggle_mode(_ = None):
                 new_mode = "Ant" if self.mode_var.get() == "Tour" else "Tour"
@@ -331,6 +339,24 @@ class TourMetadataDialog(UnifiedDialog):
             self.toggle_canvas  .bind("<Button-1>", toggle_mode)
             lbl_tour            .bind("<Button-1>", lambda _: [self.mode_var.set("Tour"), self._draw_toggle()])
             lbl_ant             .bind("<Button-1>", lambda _: [self.mode_var.set("Ant"),  self._draw_toggle()])
+
+        lbl_light = ttk.Label(f_mode_container, text = "Light", font = ("Segoe UI", 10, "bold"))
+        lbl_light.pack(side = tk.LEFT, padx = (0, 5))
+
+        self.theme_canvas = tk.Canvas(f_mode_container, width = 40, height = 20, highlightthickness = 0)
+        self.theme_canvas.pack(side = tk.LEFT)
+
+        lbl_dark = ttk.Label(f_mode_container, text = "Dark", font = ("Segoe UI", 10, "bold"))
+        lbl_dark.pack(side = tk.LEFT, padx = (5, 0))
+
+        def toggle_theme(_ = None):
+            new_theme = "Dark" if self.theme_var.get() == "Light" else "Light"
+            self.theme_var.set(new_theme)
+            self._draw_theme_toggle()
+
+        self.theme_canvas   .bind("<Button-1>", toggle_theme)
+        lbl_light           .bind("<Button-1>", lambda _: [self.theme_var.set("Light"), self._draw_theme_toggle()])
+        lbl_dark            .bind("<Button-1>", lambda _: [self.theme_var.set("Dark"),  self._draw_theme_toggle()])
 
         ttk.Label(left_frame, text = "What tour is this?", font = ("Segoe UI", 10, "bold")).pack(anchor = "w")
 
@@ -517,24 +543,35 @@ class TourMetadataDialog(UnifiedDialog):
 
         self.challonge_var      = tk.StringVar(value = "No")
         self.challonge_boxes    = {}
+        self.has_challonge_link = False
 
-        ttk.Label(right_frame, text = "Do you want to fetch Challonge data?", font = ("Segoe UI", 10, "bold")).pack(anchor = "w", pady = (5, 0))
+        if self.tour_dir and (self.tour_dir / TXT_CODE).exists():
+            try:
+                with open(self.tour_dir / TXT_CODE, "r", encoding = "utf-8") as f_code:
+                    for line in f_code:
+                        if re.search(r"(?:https?://)?(?:[\w-]+\.)?challonge\.com/\S+", line, re.IGNORECASE):
+                            self.has_challonge_link = True
+                            break
+            except Exception: pass
 
-        for opt in ["No", "Yes"]:
-            f_chal = ttk.Frame(right_frame)
-            f_chal.pack(anchor = "w", pady = 1)
+        if self.has_challonge_link:
+            ttk.Label(right_frame, text = "Do you want to fetch Challonge data?", font = ("Segoe UI", 10, "bold")).pack(anchor = "w", pady = (5, 0))
 
-            is_sel      = (self.challonge_var.get() == opt)
-            bg_color    = self.fill_color if is_sel else "white"
+            for opt in ["No", "Yes"]:
+                f_chal = ttk.Frame(right_frame)
+                f_chal.pack(anchor = "w", pady = 1)
 
-            box = tk.Canvas(f_chal, width = 10, height = 10, bg = bg_color, highlightthickness = 1, highlightbackground = "black")
-            box.pack(side = tk.LEFT, padx = (0, 4))
-            self.challonge_boxes[opt] = box
+                is_sel      = (self.challonge_var.get() == opt)
+                bg_color    = self.fill_color if is_sel else "white"
 
-            lbl = ttk.Label(f_chal, text = opt, font = ("Segoe UI", 10))
-            lbl.pack(side = tk.LEFT)
+                box = tk.Canvas(f_chal, width = 10, height = 10, bg = bg_color, highlightthickness = 1, highlightbackground = "black")
+                box.pack(side = tk.LEFT, padx = (0, 4))
+                self.challonge_boxes[opt] = box
 
-            for w in (box, lbl): w.bind("<Button-1>", lambda _, o = opt: self._select_challonge_opt(o))
+                lbl = ttk.Label(f_chal, text = opt, font = ("Segoe UI", 10))
+                lbl.pack(side = tk.LEFT)
+
+                for w in (box, lbl): w.bind("<Button-1>", lambda _, o = opt: self._select_challonge_opt(o))
 
         self.dry_label_widget = ttk.Label(right_frame, text = "", font = ("Segoe UI", 10, "bold"))
         self.dry_label_widget.pack(anchor = "w", pady = (5, 0))
@@ -661,6 +698,7 @@ class TourMetadataDialog(UnifiedDialog):
                 arrow_btn   .bind("<Button-1>", show_menu_func)
                 entry       .bind("<Button-1>", show_menu_func)
 
+        self._draw_theme_toggle()
         if self.has_ant_creds   : self._draw_toggle                 ()
         else                    : self._update_dry_or_push_section  ()
 
@@ -687,6 +725,20 @@ class TourMetadataDialog(UnifiedDialog):
         else        : self.toggle_canvas.create_oval(2,     2, 18, 18, fill = "white", outline = "black")
 
         self._update_dry_or_push_section()
+
+    def _draw_theme_toggle(self):
+        if not hasattr(self, 'theme_canvas'): return
+        self.theme_canvas.delete("all")
+
+        is_dark     = (self.theme_var.get() == "Dark")
+        track_color = self.fill_color if is_dark else "gray60"
+
+        self.theme_canvas.create_oval       (2,     2, 18, 18, fill = track_color, outline = track_color)
+        self.theme_canvas.create_oval       (22,    2, 38, 18, fill = track_color, outline = track_color)
+        self.theme_canvas.create_rectangle  (10,    2, 30, 18, fill = track_color, outline = track_color)
+
+        if is_dark  : self.theme_canvas.create_oval(22, 2, 38, 18, fill = "white", outline = "black")
+        else        : self.theme_canvas.create_oval(2,  2, 18, 18, fill = "white", outline = "black")
 
     def _update_dry_or_push_section(self):
         is_ant      = (self.mode_var.get() == "Ant")
@@ -794,7 +846,8 @@ class TourMetadataDialog(UnifiedDialog):
     def on_confirm(self):
         if self.tour_dir:
             try:
-                with open(self.tour_dir / TXT_MODE, "w", encoding = "utf-8") as f: f.write(self.mode_var.get())
+                with open(self.tour_dir / TXT_MODE,     "w", encoding = "utf-8") as f: f.write(self.mode_var    .get())
+                with open(self.tour_dir / TXT_THEME,    "w", encoding = "utf-8") as f: f.write(self.theme_var   .get())
             except Exception: pass
 
         try                 : base_exp = int(self.spin.get())
@@ -808,6 +861,7 @@ class TourMetadataDialog(UnifiedDialog):
         delta_choice    = self.delta_var    .get()
         self.result     = {
             "mode_choice"       : self.mode_var.get() if self.has_ant_creds else "Tour",
+            "theme_choice"      : self.theme_var.get(),
             "tour_label"        : tour_label, 
             "th_str"            : th_str, 
             "base_exp"          : base_exp, 

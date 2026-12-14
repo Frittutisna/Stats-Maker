@@ -10,6 +10,8 @@ BROWSER_PATHS = [
 COLOR_0     = "#C83232"
 COLOR_1     = "#7D327D"
 COLOR_2     = "#3232C8"
+DARK_BG     = "#323232"
+DARK_ROW    = "#3C3C3C"
 CONST_CONV  = 3
 DIR_CREDS   = "credential"
 DIR_JSONS   = "json"
@@ -30,6 +32,7 @@ THRESH_WTCH = 5
 TXT_ALIAS   = os.path.join("txt", "alias.txt")
 TXT_CODE    = os.path.join("txt", "code.txt")
 TXT_MODE    = os.path.join("txt", "mode.txt")
+TXT_THEME   = os.path.join("txt", "theme.txt")
 TXT_SUB     = os.path.join("txt", "sub.txt")
 
 ANT_URL_ALIAS   = "https://docs.google.com/spreadsheets/d/1JjI2GaHjAGr6dABR9Mo_mZ0CdKbXrvlKHnIpttr22uo/export?format=csv&gid=0"
@@ -89,15 +92,15 @@ def format_year(val):
 
     return f"{season} {year}"
 
-def trim_whitespace(image_path):
+def trim_whitespace(image_path, bg_color = "white"):
     with Image.open(image_path) as img:
         img     = img.convert("RGB")
-        bg      = Image.new(img.mode, img.size, "white")
+        bg      = Image.new(img.mode, img.size, bg_color)
         diff    = ImageChops.difference(img, bg)
         bbox    = diff.getbbox()
 
         if bbox:
             img = img.crop(bbox)
-            img = ImageOps.expand(img, border = 10, fill = "white")
+            img = ImageOps.expand(img, border = 10, fill = bg_color)
 
             img.save(image_path, compress_level = 1, optimize = False)

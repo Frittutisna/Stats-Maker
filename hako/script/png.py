@@ -102,6 +102,12 @@ def create_tier_png(analyzer, assigns: dict, path: Path, has_chanting_songs: boo
     best_spd_idx = min(valid_spd_rows, key = lambda i: rows2[i]["spd_val"]) if valid_spd_rows else None
     best_chn_idx = max(valid_chn_rows, key = lambda i: rows2[i]["chn_val"]) if valid_chn_rows else None
 
+    is_dark         = getattr(analyzer, "theme_choice", "Light") == "Dark"
+    bg_color        = DARK_BG   if is_dark else "white"
+    fg_color        = "white"   if is_dark else "black"
+    row_bg          = DARK_ROW  if is_dark else "#f0f0f0"
+    border_color    = "white"   if is_dark else "black"
+
     html_parts  = ["<tr><th>Tier</th><th>Guess Rate</th><th>Lives Taken</th><th>Lives Saved</th></tr>"]
     style_hl    = f" style='background-color: {COLOR_2}; color: white; font-weight: bold;'"
 
@@ -120,12 +126,12 @@ def create_tier_png(analyzer, assigns: dict, path: Path, has_chanting_songs: boo
         )
 
     html_parts.append(
-        "<tr>"
-        "<th style='border-top: 3px solid black;'>Tier</th>"
-        "<th style='border-top: 3px solid black;'>Contribution Rate</th>"
-        "<th style='border-top: 3px solid black;'>Median Time</th>"
-        "<th style='border-top: 3px solid black;'>Chanting GR</th>"
-        "</tr>"
+        f"<tr>"
+        f"<th style='border-top: 3px solid {border_color};'>Tier</th>"
+        f"<th style='border-top: 3px solid {border_color};'>Contribution Rate</th>"
+        f"<th style='border-top: 3px solid {border_color};'>Median Time</th>"
+        f"<th style='border-top: 3px solid {border_color};'>Chanting GR</th>"
+        f"</tr>"
     )
 
     for idx, row in enumerate(rows2):
@@ -146,12 +152,12 @@ def create_tier_png(analyzer, assigns: dict, path: Path, has_chanting_songs: boo
     full                = f"""<html>
         <head>
             <style>
-                body                {{font-family: 'Segoe UI'; background: white; display: inline-block; margin: 0}}
-                h2                  {{margin: 0 0 10px 0; font-size: 40px; text-align: center}}
-                table               {{border-collapse: collapse; width: auto; border: 3px solid black}}
-                th                  {{font-weight: bold; font-size: 25px; text-align: center; padding: 5px 10px; border: 1px solid black; border-bottom: 3px solid black; background-color: #f0f0f0}}
-                td                  {{font-size: 25px; text-align: center; padding: 5px 10px; border: 1px solid black}}
-                tr:nth-child(even)  {{background-color: #f0f0f0}}
+                body                {{font-family: 'Segoe UI'; background: {bg_color}; color: {fg_color}; display: inline-block; margin: 0}}
+                h2                  {{margin: 0 0 10px 0; font-size: 40px; text-align: center; color: {fg_color}}}
+                table               {{border-collapse: collapse; width: auto; border: 3px solid {border_color}}}
+                th                  {{font-weight: bold; font-size: 25px; text-align: center; padding: 5px 10px; border: 1px solid {border_color}; border-bottom: 3px solid {border_color}; background-color: {row_bg}; color: {fg_color}}}
+                td                  {{font-size: 25px; text-align: center; padding: 5px 10px; border: 1px solid {border_color}; color: {fg_color}}}
+                tr:nth-child(even)  {{background-color: {row_bg}}}
             </style>
         </head>
         <body>
@@ -168,7 +174,7 @@ def create_tier_png(analyzer, assigns: dict, path: Path, has_chanting_songs: boo
         page    .screenshot     (path = str(path / "Tier.png"), full_page = True)
         browser .close          ()
 
-    try                 : trim_whitespace(path / "Tier.png")
+    try                 : trim_whitespace(path / "Tier.png", bg_color)
     except Exception    : pass
 
 def create_scatter_png(analyzer, path: Path, list_mode: bool = False, elo_map: dict = None):
@@ -280,11 +286,17 @@ def create_scatter_png(analyzer, path: Path, list_mode: bool = False, elo_map: d
         if r % 2 != 0 or y_max >= 2026  : y_min -= 1
         else                            : y_max += 1
 
-    x_center = (x_min + x_max) / 2
-    y_center = (y_min + y_max) / 2
+    x_center    = (x_min + x_max) / 2
+    y_center    = (y_min + y_max) / 2
+    is_dark     = getattr(analyzer, "theme_choice", "Light") == "Dark"
+    bg_color    = DARK_BG   if is_dark else "white"
+    fg_color    = "white"   if is_dark else "black"
 
     for cfg in configs:
         fig, ax = plt.subplots(figsize = (10, 10))
+
+        fig.patch   .set_facecolor(bg_color)
+        ax          .set_facecolor(bg_color)
 
         sc = ax.scatter(
             cfg["x_vals"], cfg["y_vals"],
@@ -293,7 +305,7 @@ def create_scatter_png(analyzer, path: Path, list_mode: bool = False, elo_map: d
             cmap        = cfg["cmap"],
             vmin        = cfg["vmin"],
             vmax        = cfg["vmax"],
-            edgecolors  = "black",
+            edgecolors  = fg_color,
             alpha       = 0.95,
             zorder      = 3,
         )
@@ -315,7 +327,7 @@ def create_scatter_png(analyzer, path: Path, list_mode: bool = False, elo_map: d
 
                 ax.plot(
                     hull_points[:, 0], hull_points[:, 1],
-                    color       = "black",
+                    color       = fg_color,
                     zorder      = 1,
                     linewidth   = 0.5,
                     linestyle   = "-",
@@ -345,6 +357,7 @@ def create_scatter_png(analyzer, path: Path, list_mode: bool = False, elo_map: d
                     size        = 20,
                     weight      = "bold",
                     fontname    = "Segoe UI",
+                    color       = fg_color,
                     ha          = ha_align,
                     va          = va_align,
                 )
@@ -360,35 +373,39 @@ def create_scatter_png(analyzer, path: Path, list_mode: bool = False, elo_map: d
                 force_text              = (1.00, 1.00),
                 force_objects           = (1.00, 1.00),
                 expand                  = (2.00, 2.00),
-                arrowprops              = dict(arrowstyle = "-", color = "black", shrinkA = 15)
+                arrowprops              = dict(arrowstyle = "-", color = fg_color, shrinkA = 15)
             )
 
-        ax.set_title    (cfg["title"],  weight = "bold", fontname = "Segoe UI", fontsize = 50, pad      = 15)
-        ax.set_xlabel   ("Over-8",      weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5)
-        ax.set_ylabel   ("Vintage",     weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5)
+        ax.set_title    (cfg["title"],  weight = "bold", fontname = "Segoe UI", fontsize = 50, pad      = 15,   color = fg_color)
+        ax.set_xlabel   ("Over-8",      weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5,    color = fg_color)
+        ax.set_ylabel   ("Vintage",     weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5,    color = fg_color)
 
         ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda val, _: str(int(val))))
         plt.setp(ax.get_yticklabels(), rotation = 90, va = "center")
 
-        ax.tick_params(axis = "x", which = "both", length = 0, labelsize = 20, pad = 5)
-        ax.tick_params(axis = "y", which = "both", length = 0, labelsize = 20, pad = 2.5)
+        ax.tick_params(axis = "x", which = "both", length = 0, labelsize = 20, pad = 5,     colors = fg_color)
+        ax.tick_params(axis = "y", which = "both", length = 0, labelsize = 20, pad = 2.5,   colors = fg_color)
+
+        for spine in ax.spines.values(): spine.set_edgecolor(fg_color)
 
         cbar = fig.colorbar(sc, ax = ax, pad = 0.005, aspect = 40, ticks = cfg["cbar_ticks"])
-        cbar.set_label(cfg["cbar_label"], weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = cfg["labelpad"])
+        cbar.set_label(cfg["cbar_label"], weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = cfg["labelpad"], color = fg_color)
         cbar.ax.set_yticklabels(cfg["cbar_ticklabels"])
-        cbar.ax.tick_params(labelsize = 20, length = 0)
+        cbar.ax.tick_params(labelsize = 20, length = 0, colors = fg_color)
+        cbar.outline.set_edgecolor(fg_color)
 
-        ax.text(0.01, 0.99, "New\nHard", transform = ax.transAxes, color = "black", fontsize = 15, va = "top",      ha = "left",    weight = "bold", alpha = 0.75)
-        ax.text(0.99, 0.99, "New\nEasy", transform = ax.transAxes, color = "black", fontsize = 15, va = "top",      ha = "right",   weight = "bold", alpha = 0.75)
-        ax.text(0.01, 0.01, "Old\nHard", transform = ax.transAxes, color = "black", fontsize = 15, va = "bottom",   ha = "left",    weight = "bold", alpha = 0.75)
-        ax.text(0.99, 0.01, "Old\nEasy", transform = ax.transAxes, color = "black", fontsize = 15, va = "bottom",   ha = "right",   weight = "bold", alpha = 0.75)
+        ax.text(0.01, 0.99, "New\nHard", transform = ax.transAxes, color = fg_color, fontsize = 15, va = "top",     ha = "left",    weight = "bold", alpha = 0.75)
+        ax.text(0.99, 0.99, "New\nEasy", transform = ax.transAxes, color = fg_color, fontsize = 15, va = "top",     ha = "right",   weight = "bold", alpha = 0.75)
+        ax.text(0.01, 0.01, "Old\nHard", transform = ax.transAxes, color = fg_color, fontsize = 15, va = "bottom",  ha = "left",    weight = "bold", alpha = 0.75)
+        ax.text(0.99, 0.01, "Old\nEasy", transform = ax.transAxes, color = fg_color, fontsize = 15, va = "bottom",  ha = "right",   weight = "bold", alpha = 0.75)
 
         ax.grid(False)
+    
         plt.tight_layout()
-        plt.savefig(path / cfg["filename"], dpi = 500)
+        plt.savefig(path / cfg["filename"], dpi = 500, facecolor = bg_color)
         plt.close(fig)
 
-        try                 : trim_whitespace(path / cfg["filename"])
+        try                 : trim_whitespace(path / cfg["filename"], bg_color)
         except Exception    : pass
 
 def create_song_png(analyzer, path: Path):
@@ -414,14 +431,21 @@ def create_song_png(analyzer, path: Path):
         counts      [y_idx, x_idx] += 1
         over8_sums  [y_idx, x_idx] += s["correct_count"]
 
+    is_dark     = getattr(analyzer, "theme_choice", "Light") == "Dark"
+    bg_color    = DARK_BG if is_dark else "white"
+    fg_color    = "white" if is_dark else "black"
     fig, ax     = plt.subplots(figsize = (10, 10))
-    cmap_song   = mc.LinearSegmentedColormap.from_list("song_cmap", [(0, COLOR_0), (0.375, COLOR_1), (0.625, COLOR_2), (1, COLOR_2)])
+
+    fig.patch   .set_facecolor(bg_color)
+    ax          .set_facecolor(bg_color)
+
+    cmap_song = mc.LinearSegmentedColormap.from_list("song_cmap", [(0, COLOR_0), (0.375, COLOR_1), (0.625, COLOR_2), (1, COLOR_2)])
 
     for y_idx in range(num_y):
         for x_idx in range(num_x):
             count = counts[y_idx, x_idx]
 
-            if count == 0: facecolor = "white"
+            if count == 0: facecolor = bg_color
             else:
                 avg_over8 = over8_sums[y_idx, x_idx] / count
                 facecolor = cmap_song(avg_over8 / 8.0)
@@ -454,16 +478,17 @@ def create_song_png(analyzer, path: Path):
         p_labels = ["10",   "20",   "30",   "40"]
         y_labels = ["1990", "2000", "2010", "2020"]
 
-    ax.set_xticklabels(p_labels, fontname = "Segoe UI", fontsize= 20)
-    ax.set_yticklabels(y_labels, fontname = "Segoe UI", fontsize= 20, rotation = 90, va = "center")
+    ax.set_xticklabels(p_labels, fontname = "Segoe UI", fontsize = 20, color = fg_color)
+    ax.set_yticklabels(y_labels, fontname = "Segoe UI", fontsize = 20, rotation = 90, va = "center", color = fg_color)
 
-    ax.set_title    ("Song Statistics", weight = "bold", fontname = "Segoe UI", fontsize = 50, pad      = 15)
-    ax.set_xlabel   ("Difficulty",      weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5)
-    ax.set_ylabel   ("Vintage",         weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5)
+    ax.set_title    ("Song Statistics", weight = "bold", fontname = "Segoe UI", fontsize = 50, pad      = 15,   color = fg_color)
+    ax.set_xlabel   ("Difficulty",      weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5,    color = fg_color)
+    ax.set_ylabel   ("Vintage",         weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5,    color = fg_color)
 
-    ax.tick_params(axis = "x", which = "both", length = 0, pad = 5)
-    ax.tick_params(axis = "y", which = "both", length = 0, pad = 2.5)
+    ax.tick_params(axis = "x", which = "both", length = 0, pad = 5,     colors = fg_color)
+    ax.tick_params(axis = "y", which = "both", length = 0, pad = 2.5,   colors = fg_color)
 
+    for spine in ax.spines.values(): spine.set_edgecolor(fg_color)
     ax.grid(False)
 
     norm    = mc.Normalize(vmin = 0.0, vmax = 8.0)
@@ -472,15 +497,16 @@ def create_song_png(analyzer, path: Path):
     sm.set_array([])
 
     cbar = fig.colorbar(sm, ax = ax, pad = 0.005, aspect = 40, ticks = [0, 3, 5, 8])
-    cbar.set_label("Over-8", weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = -12.5)
+    cbar.set_label("Over-8", weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = -12.5, color = fg_color)
     cbar.ax.set_yticklabels(["0", "3", "5", "8"])
-    cbar.ax.tick_params(labelsize = 20, length = 0)
+    cbar.ax.tick_params(labelsize = 20, length = 0, colors = fg_color)
+    cbar.outline.set_edgecolor(fg_color)
 
     plt.tight_layout()
-    plt.savefig(path / "Song.png", dpi = 500)
+    plt.savefig(path / "Song.png", dpi = 500, facecolor = bg_color)
     plt.close(fig)
 
-    try                 : trim_whitespace(path / "Song.png")
+    try                 : trim_whitespace(path / "Song.png", bg_color)
     except Exception    : pass
 
 def export_png(analyzer, df: pd.DataFrame, path: Path, fname: str, title: str, mask: list = None, val_str: str = "default"):
@@ -587,22 +613,28 @@ def export_png(analyzer, df: pd.DataFrame, path: Path, fname: str, title: str, m
     if "Total Score"    not in df.columns : col_borders.add("GR Score") if "GR Score" in df.columns else col_borders.add("GR")
     if "IN Δ"           not in df.columns : col_borders.add("IN GR")
 
+    is_dark         = getattr(analyzer, "theme_choice", "Light") == "Dark"
+    bg_color        = DARK_BG   if is_dark else "white"
+    fg_color        = "white"   if is_dark else "black"
+    row_bg          = DARK_ROW  if is_dark else "#f0f0f0"
+    border_color    = "white"   if is_dark else "black"
+
     th_cells = []
 
     for c in df.columns:
-        s_th = ' style="border-right: 3px solid black;"' if c in col_borders else ""
+        s_th = f' style="border-right: 3px solid {border_color};"' if c in col_borders else ""
         th_cells.append(f"<th{s_th}>{str(c).replace(' ', '<br>')}</th>")
 
     html            = "<thead><tr>" + "".join(th_cells) + "</tr></thead><tbody>"
     bold_columns    = {"Player", "Metric", "Team Leader"}
 
     for idx, row in df.iterrows():
-        b_s     =   "border-bottom: 3px solid black;" if idx in borders else ""
+        b_s     =   f"border-bottom: 3px solid {border_color};" if idx in borders else ""
         html    +=  "<tr>"
 
         for cname, cell in row.items():
             style = [b_s] if b_s else []
-            if cname in col_borders: style.append("border-right: 3px solid black;")
+            if cname in col_borders: style.append(f"border-right: 3px solid {border_color};")
 
             if      pd.isnull(cell)                 or  cell == "N/A"                                                   : cell_display = "N/A"
             elif    cname == "Mean Difficulty Hit"  and isinstance(cell, (int, float))                                  : cell_display = f"{float(cell):.2f}"
@@ -633,12 +665,12 @@ def export_png(analyzer, df: pd.DataFrame, path: Path, fname: str, title: str, m
     full = f"""<html>
         <head>
             <style>
-                body                {{font-family: 'Segoe UI'; background: white; display: inline-block; margin: 0}}
-                h2                  {{margin: 0 0 5px 0; font-size: 40px; text-align: center}}
-                table               {{border-collapse: collapse; width: auto; border: 3px solid black}}
-                th                  {{font-weight: bold; font-size: 25px; text-align: center; padding: 5px 10px; border: 1px solid black; border-bottom: 3px solid black; background-color: #f0f0f0}}
-                td                  {{font-size: 25px; text-align: center; padding: 5px 10px; border: 1px solid black}}
-                tr:nth-child(even)  {{background-color: #f0f0f0}}
+                body                {{font-family: 'Segoe UI'; background: {bg_color}; color: {fg_color}; display: inline-block; margin: 0}}
+                h2                  {{margin: 0 0 5px 0; font-size: 40px; text-align: center; color: {fg_color}}}
+                table               {{border-collapse: collapse; width: auto; border: 3px solid {border_color}}}
+                th                  {{font-weight: bold; font-size: 25px; text-align: center; padding: 5px 10px; border: 1px solid {border_color}; border-bottom: 3px solid {border_color}; background-color: {row_bg}; color: {fg_color}}}
+                td                  {{font-size: 25px; text-align: center; padding: 5px 10px; border: 1px solid {border_color}; color: {fg_color}}}
+                tr:nth-child(even)  {{background-color: {row_bg}}}
             </style>
         </head>
         <body>
@@ -658,10 +690,10 @@ def export_png(analyzer, df: pd.DataFrame, path: Path, fname: str, title: str, m
         page    .screenshot     (path = str(path / fname), full_page = True)
         browser .close          ()
 
-    try                 : trim_whitespace(path / fname)
+    try                 : trim_whitespace(path / fname, bg_color)
     except Exception    : pass
 
-def fuse_images(path: Path):
+def fuse_images(path: Path, bg_color: str = "white"):
     f   = {"Tour": "Tour.png", "Team": "Team.png", "Tier": "Tier.png", "Guess": "Guess.png", "List": "List.png", "Song": "Song.png"}
     ps  = {k: path / v for k, v in f.items() if (path / v).exists()}
     imgs= {k: Image.open(v) for k, v in ps.items()}
@@ -689,7 +721,7 @@ def fuse_images(path: Path):
         if img_list:
             img_list_scaled     = img_list.resize((w, h), Image.Resampling.LANCZOS)
             plots_w, plots_h    = w, h + 10 + h + 10 + h
-            img_plots           = Image.new("RGB", (plots_w, plots_h), "white")
+            img_plots           = Image.new("RGB", (plots_w, plots_h), bg_color)
 
             img_plots.paste(img_song,           (0, 0))
             img_plots.paste(img_guess_scaled,   (0, h + 10))
@@ -697,7 +729,7 @@ def fuse_images(path: Path):
 
         else:
             plots_w, plots_h    = w, h + 10 + h
-            img_plots           = Image.new("RGB", (plots_w, plots_h), "white")
+            img_plots           = Image.new("RGB", (plots_w, plots_h), bg_color)
 
             img_plots.paste(img_song,           (0, 0))
             img_plots.paste(img_guess_scaled,   (0, h + 10))
@@ -706,7 +738,7 @@ def fuse_images(path: Path):
         plots_out_p = path / "Plots.png"
         img_plots.save(plots_out_p, compress_level = 1, optimize = False)
 
-        try                 : trim_whitespace(plots_out_p)
+        try                 : trim_whitespace(plots_out_p, bg_color)
         except Exception    : pass
 
         img_plots = Image.open(plots_out_p)
@@ -730,7 +762,7 @@ def fuse_images(path: Path):
 
     w_extra     = left_w_max + (gap_size + plots_w_scaled if img_plots else 0)
     h_extra     = left_h_raw
-    img_extra   = Image.new("RGB", (w_extra, h_extra), "white")
+    img_extra   = Image.new("RGB", (w_extra, h_extra), bg_color)
     current_y   = 0
 
     for img in left_components:
@@ -742,7 +774,7 @@ def fuse_images(path: Path):
     extra_out_p = path / "Extra.png"
     img_extra.save(extra_out_p, compress_level = 1, optimize = False)
 
-    try                 : trim_whitespace(extra_out_p)
+    try                 : trim_whitespace(extra_out_p, bg_color)
     except Exception    : pass
 
     img_extra   = Image.open(extra_out_p)
@@ -756,7 +788,7 @@ def fuse_images(path: Path):
         img_player_scaled   = img_player.resize((player_w_scaled, player_h_scaled), Image.Resampling.LANCZOS)
         gen_w               = img_extra.width
         gen_h               = player_h_scaled + 10 + img_extra.height
-        img_general         = Image.new("RGB", (gen_w, gen_h), "white")
+        img_general         = Image.new("RGB", (gen_w, gen_h), bg_color)
 
         img_general.paste(img_player_scaled,    (0, 0))
         img_general.paste(img_extra,            (0, player_h_scaled + 10))
@@ -764,5 +796,5 @@ def fuse_images(path: Path):
         gen_out_p = path / "General.png"
         img_general.save(gen_out_p, compress_level = 1, optimize = False)
 
-        try                 : trim_whitespace(gen_out_p)
+        try                 : trim_whitespace(gen_out_p, bg_color)
         except Exception    : pass

@@ -210,6 +210,7 @@ class TourAnalyzer:
 
         meta_res                = meta_dialog.result
         self.mode_choice        = meta_res.get("mode_choice",       "Tour")
+        self.theme_choice       = meta_res.get("theme_choice",      "Light")
         self.tour_label         = meta_res["tour_label"]
         self.delta_choice       = meta_res.get("delta_choice",      "No")
         self.challonge_choice   = meta_res.get("challonge_choice",  "No")
@@ -807,7 +808,8 @@ class TourAnalyzer:
                 try                     : future.result()
                 except Exception as e   : print(f"Task {task_name} failed: {e}")
 
-        fuse_images(png_path)
+        png_bg_color = DARK_BG if getattr(self, "theme_choice", "Light") == "Dark" else "white"
+        fuse_images(png_path, bg_color = png_bg_color)
         workspace_root = self.script_dir.parent
 
         target_hako_dir = workspace_root / f"hako-{self.tour_id}"
