@@ -527,7 +527,7 @@ def render_dashboard_plot(analyzer, avg_rank: float, raw_vintage_by_guess: dict,
 
     return scatter_list, arrow_list
 
-def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
+def build_dashboard_payload(analyzer, use_teams: bool, watched: bool, generated_timestamp: int) -> dict:
     active = [t for t in [1, 2, 3] if any(analyzer.p_type_s[p][t] > 0 for p in analyzer.s_part)]
     if len(active) <= 1: active = []
 
@@ -541,7 +541,7 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
     max_diff    = max(diffs)    if diffs            else 0
     num_x       = 8             if max_diff < 40    else 9
     num_y       = 8             if max_diff < 40    else 9
-    df_base, _  = compute_player_rows(analyzer, analyzer.elo_map, analyzer.apps, analyzer.exp_map, analyzer.base_exp, analyzer.new_players, watched, active, t_labels, avg_rank)
+    df_base, _  = compute_player_rows(analyzer, analyzer.elo_map, getattr(analyzer, "apps", {}), analyzer.exp_map, analyzer.base_exp, analyzer.new_players, watched, active, t_labels, avg_rank)
 
     def player_sort_key(x):
         gr = (analyzer.c_counts[x] / analyzer.s_part[x]) if analyzer.s_part[x] else 0.0
@@ -621,44 +621,62 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
         "json_scatter"          : render_scatter,
         "json_arrows"           : render_arrows,
         "json_explanations"     : explanations,
-        "generated_timestamp"   : int(time.time() * 1000),
+        "generated_timestamp"   : generated_timestamp,
+        "total_rounds"          : getattr(analyzer, "total_rounds", 0),
     }
 
-    search_songs_list = []
+    return data_payload
 
-    for path_json in analyzer.json_paths:
-        try:
-            with open(path_json, encoding = "utf-8") as f: data_j = json.load(f)
-        except Exception: continue
+def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
+    generated_ts = int(time.time() * 1000)
+    data_payload = build_dashboard_payload(analyzer, use_teams, watched, generated_ts)
 
-        raw_f_players = set()
+    rs = analyzer.room_size
+    ts = analyzer.team_size
 
-        for s in data_j.get("songs", []):
-            for p in s.get("correctGuessPlayers", []):
-                if      isinstance(p, str)                  : raw_f_players.add(p)
-                elif    isinstance(p, dict) and "name" in p : raw_f_players.add(p["name"])
+    search_songs_list   = []
+    match_records       = getattr(analyzer, "match_records", None)
 
-            for ls in s.get("listStates", []):
-                if "name" in ls: raw_f_players.add(ls["name"])
+    if match_records: iter_matches = [(rec["songs"], set(rec["final_members"]), rec.get("round", 1)) for rec in match_records]
+    else:
+        iter_matches = []
 
-        final_members = set(raw_f_players)
+        for idx_j, path_json in enumerate(analyzer.json_paths):
+            try:
+                with open(path_json, encoding = "utf-8") as f: data_j = json.load(f)
+            except Exception: continue
 
-        if analyzer.use_teams:
-            t_in_f = {analyzer.assignments[p.lower()][0] for p in raw_f_players if p.lower() in analyzer.assignments}
+            raw_f_players = set()
 
-            for tid in t_in_f:
-                for m_p in analyzer.rosters[tid]:
-                    if m_p.lower() not in analyzer.assignments:
-                        for c_p in raw_f_players:
-                            if (c_p.lower() in analyzer.assignments and analyzer.assignments[c_p.lower()][0] == tid):
-                                analyzer.assignments[m_p.lower()] = analyzer.assignments[c_p.lower()]
+            for s in data_j.get("songs", []):
+                for p in s.get("correctGuessPlayers", []):
+                    if      isinstance(p, str)                  : raw_f_players.add(p)
+                    elif    isinstance(p, dict) and "name" in p : raw_f_players.add(p["name"])
 
-            if len(final_members) < rs:
-                for tid in t_in_f: final_members.update(analyzer.rosters[tid])
+                for ls in s.get("listStates", []):
+                    if "name" in ls: raw_f_players.add(ls["name"])
 
+            final_members = set(raw_f_players)
+
+            if analyzer.use_teams:
+                t_in_f = {analyzer.assignments[p.lower()][0] for p in raw_f_players if p.lower() in analyzer.assignments}
+
+                for tid in t_in_f:
+                    for m_p in analyzer.rosters[tid]:
+                        if m_p.lower() not in analyzer.assignments:
+                            for c_p in raw_f_players:
+                                if (c_p.lower() in analyzer.assignments and analyzer.assignments[c_p.lower()][0] == tid):
+                                    analyzer.assignments[m_p.lower()] = analyzer.assignments[c_p.lower()]
+
+                if len(final_members) < rs:
+                    for tid in t_in_f: final_members.update(analyzer.rosters[tid])
+
+            iter_matches.append((data_j.get("songs", []), final_members, idx_j + 1))
+
+    for match_songs, final_members, round_num in iter_matches:
         room_players_list = sorted(list(final_members))
 
-        for song in data_j.get("songs", []):
+        for song in match_songs:
             si          = song.get("songInfo", {})
             ann_id_raw  = si.get("annId")
 
@@ -791,7 +809,8 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
                 "lives_saved_flat"      : lives_saved_players,
                 "correct_teams_flat"    : [analyzer.assignments[p.lower()][0] for p in guessers_flat if p.lower() in analyzer.assignments],
                 "alts"                  : combined_alts,
-                "start_sample"          : song.get("startPoint", 0)
+                "start_sample"          : song.get("startPoint", 0),
+                "round"                 : round_num
             })
 
     search_songs_list.sort(key=lambda x: x["romaji"].lower())
@@ -799,6 +818,24 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
 
     with open(path / "jsons" / "search.json",   "w", encoding = "utf-8") as f: json.dump(search_songs_list, f, ensure_ascii = False, indent = 4)
     with open(path / "jsons" / "data.json",     "w", encoding = "utf-8") as f: json.dump(data_payload,      f, ensure_ascii = False, indent = 4)
+
+    rounds_dir      = path / "jsons" / "rounds"
+    total_rounds    = getattr(analyzer, "total_rounds", 0)
+
+    if rounds_dir.exists(): shutil.rmtree(rounds_dir)
+
+    if total_rounds >= 2 and hasattr(analyzer, "build_round_slice"):
+        rounds_dir.mkdir(parents = True, exist_ok = True)
+
+        for start_r in range(1, total_rounds + 1):
+            for end_r in range(start_r, total_rounds + 1):
+                if start_r == 1 and end_r == total_rounds: continue
+
+                sub_analyzer = analyzer.build_round_slice(start_r, end_r)
+                if not sub_analyzer.s_part: continue
+
+                sub_payload = build_dashboard_payload(sub_analyzer, use_teams, watched, generated_ts)
+                with open(rounds_dir / f"{start_r}-{end_r}.json", "w", encoding = "utf-8") as f: json.dump(sub_payload, f, ensure_ascii = False, separators = (",", ":"))
 
     template_dir = analyzer.script_dir / "template"
 

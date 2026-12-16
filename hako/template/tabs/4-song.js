@@ -1,25 +1,32 @@
-const xLabels       = (numX === 8) ? ['5',  '10', '15', '20', '25', '30', '35'] : ['5',     '10', '15', '20', '25', '30', '35', '40'];
-const yLabels       = (numY === 8) ? [1995, 2000, 2005, 2010, 2015, 2020, 2025] : [1990,    1995, 2000, 2005, 2010, 2015, 2020, 2025];
-const matrixBins    = {};
-
-if (typeof songData !== 'undefined' && songData) {
-    songData.forEach(s => {
-        let xIdx    = Math.min(Math.floor(s.difficulty / 5), numX - 1);
-        let yIdx    = (numY === 8) ? ((s.vintage < 1995) ? 0 : Math.min(Math.floor((s.vintage - 1995) / 5) + 1, 7)) : Math.min(Math.max(Math.floor((s.vintage - 1985) / 5), 0), 8);
-        let key     = `${xIdx}-${yIdx}`;
-
-        if (!matrixBins[key]) matrixBins[key] = {count: 0, over8Sum: 0};
-
-        matrixBins[key].count++;
-        matrixBins[key].over8Sum += s.correct_count;
-    });
-}
-
+let xLabels     = [];
+let yLabels     = [];
+let matrixBins  = {};
 let zValues     = [];
 let textLabels  = [];
 let annotations = [];
 
-for (let i = 0; i < numY; i++) {
+function rebuildSongMatrixData() {
+    xLabels     = (numX === 8) ? ['5',  '10', '15', '20', '25', '30', '35'] : ['5',     '10', '15', '20', '25', '30', '35', '40'];
+    yLabels     = (numY === 8) ? [1995, 2000, 2005, 2010, 2015, 2020, 2025] : [1990,    1995, 2000, 2005, 2010, 2015, 2020, 2025];
+    matrixBins  = {};
+    zValues     = [];
+    textLabels  = [];
+    annotations = [];
+
+    if (typeof songData !== 'undefined' && songData) {
+        songData.forEach(s => {
+            let xIdx    = Math.min(Math.floor(s.difficulty / 5), numX - 1);
+            let yIdx    = (numY === 8) ? ((s.vintage < 1995) ? 0 : Math.min(Math.floor((s.vintage - 1995) / 5) + 1, 7)) : Math.min(Math.max(Math.floor((s.vintage - 1985) / 5), 0), 8);
+            let key     = `${xIdx}-${yIdx}`;
+
+            if (!matrixBins[key]) matrixBins[key] = {count: 0, over8Sum: 0};
+
+            matrixBins[key].count++;
+            matrixBins[key].over8Sum += s.correct_count;
+        });
+    }
+
+    for (let i = 0; i < numY; i++) {
     let rowZ    = [];
     let rowText = [];
 
@@ -98,7 +105,15 @@ for (let i = 0; i < numY; i++) {
 
     zValues     .push(rowZ);
     textLabels  .push(rowText);
+    }
 }
+
+rebuildSongMatrixData();
+
+window.refreshSongTab = function() {
+    rebuildSongMatrixData();
+    if (typeof renderSongHeatmap === 'function') renderSongHeatmap();
+};
 
 const songLowTick   = Math.round(0.375 * roomSize);
 const songHighTick  = roomSize - songLowTick;

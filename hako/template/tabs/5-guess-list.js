@@ -303,7 +303,9 @@ function renderGuessScatterChart() {
 
     const guessChartDiv = document.getElementById('plotlyGuessChart');
 
-    if (guessChartDiv) {
+    if (guessChartDiv && !guessChartDiv._clickBound) {
+        guessChartDiv._clickBound = true;
+
         guessChartDiv.on('plotly_click', function(data) {
             if (!data.points || data.points.length === 0) return;
             const pointData = data.points[0];
@@ -316,29 +318,40 @@ function renderGuessScatterChart() {
     }
 }
 
-if (document.getElementById('plotlyListChart') && typeof arrowData !== 'undefined' && arrowData) {
-    window.listDataPool = {
-        "ALL": arrowData.map(d => ({
-            acronym     : d.acronym,
-            name        : d.name,
-            x           : d.x_start,
-            y           : d.y_start,
-            size        : d.rig_rate,
-            color       : d.grid_grs || d.rig_gr, 
-            hoverText   : `<b>${d.name}</b><br>Rig Over-${roomSize}: ${d.x_start.toFixed(2)}<br>Rig Vintage: ${d.seasonal_vintage_start}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
-        })),
+function rebuildListDataPool() {
+    if (document.getElementById('plotlyListChart') && typeof arrowData !== 'undefined' && arrowData) {
+        window.listDataPool = {
+            "ALL": arrowData.map(d => ({
+                acronym     : d.acronym,
+                name        : d.name,
+                x           : d.x_start,
+                y           : d.y_start,
+                size        : d.rig_rate,
+                color       : d.grid_grs || d.rig_gr, 
+                hoverText   : `<b>${d.name}</b><br>Rig Over-${roomSize}: ${d.x_start.toFixed(2)}<br>Rig Vintage: ${d.seasonal_vintage_start}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
+            })),
 
-        "HIT": arrowData.map(d => ({
-            acronym     : d.acronym,
-            name        : d.name,
-            x           : d.x_hit, 
-            y           : d.y_hit,
-            size        : d.rig_rate, 
-            color       : d.grid_grs || d.rig_gr, 
-            hoverText   : `<b>${d.name}</b><br>Hit Rig Over-${roomSize}: ${(d.x_hit !== undefined ? d.x_hit : d.x_end).toFixed(2)}<br>Hit Rig Vintage: ${d.seasonal_vintage || d.seasonal_vintage_end}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
-        }))
-    };
+            "HIT": arrowData.map(d => ({
+                acronym     : d.acronym,
+                name        : d.name,
+                x           : d.x_hit, 
+                y           : d.y_hit,
+                size        : d.rig_rate, 
+                color       : d.grid_grs || d.rig_gr, 
+                hoverText   : `<b>${d.name}</b><br>Hit Rig Over-${roomSize}: ${(d.x_hit !== undefined ? d.x_hit : d.x_end).toFixed(2)}<br>Hit Rig Vintage: ${d.seasonal_vintage || d.seasonal_vintage_end}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
+            }))
+        };
+    } else window.listDataPool = null;
 }
+
+rebuildListDataPool();
+
+window.refreshGuessListTab = function() {
+    rebuildListDataPool     ();
+    renderGuessScatterChart ();
+
+    if (watched && typeof renderListChart === 'function') renderListChart();
+};
 
 function renderListChart() {
     const isDark    = window.isDarkMode;

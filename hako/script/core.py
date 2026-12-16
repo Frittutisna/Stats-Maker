@@ -20,6 +20,41 @@ warnings.filterwarnings("ignore", message   = ".*FancyArrowPatch.*")
 def _nested_int_defaultdict     (): return defaultdict(int)
 def _nested_list_defaultdict    (): return defaultdict(list)
 
+def parse_json_start_time(start_time_str, fallback_path: Path) -> float:
+    if isinstance(start_time_str, str) and start_time_str.strip():
+        cleaned = re.sub(r"\s*\(.*\)\s*$", "", start_time_str.strip())
+
+        for fmt in (
+            "%a %b %d %Y %H:%M:%S GMT%z",
+            "%a %b %d %Y %H:%M:%S UTC%z",
+            "%a %b %d %Y %H:%M:%S %z",
+            "%Y-%m-%d %H:%M:%S",
+            "%Y-%m-%dT%H:%M:%S%z",
+            "%Y-%m-%dT%H:%M:%SZ",
+        ):
+            try:
+                dt = datetime.datetime.strptime(cleaned, fmt)
+                if dt.tzinfo is None: dt = dt.replace(tzinfo = datetime.timezone.utc)
+                return dt.timestamp()
+            except ValueError: pass
+
+        try:
+            dt = datetime.datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
+            if dt.tzinfo is None: dt = dt.replace(tzinfo = datetime.timezone.utc)
+            return dt.timestamp()
+        except ValueError: pass
+
+    match_fn = re.search(r"(\d{4}-\d{2}-\d{2})[_-](\d{2})-(\d{2})-(\d{2})", fallback_path.stem)
+
+    if match_fn:
+        try:
+            dt = datetime.datetime.strptime(f"{match_fn.group(1)} {match_fn.group(2)}:{match_fn.group(3)}:{match_fn.group(4)}", "%Y-%m-%d %H:%M:%S").replace(tzinfo = datetime.timezone.utc)
+            return dt.timestamp()
+        except ValueError: pass
+
+    try                 : return fallback_path.stat().st_mtime
+    except Exception    : return 0.0
+
 class TourAnalyzer:
     def __init__(self, tour_id: str):
         self.tour_id        = str(tour_id)
@@ -91,6 +126,8 @@ class TourAnalyzer:
         self.matrix_song_details    = defaultdict(list)
         self.raw_vintage_by_guess   = defaultdict(list)
         self.raw_vintage_by_list    = defaultdict(list)
+        self.match_records          = []
+        self.total_rounds           = 0
 
     def prepare_configuration(self) -> bool:
         chanting_path = self.script_dir / DIR_TOURS / FILE_CHANT
@@ -368,7 +405,9 @@ class TourAnalyzer:
         if team_count == 2: return "Final" if self.base_exp >= 3 else f"R{self.base_exp}"
         return "Mid-Tour" if self.base_exp == 3  else "Final" if (team_count <= 4 and self.base_exp >= 6) or (team_count > 4 and self.base_exp >= 5) else f"R{self.base_exp}"
 
-    def process_and_generate(self):
+    def _load_and_assign_rounds(self):
+        records = []
+
         for path in self.json_paths:
             with open(path, encoding = "utf-8") as f: data = json.load(f)
             songs = data.get("songs", [])
@@ -391,7 +430,8 @@ class TourAnalyzer:
                 for ls in s.get("listStates", []):
                     if "name" in ls: raw_f_players.add(ls["name"])
 
-            final_members = set(raw_f_players)
+            final_members   = set(raw_f_players)
+            t_in_f          = set()
 
             if self.use_teams:
                 t_in_f = {self.assignments[p.lower()][0] for p in raw_f_players if p.lower() in self.assignments}
@@ -426,6 +466,39 @@ class TourAnalyzer:
                             if dialog.result_selection: final_members.add(dialog.result_selection)
                         else: final_members.update(missing_candidates)
 
+            records.append({
+                "path"          : path,
+                "songs"         : songs,
+                "raw_f_players" : raw_f_players,
+                "final_members" : final_members,
+                "t_in_f"        : t_in_f,
+                "start_time_ts" : parse_json_start_time(data.get("startTime"), path),
+                "round"         : 1
+            })
+
+        records.sort(key = lambda r: (r["start_time_ts"], r["path"].name))
+
+        if self.use_teams:
+            team_last_round = defaultdict(int)
+
+            for rec in records:
+                if rec["t_in_f"]:
+                    round_num = max(team_last_round[tid] for tid in rec["t_in_f"]) + 1
+                    for tid in rec["t_in_f"]: team_last_round[tid] = round_num
+                else: round_num = max(team_last_round.values(), default = 0) + 1
+
+                rec["round"] = round_num
+        else:
+            for idx, rec in enumerate(records): rec["round"] = idx + 1
+
+        self.match_records  = records
+        self.total_rounds   = max((r["round"] for r in records), default = 0)
+
+    def _aggregate_records(self, records: list[dict]):
+        for rec in records:
+            songs           = rec["songs"]
+            raw_f_players   = rec["raw_f_players"]
+            final_members   = rec["final_members"]
             apply_rev       = len(final_members) % 2 == 0
             max_s           = max(s.get("songNumber", 0) for s in songs)
             f_type_totals   = defaultdict(int)
@@ -794,6 +867,59 @@ class TourAnalyzer:
                             if rA and rB:
                                 self.p_blks[pA] += 0.50
                                 self.p_blks[pB] += 0.50
+
+    def build_round_slice(self, start_round: int, end_round: int) -> "TourAnalyzer":
+        sliced                      = TourAnalyzer(self.tour_id)
+        sliced.script_dir           = self.script_dir
+        sliced.tour_dir             = self.tour_dir
+        sliced.browser_path         = self.browser_path
+        sliced.team_size            = self.team_size
+        sliced.room_size            = self.room_size
+        sliced.tiers                = list(self.tiers)
+        sliced.use_teams            = self.use_teams
+        sliced.elo_map              = self.elo_map
+        sliced.assignments          = self.assignments
+        sliced.t1_lookup            = self.t1_lookup
+        sliced.rosters              = self.rosters
+        sliced.tour_label           = self.tour_label
+        sliced.apps                 = getattr(self, "apps", {})
+        sliced.mode_choice          = getattr(self, "mode_choice",  "Tour")
+        sliced.theme_choice         = getattr(self, "theme_choice", "Light")
+        sliced.val_str              = self.val_str
+        sliced.base_exp             = self.base_exp
+        sliced.new_players          = self.new_players
+        sliced.exp_map              = self.exp_map
+        sliced.main_roster_names    = self.main_roster_names
+        sliced.subbed_players_set   = self.subbed_players_set
+        sliced.sub_relations        = self.sub_relations
+        sliced.player_acronyms      = self.player_acronyms
+        sliced.chanting_ids         = self.chanting_ids
+        sliced.total_rounds         = self.total_rounds
+        sliced.challonge_choice     = getattr(self, "challonge_choice", "No")
+
+        if hasattr(self, "text_var_wlt"): sliced.text_var_wlt = self.text_var_wlt
+
+        if self.challonge_matches:
+            filtered_matches = []
+
+            for m in self.challonge_matches:
+                try:
+                    r_val = abs(int(m.get("round")))
+                    if start_round <= r_val <= end_round: filtered_matches.append(m)
+                except Exception: pass
+
+            sliced.challonge_matches    = filtered_matches
+        else: sliced.challonge_matches  = []
+
+        sliced_records          = [r for r in self.match_records if start_round <= r["round"] <= end_round]
+        sliced.match_records    = sliced_records
+
+        sliced._aggregate_records(sliced_records)
+        return sliced
+
+    def process_and_generate(self):
+        self._load_and_assign_rounds()
+        self._aggregate_records(self.match_records)
 
         stage       = self.get_stage_label()
         mode_prefix = f"Ant {self.tour_label.strip()}" if getattr(self, "mode_choice", "Tour") == "Ant" else f"{self.tour_label.strip()} Tour"

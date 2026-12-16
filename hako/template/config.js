@@ -1,26 +1,29 @@
+window.fullDashboardData = window.dashboardData;
+
 const {
     prefix, use_teams, watched,
-    team_size   : teamSize = 4,
-    room_size   : roomSize = 8,
-    num_x       : numX,
-    num_y       : numY,
+    team_size           : teamSize = 4,
+    room_size           : roomSize = 8,
     c0, c1, c2,
-
-    json_players        : players,
-    json_tour_stats     : tourStats,
-    json_teams          : teamStats,
-    json_team_hl_rules  : teamHlRules,
-    json_tier_merged    : tierStats,
-    json_songs          : songData,
-    json_matrix_songs   : matrixSongs,
-    json_scatter        : scatterData,
-    json_arrows         : arrowData,
-    json_borders        : groupBorders,
-    json_eligibility    : eligibility,
-    json_hl_rules       : hlRules,
     json_explanations   : colExplanations,
-    generated_timestamp : generatedTime
+    generated_timestamp : generatedTime,
+    total_rounds        : totalRounds = 0
 } = window.dashboardData;
+
+let numX            = window.dashboardData.num_x;
+let numY            = window.dashboardData.num_y;
+let players         = window.dashboardData.json_players;
+let tourStats       = window.dashboardData.json_tour_stats;
+let teamStats       = window.dashboardData.json_teams;
+let teamHlRules     = window.dashboardData.json_team_hl_rules;
+let tierStats       = window.dashboardData.json_tier_merged;
+let songData        = window.dashboardData.json_songs;
+let matrixSongs     = window.dashboardData.json_matrix_songs;
+let scatterData     = window.dashboardData.json_scatter;
+let arrowData       = window.dashboardData.json_arrows;
+let groupBorders    = window.dashboardData.json_borders;
+let eligibility     = window.dashboardData.json_eligibility;
+let hlRules         = window.dashboardData.json_hl_rules;
 
 let currentPlayerMetricMode = "%";
 let currentTierChartMode    = "TIER";
@@ -84,25 +87,51 @@ const thickBorderColumns = new Set([
     "Chant GR"
 ]);
 
-window.unifiedChartLimits = {xMin: 0, xMax: roomSize, yMin: 1980, yMax: 2026, dtickY: 5};
+function recomputeUnifiedChartLimits() {
+    window.unifiedChartLimits = {xMin: 0, xMax: roomSize, yMin: 1980, yMax: 2026, dtickY: 5};
 
-if (typeof scatterData !== 'undefined' && scatterData) {
-    const allXValues = [...scatterData.map(d => d.over8)];
-    const allYValues = [...scatterData.map(d => d.vintage)];
+    if (typeof scatterData !== 'undefined' && scatterData && scatterData.length > 0) {
+        const allXValues = [...scatterData.map(d => d.over8)];
+        const allYValues = [...scatterData.map(d => d.vintage)];
 
-    if (typeof arrowData !== 'undefined' && arrowData) {
-        allXValues.push(...arrowData.map(d => d.x_start), ...arrowData.map(d => d.x_end));
-        allYValues.push(...arrowData.map(d => d.y_start), ...arrowData.map(d => d.y_end));
+        if (typeof arrowData !== 'undefined' && arrowData && arrowData.length > 0) {
+            allXValues.push(...arrowData.map(d => d.x_start), ...arrowData.map(d => d.x_end));
+            allYValues.push(...arrowData.map(d => d.y_start), ...arrowData.map(d => d.y_end));
+        }
+
+        window.unifiedChartLimits = {
+            xMin    : Math.min(...allXValues) - 0.25,
+            xMax    : Math.max(...allXValues) + 0.25,
+            yMin    : Math.min(...allYValues) - 1,
+            yMax    : Math.max(...allYValues) + 1,
+            dtickY  : Math.max(2, Math.ceil((Math.max(...allYValues) - Math.min(...allYValues)) / 5))
+        };
     }
-
-    window.unifiedChartLimits = {
-        xMin    : Math.min(...allXValues) - 0.25,
-        xMax    : Math.max(...allXValues) + 0.25,
-        yMin    : Math.min(...allYValues) - 1,
-        yMax    : Math.max(...allYValues) + 1,
-        dtickY  : Math.max(2, Math.ceil((Math.max(...allYValues) - Math.min(...allYValues)) / 5))
-    };
 }
+
+recomputeUnifiedChartLimits();
+
+window.applyDashboardPayload = function(data) {
+    if (!data) return;
+    window.dashboardData = data;
+
+    numX            = data.num_x;
+    numY            = data.num_y;
+    players         = data.json_players;
+    tourStats       = data.json_tour_stats;
+    teamStats       = data.json_teams;
+    teamHlRules     = data.json_team_hl_rules;
+    tierStats       = data.json_tier_merged;
+    songData        = data.json_songs;
+    matrixSongs     = data.json_matrix_songs;
+    scatterData     = data.json_scatter;
+    arrowData       = data.json_arrows;
+    groupBorders    = data.json_borders;
+    eligibility     = data.json_eligibility;
+    hlRules         = data.json_hl_rules;
+
+    recomputeUnifiedChartLimits();
+};
 
 function updateTimeSubtitle() {
     const subtitle = document.getElementById('lastUpdatedSubtitleText');

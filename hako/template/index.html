@@ -18,6 +18,54 @@
             </button>
             <div id="archiveDropdown" class="absolute top-full mt-1 bg-white border shadow-md flex-col hidden max-h-[300px] overflow-y-auto text-sm min-w-[100px]"></div>
         </div>
+        <div id="roundSelectionRow" class="relative hidden flex-wrap items-center justify-center gap-1 mb-1 z-40 text-sm sm:text-base select-none">
+            <button id="roundModeAllBtn" class="round-mode-btn active-round-mode" onclick="selectRoundMode('all')">All</button>
+            <div class="relative inline-flex items-center">
+                <button id="roundModeAtBtn" class="round-mode-btn" onclick="selectRoundMode('at')">At</button>
+                <div id="roundAtPicker" class="relative hidden ml-1">
+                    <button id="roundAtToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundAtDropdown')">
+                        <span id="roundAtLabel">R1</span> <span class="text-[10px]">▼</span>
+                    </button>
+                    <div id="roundAtDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                </div>
+            </div>
+            <div class="relative inline-flex items-center">
+                <button id="roundModeBeforeBtn" class="round-mode-btn" onclick="selectRoundMode('before')">Before</button>
+                <div id="roundBeforePicker" class="relative hidden ml-1">
+                    <button id="roundBeforeToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundBeforeDropdown')">
+                        <span id="roundBeforeLabel">R3</span> <span class="text-[10px]">▼</span>
+                    </button>
+                    <div id="roundBeforeDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                </div>
+            </div>
+            <div class="relative inline-flex items-center">
+                <button id="roundModeAfterBtn" class="round-mode-btn" onclick="selectRoundMode('after')">After</button>
+                <div id="roundAfterPicker" class="relative hidden ml-1">
+                    <button id="roundAfterToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundAfterDropdown')">
+                        <span id="roundAfterLabel">R1</span> <span class="text-[10px]">▼</span>
+                    </button>
+                    <div id="roundAfterDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                </div>
+            </div>
+            <div class="relative inline-flex items-center">
+                <button id="roundModeBetweenBtn" class="round-mode-btn" onclick="selectRoundMode('between')">Between</button>
+                <div id="roundBetweenPicker" class="hidden items-center gap-1 ml-1">
+                    <div class="relative">
+                        <button id="roundBetweenStartToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundBetweenStartDropdown')">
+                            <span id="roundBetweenStartLabel">R2</span> <span class="text-[10px]">▼</span>
+                        </button>
+                        <div id="roundBetweenStartDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                    </div>
+                    <span class="font-bold">and</span>
+                    <div class="relative">
+                        <button id="roundBetweenEndToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundBetweenEndDropdown')">
+                            <span id="roundBetweenEndLabel">R3</span> <span class="text-[10px]">▼</span>
+                        </button>
+                        <div id="roundBetweenEndDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div id="tabContainer" class="border-b flex flex-wrap justify-center mb-1">
             <button id="darkModeToggleBtn" class="tab-btn tab-icon-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleDarkMode()">⦿</button>
             <button id="langToggleBtn" class="tab-btn tab-icon-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleSearchLanguage()">JP</button>

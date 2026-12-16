@@ -94,6 +94,7 @@ window.toggleMobileTabDropdown = function(event) {
     const archiveMenu = document.getElementById('archiveDropdown');
     if (archiveMenu) archiveMenu.classList.add('hidden');
 
+    closeAllRoundDropdowns();
     document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {if (el.id.includes('Dropdown')) el.classList.add('hidden')});
 };
 
@@ -286,6 +287,8 @@ window.toggleArchiveDropdown = function(event) {
     event.stopPropagation();
 
     document.getElementById("archiveDropdown").classList.toggle("hidden");
+    closeAllRoundDropdowns();
+
     const mobileTabDrop = document.getElementById("mobileTabDropdown");
 
     if (mobileTabDrop) {
@@ -353,7 +356,226 @@ document.addEventListener("click", () => {
     if (quizTimeDrop)   quizTimeDrop    .classList.add('hidden');
     if (quizSampleDrop) quizSampleDrop  .classList.add('hidden');
     if (quizModeDrop)   quizModeDrop    .classList.add('hidden');
+
+    closeAllRoundDropdowns();
 });
+
+const roundSliceCache       = new Map();
+let currentRoundMode        = 'all';
+let selectedRoundAt         = 1;
+let selectedRoundBefore     = 3;
+let selectedRoundAfter      = 1;
+let selectedBetweenStart    = 2;
+let selectedBetweenEnd      = 3;
+let roundRequestSeq         = 0;
+
+if (window.fullDashboardData) roundSliceCache.set('all', window.fullDashboardData);
+
+function closeAllRoundDropdowns(exceptId = null) {document.querySelectorAll('.round-dropdown').forEach(el => {if (el.id !== exceptId) {
+    el.classList.add    ('hidden');
+    el.classList.remove ('flex');
+}})}
+
+function populateRoundOptions(dropdownId, minRound, maxRound, kind) {
+    const dropdown = document.getElementById(dropdownId);
+    if (!dropdown) return;
+
+    if (minRound > maxRound) {
+        dropdown.innerHTML = '';
+        return;
+    }
+
+    const buttons = [];
+    for (let r = minRound; r <= maxRound; r++) buttons.push(`<button onclick="selectRoundValue('${kind}', ${r}, event)">R${r}</button>`);
+
+    dropdown.innerHTML = buttons.join('');
+}
+
+function syncRoundSelectionLabels() {
+    const atLbl     = document.getElementById('roundAtLabel');
+    const beforeLbl = document.getElementById('roundBeforeLabel');
+    const afterLbl  = document.getElementById('roundAfterLabel');
+    const bStartLbl = document.getElementById('roundBetweenStartLabel');
+    const bEndLbl   = document.getElementById('roundBetweenEndLabel');
+
+    if (atLbl)      atLbl       .innerText = `R${selectedRoundAt}`;
+    if (beforeLbl)  beforeLbl   .innerText = `R${selectedRoundBefore}`;
+    if (afterLbl)   afterLbl    .innerText = `R${selectedRoundAfter}`;
+    if (bStartLbl)  bStartLbl   .innerText = `R${selectedBetweenStart}`;
+    if (bEndLbl)    bEndLbl     .innerText = `R${selectedBetweenEnd}`;
+}
+
+function getActiveRoundRange() {
+    if (currentRoundMode === 'at')      return [selectedRoundAt,        selectedRoundAt];
+    if (currentRoundMode === 'before')  return [1,                      selectedRoundBefore - 1];
+    if (currentRoundMode === 'after')   return [selectedRoundAfter + 1, totalRounds];
+    if (currentRoundMode === 'between') return [selectedBetweenStart,   selectedBetweenEnd];
+
+    return null;
+}
+
+async function loadAndApplyCurrentRoundRange() {
+    const range     = getActiveRoundRange();
+    const cacheKey  = range ? `${range[0]}-${range[1]}` : 'all';
+    const reqId     = ++roundRequestSeq;
+    let payload     = roundSliceCache.get(cacheKey);
+
+    if (!payload) {
+        try {
+            const response = await fetch(`jsons/rounds/${cacheKey}.json`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+            payload = await response.json();
+            roundSliceCache.set(cacheKey, payload);
+        } catch (err) {
+            console.error(`Failed to load round slice ${cacheKey}:`, err);
+            return;
+        }
+    }
+
+    if (reqId                                   !== roundRequestSeq)    return;
+    if (typeof window.applyDashboardPayload     === 'function')         window.applyDashboardPayload    (payload);
+    if (typeof window.applySearchRoundFilter    === 'function')         window.applySearchRoundFilter   (range ? range[0] : null, range ? range[1] : null);
+    if (typeof window.refreshPlayerTab          === 'function')         window.refreshPlayerTab         ();
+    if (typeof renderTourTable                  === 'function')         renderTourTable                 ();
+    if (typeof renderTeamTable                  === 'function')         renderTeamTable                 ();
+    if (typeof renderTierCharts                 === 'function')         renderTierCharts                ();
+    if (typeof window.refreshSongTab            === 'function')         window.refreshSongTab           ();
+    if (typeof window.refreshGuessListTab       === 'function')         window.refreshGuessListTab      ();
+
+    const quizActive = document.getElementById('quizActiveScreen');
+    if (quizActive && !quizActive.classList.contains('hidden') && typeof exitQuizEngine === 'function') exitQuizEngine();
+
+    setupTooltipListeners();
+    window.dispatchEvent(new Event('resize'));
+}
+
+window.toggleRoundDropdown = function(event, dropdownId) {
+    event.stopPropagation();
+
+    const target = document.getElementById(dropdownId);
+    if (!target) return;
+
+    const wasHidden = target.classList.contains('hidden');
+    closeAllRoundDropdowns(dropdownId);
+
+    const archiveMenu   = document.getElementById('archiveDropdown');
+    const mobileTabDrop = document.getElementById('mobileTabDropdown');
+
+    if (archiveMenu) archiveMenu.classList.add('hidden');
+
+    if (mobileTabDrop)  {
+        mobileTabDrop.classList.add     ('hidden');
+        mobileTabDrop.classList.remove  ('flex');
+    }
+
+    document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {if (el.id.includes('Dropdown')) el.classList.add('hidden')});
+
+    if (wasHidden) {
+        target.classList.remove ('hidden');
+        target.classList.add    ('flex');
+    } else {
+        target.classList.add    ('hidden');
+        target.classList.remove ('flex');
+    }
+};
+
+window.selectRoundMode = function(mode) {
+    if (mode === 'before'   && totalRounds < 3) return;
+    if (mode === 'after'    && totalRounds < 3) return;
+    if (mode === 'between'  && totalRounds < 4) return;
+
+    closeAllRoundDropdowns();
+    currentRoundMode = mode;
+
+    const modeBtns = {
+        all     : document.getElementById('roundModeAllBtn'),
+        at      : document.getElementById('roundModeAtBtn'),
+        before  : document.getElementById('roundModeBeforeBtn'),
+        after   : document.getElementById('roundModeAfterBtn'),
+        between : document.getElementById('roundModeBetweenBtn'),
+    };
+
+    Object.entries(modeBtns).forEach(([k, btn]) => {if (btn) btn.classList.toggle('active-round-mode', k === mode)});
+
+    const pickers = {
+        at      : document.getElementById('roundAtPicker'),
+        before  : document.getElementById('roundBeforePicker'),
+        after   : document.getElementById('roundAfterPicker'),
+        between : document.getElementById('roundBetweenPicker'),
+    };
+
+    Object.entries(pickers).forEach(([k, el]) => {
+        if (!el) return;
+
+        const show = (k === mode);
+        el.classList.toggle('hidden', !show);
+
+        if (k === 'between') el.classList.toggle('inline-flex', show);
+    });
+
+    syncRoundSelectionLabels        ();
+    loadAndApplyCurrentRoundRange   ();
+};
+
+window.selectRoundValue = function(kind, roundNum, event) {
+    if (event) event.stopPropagation();
+    closeAllRoundDropdowns();
+
+    if      (kind === 'at')     selectedRoundAt     = Math.max(1, Math.min(totalRounds,     roundNum));
+    else if (kind === 'before') selectedRoundBefore = Math.max(3, Math.min(totalRounds,     roundNum));
+    else if (kind === 'after')  selectedRoundAfter  = Math.max(1, Math.min(totalRounds - 2, roundNum));
+
+    else if (kind === 'betweenStart') {
+        selectedBetweenStart = Math.max(2, Math.min(totalRounds - 2, roundNum));
+        if (selectedBetweenEnd <= selectedBetweenStart) selectedBetweenEnd = selectedBetweenStart + 1;
+
+        selectedBetweenEnd = Math.min(totalRounds - 1, selectedBetweenEnd);
+        populateRoundOptions('roundBetweenEndDropdown', selectedBetweenStart + 1, totalRounds - 1, 'betweenEnd');
+    }
+    else if (kind === 'betweenEnd') selectedBetweenEnd = Math.max(selectedBetweenStart + 1, Math.min(totalRounds - 1, roundNum));
+
+    syncRoundSelectionLabels        ();
+    loadAndApplyCurrentRoundRange   ();
+};
+
+function initRoundSelection() {
+    const row = document.getElementById('roundSelectionRow');
+    if (!row || !totalRounds || totalRounds < 2) return;
+
+    row.classList.remove    ('hidden');
+    row.classList.add       ('flex');
+
+    selectedRoundAt         = 1;
+    selectedRoundBefore     = Math.min(totalRounds, 3);
+    selectedRoundAfter      = 1;
+    selectedBetweenStart    = 2;
+    selectedBetweenEnd      = Math.min(totalRounds - 1, 3);
+
+    const beforeBtn     = document.getElementById('roundModeBeforeBtn');
+    const afterBtn      = document.getElementById('roundModeAfterBtn');
+    const betweenBtn    = document.getElementById('roundModeBetweenBtn');
+
+    if (beforeBtn)  beforeBtn   .disabled = totalRounds < 3;
+    if (afterBtn)   afterBtn    .disabled = totalRounds < 3;
+    if (betweenBtn) betweenBtn  .disabled = totalRounds < 4;
+
+    populateRoundOptions('roundAtDropdown', 1, totalRounds, 'at');
+
+    if (totalRounds >= 3) {
+        populateRoundOptions('roundBeforeDropdown', 3, totalRounds,     'before');
+        populateRoundOptions('roundAfterDropdown',  1, totalRounds - 2, 'after');
+    }
+
+    if (totalRounds >= 4) {
+        populateRoundOptions('roundBetweenStartDropdown',   2,                          totalRounds - 2, 'betweenStart');
+        populateRoundOptions('roundBetweenEndDropdown',     selectedBetweenStart + 1,   totalRounds - 1, 'betweenEnd');
+    }
+
+    syncRoundSelectionLabels();
+}
+
+initRoundSelection();
 
 let lastIsMobile = window.innerWidth <= 640;
 
@@ -407,14 +629,15 @@ const sampleLargeSongList = (displaySongs) => {
 };
 
 window.translateHoverText = function(textArray) {
-    if (!globalSearchData || globalSearchData.length === 0) return textArray;
+    const sourceData = (window.allSearchData && window.allSearchData.length > 0) ? window.allSearchData : globalSearchData;
+    if (!sourceData || sourceData.length === 0) return textArray;
 
     return textArray.map(line => {
         if (typeof line !== 'string') return line;
         let translatedLine = line;
 
-        for (let i = 0; i < globalSearchData.length; i++) {
-            const s     = globalSearchData[i];
+        for (let i = 0; i < sourceData.length; i++) {
+            const s     = sourceData[i];
             const jp    = s.romaji  || "";
             const en    = s.english || "";
 

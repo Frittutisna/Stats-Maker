@@ -122,7 +122,9 @@ function initPlayerColumnSettings() {
         masterChk.indeterminate = !allChecked && !noneChecked;
     }
 
-    masterChk.addEventListener("change", () => {
+    const rangeSyncCallbacks = [];
+
+    masterChk.onchange = () => {
         const isChecked = masterChk.checked;
 
         activePlayerHeadersConfig.forEach(c => { 
@@ -160,8 +162,9 @@ function initPlayerColumnSettings() {
             }
         }
 
+        rangeSyncCallbacks.forEach(cb => cb(isChecked));
         triggerPlayerTableRefresh();
-    });
+    };
 
     const hasDeltaData  = activePlayerHeadersConfig.some(c => ["GR Δ", "UF Δ", "OP Δ", "ED Δ", "IN Δ", "Rig Δ", "Off Δ"].includes(c.name));
     const metricSection = document.getElementById("playerMetricModeSection");
@@ -346,20 +349,16 @@ function initPlayerColumnSettings() {
             inputMin.addEventListener("input", () => { handleTextbookInput(); triggerRefreshDebounced(); });
             inputMax.addEventListener("input", () => { handleTextbookInput(); triggerRefreshDebounced(); });
 
-            masterChk.addEventListener("change", () => {
-                if (!masterChk.checked) {
+            rangeSyncCallbacks.push((isChecked) => {
+                if (!isChecked) {
                     inputMin.value = col.min;
                     inputMax.value = col.max;
                     col.currentMin = col.min;
                     col.currentMax = col.max;
-                }
-
-                else {
+                } else {
                     col.currentMin = isNaN(parseFloat(inputMin.value)) ? col.min : parseFloat(inputMin.value);
                     col.currentMax = isNaN(parseFloat(inputMax.value)) ? col.max : parseFloat(inputMax.value);
                 }
-
-                triggerPlayerTableRefresh();
             });
 
             colWrapper.appendChild(inputContainer);
@@ -381,6 +380,17 @@ function triggerPlayerTableRefresh() {
         sortAndRenderPlayers();
     }
 }
+
+window.refreshPlayerTab = function() {
+    activePlayerHeadersConfig.forEach(col => {if (col.type === "range") {
+        col.currentMin = undefined;
+        col.currentMax = undefined;
+    }});
+
+    initPlayerColumnSettings    ();
+    cacheGlobalHighlights       ();
+    triggerPlayerTableRefresh   ();
+};
 
 function processPlayerRuntimeSettings(targetPool) {
     return targetPool.filter(p => {

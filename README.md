@@ -1,14 +1,15 @@
-# Hako Stats v2.0.1
+# Hako Stats v2.0.2
 
 ## Changelog
 1. Added 3v3 and 5v5 implementation
+2. Added JSON round slices
 
 ## Note
 1. To use with **Dry Stats**, move to the same level as `assets`
 2. From `v1.3.0`, `Confirm` changes to `Update` whenever there's a newer release
 
 ## How to Install
-* **Clear your directory**, then download and extract [Hako.zip](https://github.com/Frittutisna/Stats-Maker/releases/download/v1.5.0/Hako.zip)
+* **Clear your directory**, then download and extract [Hako.zip](https://github.com/Frittutisna/Stats-Maker/releases/latest/download/Hako.zip)
 * Download and extract [Ant.zip](https://github.com/Frittutisna/Stats-Maker/releases/download/v1.5.0/Ant.zip) to run stats for **Ant Tours**
 * Download and extract [Sample.zip](https://github.com/Frittutisna/Stats-Maker/releases/download/v1.5.0/Sample.zip), then follow from **Step 2** of the [How to Use](#how-to-use-ant-in-brackets) section to try out **Hako Stats**
 

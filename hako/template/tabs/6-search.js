@@ -1038,7 +1038,7 @@ Promise.all([
 ]).then(([searchJson, nameJson]) => {
     window.localAnimeNamesPool = Array.isArray(nameJson) ? nameJson : [];
 
-    globalSearchData = searchJson.map(song => {
+    window.allSearchData = searchJson.map(song => {
         if (!song.guessers_flat && song.guessers_hover) song.guessers_flat  = song.guessers_hover.map(g => g.split(' (')[0]);
         if (!song.listers_flat  && song.listers_hover)  song.listers_flat   = song.listers_hover;
 
@@ -1075,6 +1075,34 @@ Promise.all([
 
         return song;
     });
+
+    globalSearchData = [...window.allSearchData];
+
+    if (typeof getActiveRoundRange === 'function') {
+        const activeRange = getActiveRoundRange();
+        if (activeRange) globalSearchData = window.allSearchData.filter(s => s.round >= activeRange[0] && s.round <= activeRange[1]);
+    }
+
+    window.applySearchRoundFilter = function(startR, endR) {
+        if (!window.allSearchData)              return;
+        if (startR === null || endR === null)   globalSearchData = [...window.allSearchData];
+        else                                    globalSearchData = window.allSearchData.filter(s => s.round >= startR && s.round <= endR);
+
+        const countInput = document.getElementById("quizSongCountInput");
+
+        if (countInput && globalSearchData.length > 0) {
+            countInput.setAttribute("max", globalSearchData.length);
+            if (parseInt(countInput.value, 10) > globalSearchData.length) countInput.value = globalSearchData.length;
+        }
+
+        sortSearchData              ();
+        updateSearchHelpDropdown    ();
+
+        const searchInput = document.getElementById('songSearchInput');
+
+        if (searchInput && searchInput.value.trim())    searchInput.dispatchEvent(new Event('input-direct'));
+        else                                            renderSearchTable(globalSearchData);
+    };
 
     const countInput = document.getElementById("quizSongCountInput");
     if (countInput && globalSearchData.length > 0) countInput.setAttribute("max", globalSearchData.length);
