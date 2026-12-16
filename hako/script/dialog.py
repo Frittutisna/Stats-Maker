@@ -855,7 +855,7 @@ class TourMetadataDialog(UnifiedDialog):
             try:
                 cfg_path = self.tour_dir / TXT_CONFIG
                 cfg_path.parent.mkdir(parents = True, exist_ok = True)
-                with open(cfg_path, "w", encoding = "utf-8") as f: f.write(f"mode    = {self.mode_var.get()}\ntheme   = {self.theme_var.get()}\n")
+                with open(cfg_path, "w", encoding = "utf-8") as f: f.write(f"mode    = {self.mode_var.get()}\ntheme   = {self.theme_var.get()}")
             except Exception: pass
 
         try                 : base_exp = int(self.spin.get())
