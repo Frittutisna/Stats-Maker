@@ -1,9 +1,11 @@
 window.isDarkMode = false;
 
-window.toggleDarkMode = function() {
-    window.isDarkMode   = !window.isDarkMode;
+try {window.isDarkMode = localStorage.getItem("hakoTheme") === "dark"} catch (e) {}
+
+function applyDarkMode(isDark, rerenderCharts = true) {
+    window.isDarkMode   = isDark;
     const darkBtn       = document.getElementById('darkModeToggleBtn');
-    
+
     if (window.isDarkMode) {
         document.body.classList.add('dark-mode');
 
@@ -24,12 +26,22 @@ window.toggleDarkMode = function() {
         }
     }
 
-    if (typeof renderTierCharts         === 'function') renderTierCharts        ();
-    if (typeof renderSongHeatmap        === 'function') renderSongHeatmap       ();
-    if (typeof renderGuessScatterChart  === 'function') renderGuessScatterChart ();
-    if (typeof renderListChart          === 'function') renderListChart         ();
+    if (rerenderCharts) {
+        if (typeof renderTierCharts         === 'function') renderTierCharts        ();
+        if (typeof renderSongHeatmap        === 'function') renderSongHeatmap       ();
+        if (typeof renderGuessScatterChart  === 'function') renderGuessScatterChart ();
+        if (typeof renderListChart          === 'function') renderListChart         ();
 
-    window.dispatchEvent(new Event('resize'));
+        window.dispatchEvent(new Event('resize'));
+    }
+}
+
+applyDarkMode(window.isDarkMode, false);
+
+window.toggleDarkMode = function() {
+    const nextDark = !window.isDarkMode;
+    try {localStorage.setItem("hakoTheme", nextDark ? "dark" : "light")} catch (e) {}
+    applyDarkMode(nextDark, true);
 };
 
 const tabContainer  = document.getElementById('tabContainer');
@@ -39,23 +51,91 @@ const helpAnchor    = document.getElementById('globalHelpWrapper');
 if (use_teams)  tourTabBtn.innerText = "Tour/Team";
 else            tourTabBtn.innerText = "Tour";
 
-if (use_teams)  helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'tier-tab')">Tier</button>`);
-                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'song-tab')">Song</button>`);
-if (watched)    helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'guess-tab')">Guess/List</button>`);
-else            helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'guess-tab')">Guess</button>`);
-                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'search-tab')">Search</button>`);
-                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn" onclick="switchDashboardTab(event, 'quiz-tab')">Quiz</button>`);
+if (use_teams)  helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'tier-tab')">Tier</button>`);
+                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'song-tab')">Song</button>`);
+if (watched)    helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'guess-tab')">Guess/List</button>`);
+else            helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'guess-tab')">Guess</button>`);
+                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'search-tab')">Search</button>`);
+                helpAnchor.insertAdjacentHTML('beforebegin', `<button class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'quiz-tab')">Quiz</button>`);
+
+function getDesktopTabButtons() {return Array.from(document.querySelectorAll('.desktop-tab-btn')).map(btn => {
+    const onclickAttr   = btn.getAttribute('onclick') || '';
+    const match         = onclickAttr.match(/'([^']+)'/);
+
+    return {btn, tabId: match ? match[1] : '', label: btn.innerText.trim()};
+}).filter(item => item.tabId)}
+
+function updateMobileTabDropdown(activeTabId) {
+    const toggleBtn = document.getElementById('mobileTabDropdownToggle');
+    const dropdown  = document.getElementById('mobileTabDropdown');
+
+    if (!toggleBtn || !dropdown) return;
+
+    const tabs          = getDesktopTabButtons();
+    const activeTab     = tabs.find(t => t.tabId === activeTabId) || tabs[0];
+    const sizers        = tabs.map(t => `<span class="mobile-tab-sizer" aria-hidden="true">${t.label} <span class="text-[11px] align-middle">▼</span></span>`).join('');
+    toggleBtn.innerHTML = `${sizers}<span><span id="mobileActiveTabLabel">${activeTab ? activeTab.label : ''}</span> <span class="text-[11px] align-middle">▼</span></span>`;
+
+    dropdown.innerHTML = tabs
+        .filter (t => t.tabId !== activeTabId)
+        .map    (t => `<button class="w-full px-3 py-1.5 border-b last:border-0 block text-center font-bold whitespace-nowrap cursor-pointer transition-colors" onclick="selectMobileTab(event, '${t.tabId}')">${t.label}</button>`)
+        .join   ('');
+}
+
+window.toggleMobileTabDropdown = function(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('mobileTabDropdown');
+
+    if (dropdown) {
+        dropdown.classList.toggle('hidden');
+        dropdown.classList.toggle('flex', !dropdown.classList.contains('hidden'));
+    }
+
+    const archiveMenu = document.getElementById('archiveDropdown');
+    if (archiveMenu) archiveMenu.classList.add('hidden');
+
+    closeAllRoundDropdowns();
+    document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {if (el.id.includes('Dropdown')) el.classList.add('hidden')});
+};
+
+window.selectMobileTab = function(event, tabId) {
+    event.stopPropagation();
+
+    const match = getDesktopTabButtons().find(t => t.tabId === tabId);
+    switchDashboardTab(match ? {currentTarget: match.btn} : null, tabId);
+
+    const dropdown = document.getElementById('mobileTabDropdown');
+
+    if (dropdown) {
+        dropdown.classList.add      ('hidden');
+        dropdown.classList.remove   ('flex');
+    }
+};
+
+updateMobileTabDropdown('player-tab');
 
 function switchDashboardTab(evt, tabId) {
     if (tabId !== 'quiz-tab' && typeof exitQuizEngine === 'function') exitQuizEngine();
 
-    document.querySelectorAll('.tab-content')   .forEach(el => el.classList.remove('active-content'));
-    document.querySelectorAll('.tab-btn')       .forEach(el => el.classList.remove('active-tab'));
+    document.querySelectorAll('.tab-content')       .forEach(el => el.classList.remove('active-content'));
+    document.querySelectorAll('.desktop-tab-btn')   .forEach(el => el.classList.remove('active-tab'));
 
     const targetTab = document.getElementById(tabId);
+    if (targetTab) targetTab.classList.add('active-content');
 
-    if (targetTab)                  targetTab.classList.add('active-content');
-    if (evt && evt.currentTarget)   evt.currentTarget.classList.add('active-tab');
+    if (evt && evt.currentTarget && evt.currentTarget.classList.contains('desktop-tab-btn')) evt.currentTarget.classList.add('active-tab');
+    else {
+        const match = getDesktopTabButtons().find(t => t.tabId === tabId);
+        if (match) match.btn.classList.add('active-tab');
+    }
+
+    updateMobileTabDropdown(tabId);
+    const mobileDrop = document.getElementById('mobileTabDropdown');
+
+    if (mobileDrop) {
+        mobileDrop.classList.add    ('hidden');
+        mobileDrop.classList.remove ('flex');
+    }
 
     window.dispatchEvent(new Event('resize'));
 
@@ -87,6 +167,13 @@ function switchDashboardTab(evt, tabId) {
 
 window.toggleGlobalGear = function(event) {
     event.stopPropagation();
+    const mobileTabDrop = document.getElementById("mobileTabDropdown");
+
+    if (mobileTabDrop) {
+        mobileTabDrop.classList.add     ("hidden");
+        mobileTabDrop.classList.remove  ("flex");
+    }
+
     const activeTab = document.querySelector('.tab-content.active-content').id;
 
     if (activeTab === 'player-tab') {
@@ -132,6 +219,13 @@ window.toggleGlobalGear = function(event) {
 
 window.toggleGlobalHelp = function(event) {
     event.stopPropagation();
+    const mobileTabDrop = document.getElementById("mobileTabDropdown");
+
+    if (mobileTabDrop) {
+        mobileTabDrop.classList.add     ("hidden");
+        mobileTabDrop.classList.remove  ("flex");
+    }
+
     const activeTab = document.querySelector('.tab-content.active-content').id;
 
     if (activeTab === 'player-tab') {
@@ -191,11 +285,18 @@ window.toggleGlobalHelp = function(event) {
 
 window.toggleArchiveDropdown = function(event) {
     event.stopPropagation();
-    document.getElementById("archiveDropdown").classList.toggle("hidden");
 
-    document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {
-        if (el.id.includes('Dropdown')) el.classList.add('hidden');
-    });
+    document.getElementById("archiveDropdown").classList.toggle("hidden");
+    closeAllRoundDropdowns();
+
+    const mobileTabDrop = document.getElementById("mobileTabDropdown");
+
+    if (mobileTabDrop) {
+        mobileTabDrop.classList.add     ("hidden");
+        mobileTabDrop.classList.remove  ("flex");
+    }
+
+    document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {if (el.id.includes('Dropdown')) el.classList.add('hidden')});
 };
 
 async function populateArchiveDropdown() {
@@ -245,13 +346,251 @@ document.addEventListener("click", () => {
     });
 
     const archiveMenu       = document.getElementById('archiveDropdown');
+    const mobileTabDrop     = document.getElementById('mobileTabDropdown');
+    const quizTimeDrop      = document.getElementById('quizTimeDropdown');
     const quizSampleDrop    = document.getElementById('quizSampleDropdown');
     const quizModeDrop      = document.getElementById('quizModeDropdown');
 
     if (archiveMenu)    archiveMenu     .classList.add('hidden');
+    if (mobileTabDrop)  {mobileTabDrop  .classList.add('hidden'); mobileTabDrop.classList.remove('flex'); }
+    if (quizTimeDrop)   quizTimeDrop    .classList.add('hidden');
     if (quizSampleDrop) quizSampleDrop  .classList.add('hidden');
     if (quizModeDrop)   quizModeDrop    .classList.add('hidden');
+
+    closeAllRoundDropdowns();
 });
+
+const roundSliceCache       = new Map();
+let currentRoundMode        = 'all';
+let selectedRoundAt         = 1;
+let selectedRoundBefore     = 3;
+let selectedRoundAfter      = 1;
+let selectedBetweenStart    = 2;
+let selectedBetweenEnd      = 3;
+let roundRequestSeq         = 0;
+
+if (window.fullDashboardData) roundSliceCache.set('all', window.fullDashboardData);
+
+function closeAllRoundDropdowns(exceptId = null) {document.querySelectorAll('.round-dropdown').forEach(el => {if (el.id !== exceptId) {
+    el.classList.add    ('hidden');
+    el.classList.remove ('flex');
+}})}
+
+function populateRoundOptions(dropdownId, minRound, maxRound, kind) {
+    const dropdown = document.getElementById(dropdownId);
+    if (!dropdown) return;
+
+    if (minRound > maxRound) {
+        dropdown.innerHTML = '';
+        return;
+    }
+
+    const buttons = [];
+    for (let r = minRound; r <= maxRound; r++) buttons.push(`<button onclick="selectRoundValue('${kind}', ${r}, event)">R${r}</button>`);
+
+    dropdown.innerHTML = buttons.join('');
+}
+
+function syncRoundSelectionLabels() {
+    const atLbl     = document.getElementById('roundAtLabel');
+    const beforeLbl = document.getElementById('roundBeforeLabel');
+    const afterLbl  = document.getElementById('roundAfterLabel');
+    const bStartLbl = document.getElementById('roundBetweenStartLabel');
+    const bEndLbl   = document.getElementById('roundBetweenEndLabel');
+
+    if (atLbl)      atLbl       .innerText = `R${selectedRoundAt}`;
+    if (beforeLbl)  beforeLbl   .innerText = `R${selectedRoundBefore}`;
+    if (afterLbl)   afterLbl    .innerText = `R${selectedRoundAfter}`;
+    if (bStartLbl)  bStartLbl   .innerText = `R${selectedBetweenStart}`;
+    if (bEndLbl)    bEndLbl     .innerText = `R${selectedBetweenEnd}`;
+}
+
+function getActiveRoundRange() {
+    if (currentRoundMode === 'at')      return [selectedRoundAt,        selectedRoundAt];
+    if (currentRoundMode === 'before')  return [1,                      selectedRoundBefore - 1];
+    if (currentRoundMode === 'after')   return [selectedRoundAfter + 1, totalRounds];
+    if (currentRoundMode === 'between') return [selectedBetweenStart,   selectedBetweenEnd];
+
+    return null;
+}
+
+async function loadAndApplyCurrentRoundRange() {
+    const range     = getActiveRoundRange();
+    const cacheKey  = range ? `${range[0]}-${range[1]}` : 'all';
+    const reqId     = ++roundRequestSeq;
+    let payload     = roundSliceCache.get(cacheKey);
+
+    if (!payload) {
+        try {
+            const response = await fetch(`jsons/rounds/${cacheKey}.json`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+            payload = await response.json();
+            roundSliceCache.set(cacheKey, payload);
+        } catch (err) {
+            console.error(`Failed to load round slice ${cacheKey}:`, err);
+            return;
+        }
+    }
+
+    if (reqId                                   !== roundRequestSeq)    return;
+    if (typeof window.applyDashboardPayload     === 'function')         window.applyDashboardPayload    (payload);
+    if (typeof window.applySearchRoundFilter    === 'function')         window.applySearchRoundFilter   (range ? range[0] : null, range ? range[1] : null);
+    if (typeof window.refreshPlayerTab          === 'function')         window.refreshPlayerTab         ();
+    if (typeof renderTourTable                  === 'function')         renderTourTable                 ();
+    if (typeof renderTeamTable                  === 'function')         renderTeamTable                 ();
+    if (typeof renderTierCharts                 === 'function')         renderTierCharts                ();
+    if (typeof window.refreshSongTab            === 'function')         window.refreshSongTab           ();
+    if (typeof window.refreshGuessListTab       === 'function')         window.refreshGuessListTab      ();
+
+    const quizActive = document.getElementById('quizActiveScreen');
+    if (quizActive && !quizActive.classList.contains('hidden') && typeof exitQuizEngine === 'function') exitQuizEngine();
+
+    setupTooltipListeners();
+    window.dispatchEvent(new Event('resize'));
+}
+
+window.toggleRoundDropdown = function(event, dropdownId) {
+    event.stopPropagation();
+
+    const target = document.getElementById(dropdownId);
+    if (!target) return;
+
+    const wasHidden = target.classList.contains('hidden');
+    closeAllRoundDropdowns(dropdownId);
+
+    const archiveMenu   = document.getElementById('archiveDropdown');
+    const mobileTabDrop = document.getElementById('mobileTabDropdown');
+
+    if (archiveMenu) archiveMenu.classList.add('hidden');
+
+    if (mobileTabDrop)  {
+        mobileTabDrop.classList.add     ('hidden');
+        mobileTabDrop.classList.remove  ('flex');
+    }
+
+    document.querySelectorAll('#globalGearWrapper > div, #globalHelpWrapper > div').forEach(el => {if (el.id.includes('Dropdown')) el.classList.add('hidden')});
+
+    if (wasHidden) {
+        target.classList.remove ('hidden');
+        target.classList.add    ('flex');
+    } else {
+        target.classList.add    ('hidden');
+        target.classList.remove ('flex');
+    }
+};
+
+window.selectRoundMode = function(mode) {
+    if (mode === 'before'   && totalRounds < 3) return;
+    if (mode === 'after'    && totalRounds < 3) return;
+    if (mode === 'between'  && totalRounds < 4) return;
+
+    closeAllRoundDropdowns();
+    currentRoundMode = mode;
+
+    const modeBtns = {
+        all     : document.getElementById('roundModeAllBtn'),
+        at      : document.getElementById('roundModeAtBtn'),
+        before  : document.getElementById('roundModeBeforeBtn'),
+        after   : document.getElementById('roundModeAfterBtn'),
+        between : document.getElementById('roundModeBetweenBtn'),
+    };
+
+    Object.entries(modeBtns).forEach(([k, btn]) => {if (btn) btn.classList.toggle('active-round-mode', k === mode)});
+
+    const pickers = {
+        at      : document.getElementById('roundAtPicker'),
+        before  : document.getElementById('roundBeforePicker'),
+        after   : document.getElementById('roundAfterPicker'),
+        between : document.getElementById('roundBetweenPicker'),
+    };
+
+    Object.entries(pickers).forEach(([k, el]) => {
+        if (!el) return;
+
+        const show = (k === mode);
+        el.classList.toggle('hidden', !show);
+
+        if (k === 'between') el.classList.toggle('inline-flex', show);
+    });
+
+    syncRoundSelectionLabels        ();
+    loadAndApplyCurrentRoundRange   ();
+};
+
+window.selectRoundValue = function(kind, roundNum, event) {
+    if (event) event.stopPropagation();
+    closeAllRoundDropdowns();
+
+    if      (kind === 'at')     selectedRoundAt     = Math.max(1, Math.min(totalRounds,     roundNum));
+    else if (kind === 'before') selectedRoundBefore = Math.max(3, Math.min(totalRounds,     roundNum));
+    else if (kind === 'after')  selectedRoundAfter  = Math.max(1, Math.min(totalRounds - 2, roundNum));
+
+    else if (kind === 'betweenStart') {
+        selectedBetweenStart = Math.max(2, Math.min(totalRounds - 2, roundNum));
+        if (selectedBetweenEnd <= selectedBetweenStart) selectedBetweenEnd = selectedBetweenStart + 1;
+
+        selectedBetweenEnd = Math.min(totalRounds - 1, selectedBetweenEnd);
+        populateRoundOptions('roundBetweenEndDropdown', selectedBetweenStart + 1, totalRounds - 1, 'betweenEnd');
+    }
+    else if (kind === 'betweenEnd') selectedBetweenEnd = Math.max(selectedBetweenStart + 1, Math.min(totalRounds - 1, roundNum));
+
+    syncRoundSelectionLabels        ();
+    loadAndApplyCurrentRoundRange   ();
+};
+
+function initRoundSelection() {
+    const row = document.getElementById('roundSelectionRow');
+    if (!row || !totalRounds || totalRounds < 2) return;
+
+    row.classList.remove    ('hidden');
+    row.classList.add       ('flex');
+
+    selectedRoundAt         = 1;
+    selectedRoundBefore     = Math.min(totalRounds, 3);
+    selectedRoundAfter      = 1;
+    selectedBetweenStart    = 2;
+    selectedBetweenEnd      = Math.min(totalRounds - 1, 3);
+
+    const beforeBtn     = document.getElementById('roundModeBeforeBtn');
+    const afterBtn      = document.getElementById('roundModeAfterBtn');
+    const betweenBtn    = document.getElementById('roundModeBetweenBtn');
+
+    if (beforeBtn)  beforeBtn   .disabled = totalRounds < 3;
+    if (afterBtn)   afterBtn    .disabled = totalRounds < 3;
+    if (betweenBtn) betweenBtn  .disabled = totalRounds < 4;
+
+    populateRoundOptions('roundAtDropdown', 1, totalRounds, 'at');
+
+    if (totalRounds >= 3) {
+        populateRoundOptions('roundBeforeDropdown', 3, totalRounds,     'before');
+        populateRoundOptions('roundAfterDropdown',  1, totalRounds - 2, 'after');
+    }
+
+    if (totalRounds >= 4) {
+        populateRoundOptions('roundBetweenStartDropdown',   2,                          totalRounds - 2, 'betweenStart');
+        populateRoundOptions('roundBetweenEndDropdown',     selectedBetweenStart + 1,   totalRounds - 1, 'betweenEnd');
+    }
+
+    syncRoundSelectionLabels();
+}
+
+initRoundSelection();
+
+let lastIsMobile = window.innerWidth <= 640;
+
+window.addEventListener("resize", debounce(() => {
+    const nowIsMobile = window.innerWidth <= 640;
+
+    if (nowIsMobile !== lastIsMobile) {
+        lastIsMobile = nowIsMobile;
+
+        if (typeof renderTierCharts         === 'function') renderTierCharts        ();
+        if (typeof renderSongHeatmap        === 'function') renderSongHeatmap       ();
+        if (typeof renderGuessScatterChart  === 'function') renderGuessScatterChart ();
+        if (typeof renderListChart          === 'function') renderListChart         ();
+    }
+}, 200));
 
 const stopProp = (e) => e.stopPropagation();
 
@@ -290,14 +629,15 @@ const sampleLargeSongList = (displaySongs) => {
 };
 
 window.translateHoverText = function(textArray) {
-    if (!globalSearchData || globalSearchData.length === 0) return textArray;
+    const sourceData = (window.allSearchData && window.allSearchData.length > 0) ? window.allSearchData : globalSearchData;
+    if (!sourceData || sourceData.length === 0) return textArray;
 
     return textArray.map(line => {
         if (typeof line !== 'string') return line;
         let translatedLine = line;
 
-        for (let i = 0; i < globalSearchData.length; i++) {
-            const s     = globalSearchData[i];
+        for (let i = 0; i < sourceData.length; i++) {
+            const s     = sourceData[i];
             const jp    = s.romaji  || "";
             const en    = s.english || "";
 
@@ -339,8 +679,11 @@ function setupTooltipListeners() {
         if (e.clientX + 15 + tooltipWidth   > window.innerWidth)    xPos = e.pageX - tooltipWidth   - 15;
         if (e.clientY + 15 + tooltipHeight  > window.innerHeight)   yPos = e.pageY - tooltipHeight  - 15;
 
-        if (xPos < window.scrollX) xPos = window.scrollX + 5;
-        if (yPos < window.scrollY) yPos = window.scrollY + 5;
+        const maxLeft = window.scrollX + window.innerWidth - tooltipWidth - 8;
+
+        if (xPos > maxLeft)         xPos = maxLeft;
+        if (xPos < window.scrollX)  xPos = window.scrollX + 8;
+        if (yPos < window.scrollY)  yPos = window.scrollY + 8;
 
         tooltipNode.style.left  = xPos + 'px';
         tooltipNode.style.top   = yPos + 'px';
@@ -379,6 +722,18 @@ function setupTooltipListeners() {
             tooltipNode.classList.remove('is-hovered');
             requestHideTooltip();
         });
+
+        document.addEventListener('touchstart', (e) => {
+            if (tooltipNode.style.display === 'block' && !tooltipNode.contains(e.target) && !e.target.closest('[data-metric], td[data-songs]')) {
+                tooltipNode.classList.remove('is-hovered');
+
+                tooltipNode.style.display           = 'none';
+                tooltipNode.style.backgroundColor   = 'black';
+                tooltipNode.style.color             = 'white';
+                tooltipNode.style.maxHeight         = '';
+                tooltipNode.style.overflowY         = '';
+            }
+        }, {passive: true});
 
         window.addEventListener('wheel', (e) => {
             if (tooltipNode.style.display === 'block') {

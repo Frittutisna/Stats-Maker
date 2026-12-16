@@ -479,15 +479,57 @@ class TourAnalyzer:
         records.sort(key = lambda r: (r["start_time_ts"], r["path"].name))
 
         if self.use_teams:
-            team_last_round = defaultdict(int)
+            pair_groups     = defaultdict(list)
+            unpaired_recs   = []
 
-            for rec in records:
-                if rec["t_in_f"]:
-                    round_num = max(team_last_round[tid] for tid in rec["t_in_f"]) + 1
-                    for tid in rec["t_in_f"]: team_last_round[tid] = round_num
-                else: round_num = max(team_last_round.values(), default = 0) + 1
+            for idx, rec in enumerate(records):
+                t_ids = tuple(sorted(rec["t_in_f"]))
 
-                rec["round"] = round_num
+                if len(t_ids) == 2  : pair_groups[t_ids]    .append((idx, rec))
+                else                : unpaired_recs         .append((idx, rec))
+
+            def _is_back_to_back_pair(t_ids, items):
+                if len(items) <= 1: return True
+
+                idxs    = [i for i, _ in items]
+                t_set   = set(t_ids)
+
+                for a, b in zip(idxs, idxs[1:]):
+                    for k in range(a + 1, b):
+                        if records[k]["t_in_f"] & t_set: return False
+
+                return True
+
+            multi_pairs         = [items for items in pair_groups.values() if len(items) > 1]
+            is_series_format    = len(multi_pairs) >= max(1, len(pair_groups) / 2)
+            blocks              = []
+
+            for t_ids, items in pair_groups.items():
+                if len(items) > 1 and (is_series_format or _is_back_to_back_pair(t_ids, items)): blocks.append((items[0][0], t_ids, [r for _, r in items]))
+                else:
+                    for idx, rec in items: blocks.append((idx, t_ids, [rec]))
+
+            for idx, rec in unpaired_recs: blocks.append((idx, tuple(sorted(rec["t_in_f"])), [rec]))
+
+            blocks.sort(key = lambda b: b[0])
+            team_used_rounds = defaultdict(set)
+
+            for _, t_ids, recs_block in blocks:
+                k = len(recs_block)
+
+                if t_ids:
+                    r = 1
+
+                    while any((r + offset) in team_used_rounds[tid] for tid in t_ids for offset in range(k)): r += 1
+                    for offset, rec in enumerate(recs_block): rec["round"] = r + offset
+
+                    for tid in t_ids:
+                        for offset in range(k): team_used_rounds[tid].add(r + offset)
+                else:
+                    r = max((max(s, default = 0) for s in team_used_rounds.values()), default = 0) + 1
+                    for offset, rec in enumerate(recs_block): rec["round"] = r + offset
+
+            records.sort(key = lambda r: (r["round"], r["start_time_ts"], r["path"].name))
         else:
             for idx, rec in enumerate(records): rec["round"] = idx + 1
 

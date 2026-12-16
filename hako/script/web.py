@@ -822,7 +822,10 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
     rounds_dir      = path / "jsons" / "rounds"
     total_rounds    = getattr(analyzer, "total_rounds", 0)
 
-    if rounds_dir.exists(): shutil.rmtree(rounds_dir)
+    if rounds_dir.exists():
+        for old_file in rounds_dir.glob("*.json"):
+            try                 : old_file.unlink()
+            except Exception    : pass
 
     if total_rounds >= 2 and hasattr(analyzer, "build_round_slice"):
         rounds_dir.mkdir(parents = True, exist_ok = True)

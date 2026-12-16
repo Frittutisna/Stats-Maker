@@ -22,8 +22,8 @@ const quizConfig = [
     {id: "anime_type",  name: "Anime Type", type: "categorical",    subOptions: ["TV", "Movie", "OVA", "ONA", "Special"]},
     {id: "vintage",     name: "Vintage",    type: "range",          min: 1900,  max: 2026},
     {id: "difficulty",  name: "Difficulty", type: "range",          min: 0,     max: 100},
-    {id: "guessers",    name: "Correct",    type: "range",          min: 0,     max: 8},
-    {id: "listers",     name: "List",       type: "range",          min: 0,     max: 8}
+    {id: "guessers",    name: "Correct",    type: "range",          min: 0,     max: roomSize},
+    {id: "listers",     name: "List",       type: "range",          min: 0,     max: roomSize}
 ];
 
 function getNextQuizCycleState(curr) {
@@ -371,23 +371,11 @@ function enforceQuizInputBounds() {
     let cVal        = parseInt(countNode.value);
     const maxSongs  = (globalSearchData && globalSearchData.length > 0) ? globalSearchData.length : 35;
 
-    if (isNaN(cVal) || cVal < 5) countNode.value = 5;
-    if (cVal > maxSongs)         countNode.value = maxSongs;
-
-    const soundNode = document.getElementById("quizSoundTimeInput");
-    let sVal        = parseInt(soundNode.value);
-
-    if (isNaN(sVal) || sVal < 1) soundNode.value = 1;
-    if (sVal > 60)               soundNode.value = 60;
-
-    const extraNode = document.getElementById("quizExtraTimeInput");
-    let eVal        = parseInt(extraNode.value);
-
-    if (isNaN(eVal) || eVal < 0) extraNode.value = 0;
-    if (eVal > 60)               extraNode.value = 60;
+    if (isNaN(cVal) || cVal < 5)    countNode.value = 5;
+    if (cVal > maxSongs)            countNode.value = maxSongs;
 }
 
-["quizSongCountInput", "quizSoundTimeInput", "quizExtraTimeInput"].forEach(id => {
+["quizSongCountInput"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("change", enforceQuizInputBounds);
 });
@@ -440,8 +428,10 @@ function evaluateMatrixConditions(song) {
 window.toggleQuizDropdown = function(event, dropdownId) {
     event.stopPropagation();
 
-    if (dropdownId === 'quizSampleDropdown')    document.getElementById('quizModeDropdown')     .classList.add('hidden');
-    if (dropdownId === 'quizModeDropdown')      document.getElementById('quizSampleDropdown')   .classList.add('hidden');
+    ['quizTimeDropdown', 'quizSampleDropdown', 'quizModeDropdown'].forEach(id => {if (id !== dropdownId) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+    }});
 
     document.getElementById(dropdownId).classList.toggle('hidden');
 };
@@ -459,8 +449,9 @@ window.selectQuizDropdownOption = function(btnId, textId, value, label, dropdown
 function startQuizEngine() {
     enforceQuizInputBounds();
 
-    quizSoundLimit      = parseInt(document.getElementById("quizSoundTimeInput").value);
-    quizNoSoundLimit    = parseInt(document.getElementById("quizExtraTimeInput").value);
+    const timeVal       = (document.getElementById("quizTimeSelect").getAttribute("data-value") || "20+0").split("+");
+    quizSoundLimit      = parseInt(timeVal[0], 10);
+    quizNoSoundLimit    = parseInt(timeVal[1], 10);
     const count         = parseInt(document.getElementById("quizSongCountInput").value);
     quizCurrentMode     = document.getElementById("quizModeSelect").getAttribute("data-value");
     quizSampleMode      = document.getElementById("quizSampleSelect").getAttribute("data-value");

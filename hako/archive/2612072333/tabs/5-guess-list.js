@@ -1,18 +1,12 @@
 let currentListChartMode        = "ALL"; 
 let currentGuessListViewMode    = "ALL";
-let isGraphFocused              = false;
 
 if (watched) {
     const glBtn = document.getElementById("guessListToggleBtn");
-    const fcBtn = document.getElementById("focusToggleBtn");
-
     if (glBtn) glBtn.classList.remove("hidden");
-    if (fcBtn) fcBtn.classList.remove("hidden");
 }
 
-function getCrossProduct(o, a, b, xKey, yKey) {
-    return (a[xKey] - o[xKey]) * (b[yKey] - o[yKey]) - (a[yKey] - o[yKey]) * (b[xKey] - o[xKey]);
-}
+function getCrossProduct(o, a, b, xKey, yKey) {return (a[xKey] - o[xKey]) * (b[yKey] - o[yKey]) - (a[yKey] - o[yKey]) * (b[xKey] - o[xKey])}
 
 function get75PercentileHull(pts, xKey, yKey) {
     if (pts.length < 3) return null;
@@ -67,22 +61,26 @@ function get75PercentileHull(pts, xKey, yKey) {
 
 function buildScatterAnnotations(data, xKey, yKey, sizeKeyMultiplier) {
     const isDark     = window.isDarkMode;
+    const isMobile   = window.innerWidth <= 640;
     const textColor  = isDark ? '#ffffff' : '#323232';
     const arrowColor = isDark ? '#ffffff' : 'rgba(0, 0, 0, 0.5)';
+    const cornerSize = isMobile ? 12 : 20;
+    const labelSize  = isMobile ? 11 : 20;
+    const sizeScale  = isMobile ? 0.65 : 1.0;
 
     const defaultAnn = [
-        {x: 0, y: 1, xref: 'paper', yref: 'paper', text: '<b>New<br>Hard</b>', showarrow: false, font: {size: 20, color: textColor}, opacity: 0.75, xanchor: 'left',  yanchor: 'top'},
-        {x: 1, y: 1, xref: 'paper', yref: 'paper', text: '<b>New<br>Easy</b>', showarrow: false, font: {size: 20, color: textColor}, opacity: 0.75, xanchor: 'right', yanchor: 'top'},
-        {x: 1, y: 0, xref: 'paper', yref: 'paper', text: '<b>Old<br>Easy</b>', showarrow: false, font: {size: 20, color: textColor}, opacity: 0.75, xanchor: 'right', yanchor: 'bottom'},
-        {x: 0, y: 0, xref: 'paper', yref: 'paper', text: '<b>Old<br>Hard</b>', showarrow: false, font: {size: 20, color: textColor}, opacity: 0.75, xanchor: 'left',  yanchor: 'bottom'}
+        {x: 0, y: 1, xref: 'paper', yref: 'paper', text: '<b>New<br>Hard</b>', showarrow: false, font: {size: cornerSize, color: textColor}, opacity: 0.75, xanchor: 'left',    yanchor: 'top'},
+        {x: 1, y: 1, xref: 'paper', yref: 'paper', text: '<b>New<br>Easy</b>', showarrow: false, font: {size: cornerSize, color: textColor}, opacity: 0.75, xanchor: 'right',   yanchor: 'top'},
+        {x: 1, y: 0, xref: 'paper', yref: 'paper', text: '<b>Old<br>Easy</b>', showarrow: false, font: {size: cornerSize, color: textColor}, opacity: 0.75, xanchor: 'right',   yanchor: 'bottom'},
+        {x: 0, y: 0, xref: 'paper', yref: 'paper', text: '<b>Old<br>Hard</b>', showarrow: false, font: {size: cornerSize, color: textColor}, opacity: 0.75, xanchor: 'left',    yanchor: 'bottom'}
     ];
 
     const xCenter = data.reduce((sum, d) => sum + d[xKey], 0) / data.length;
     const yCenter = data.reduce((sum, d) => sum + d[yKey], 0) / data.length;
 
     data.forEach(d => {
-        const bubbleSize = Math.max(10, d[sizeKeyMultiplier] * 1.5);
-        const baseOffset = (bubbleSize / 2) + 10;
+        const bubbleSize = Math.max(10, d[sizeKeyMultiplier] * 1.5) * sizeScale;
+        const baseOffset = (bubbleSize / 2) + (isMobile ? 6 : 10);
 
         const dx = d[xKey] - xCenter;
         const dy = d[yKey] - yCenter;
@@ -99,7 +97,7 @@ function buildScatterAnnotations(data, xKey, yKey, sizeKeyMultiplier) {
             x           : d[xKey],
             y           : d[yKey],
             text        : `<b>${d.acronym}</b>`,
-            font        : {family: 'Segoe UI', size: 20, color: textColor},
+            font        : {family: 'Segoe UI', size: labelSize, color: textColor},
             showarrow   : true,
             arrowhead   : 0,
             arrowwidth  : 1,
@@ -114,34 +112,6 @@ function buildScatterAnnotations(data, xKey, yKey, sizeKeyMultiplier) {
     return defaultAnn;
 }
 
-function getLocalizedChartBounds(dataArray, xKey, yKey) {
-    if (!dataArray || dataArray.length === 0) return window.unifiedChartLimits;
-
-    const xValues = dataArray.map(d => d[xKey]);
-    const yValues = dataArray.map(d => d[yKey]);
-
-    const xMin = Math.min(...xValues) - 0.25;
-    const xMax = Math.max(...xValues) + 0.25;
-    const yMin = Math.min(...yValues) - 1;
-    const yMax = Math.max(...yValues) + 1;
-
-    const dtickY = Math.max(2, Math.ceil((Math.max(...yValues) - Math.min(...yValues)) / 5));
-    return {xMin, xMax, yMin, yMax, dtickY};
-}
-
-function updateGuessChartAxesFocus() {
-    const targetChart = document.getElementById('plotlyGuessChart');
-    if (!targetChart || !scatterData) return;
-
-    const bounds = isGraphFocused ? getLocalizedChartBounds(scatterData, 'over8', 'vintage') : window.unifiedChartLimits;
-
-    Plotly.relayout(targetChart, {
-        'xaxis.range': [bounds.xMin, bounds.xMax],
-        'yaxis.range': [bounds.yMin, bounds.yMax],
-        'yaxis.dtick': bounds.dtickY
-    });
-}
-
 function updateGuessHelpDropdown() {
     const dropdown = document.getElementById("guessGuideDropdown");
     if (!dropdown) return;
@@ -153,10 +123,7 @@ function updateGuessHelpDropdown() {
         Changes the dataset shown on the bubble chart<br>
         • <b>Corrects:</b> All songs guessed correctly<br>
         • <b>Rigs:</b> All songs from this player's list<br>
-        • <b>Rigs Hit:</b> All songs guessed correctly from this player's list<br><br>
-        <b>Focus</b><br>
-        • <b>On:</b> Scales the axes to fit only the current chart<br>
-        • <b>Off:</b> Uses the shared axis bounds for easy comparison between charts${gearText}
+        • <b>Rigs Hit:</b> All songs guessed correctly from this player's list${gearText}
     `;
     
     let exampleText = "";
@@ -215,7 +182,6 @@ function initGuessDropdownListeners() {
                 if (listChart)  listChart   .classList.add      ("hidden");
 
                 window.dispatchEvent(new Event('resize'));
-                updateGuessChartAxesFocus();
             }
 
             else if (val === "RIG") {
@@ -241,19 +207,11 @@ function initGuessDropdownListeners() {
             updateGuessHelpDropdown();
         });
     });
-
-    document.querySelectorAll('input[name="guessFocusRadio"]').forEach(radio => {
-        radio.addEventListener('change', (e) => {
-            isGraphFocused = (e.target.value === "ON");
-
-            if (currentGuessListViewMode === "ALL") updateGuessChartAxesFocus   ();
-            else                                    renderListChart             ();
-        });
-    });
 }
 
 function renderGuessScatterChart() {
     const isDark    = window.isDarkMode;
+    const isMobile  = window.innerWidth <= 640;
     const textColor = isDark ? '#ffffff' : '#000000';
     const paperBg   = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
     const plotBg    = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
@@ -280,19 +238,19 @@ function renderGuessScatterChart() {
         y               : scatterData.map(d => d.vintage),
         text            : scatterData.map(d => d.acronym),
         customdata      : scatterData.map(d => [d.name, d.over8.toFixed(2), d.seasonal_vintage, d.gr.toFixed(2), Math.round(d.performance)]),
-        hovertemplate   : '<b>%{customdata[0]}</b><br>Mean Over-8: %{customdata[1]}<br>Median Vintage: %{customdata[2]}<br>GR: %{customdata[3]}<br>Score: %{customdata[4]}<extra></extra>',
-        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: 15}},
+        hovertemplate   : `<b>%{customdata[0]}</b><br>Mean Over-${roomSize}: %{customdata[1]}<br>Median Vintage: %{customdata[2]}<br>GR: %{customdata[3]}<br>Score: %{customdata[4]}<extra></extra>`,
+        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}},
         mode            : 'markers',
         showlegend      : false,
         marker          : {
-            size        : scatterData.map(d => Math.max(10, d.gr * 1.5)),
+            size        : scatterData.map(d => Math.max(10, d.gr * 1.5) * (isMobile ? 0.65 : 1.0)),
             opacity     : 0.95,
             color       : scatterData.map(d => d.performance),
             colorscale  : [[0, hexToRgba(c0)], [0.5, hexToRgba(c1)], [1, hexToRgba(c2)]],
             showscale   : true,
             colorbar    : {
-                title       : {text: '<b>Score</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, side: 'right'},
-                thickness   : 25,
+                title       : {text: '<b>Score</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, side: 'right'},
+                thickness   : isMobile ? 14 : 25,
                 len         : 1.0,
                 y           : 0.5,
                 yanchor     : 'middle',
@@ -300,7 +258,7 @@ function renderGuessScatterChart() {
                 tickmode    : 'array',
                 tickvals    : [0, 50, 100],
                 ticktext    : ['0', '50', '100'],
-                tickfont    : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'}
+                tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'}
             },
             line        : {color: isDark ? '#ffffff' : 'black', width: 0},
             cmin        : 0,
@@ -313,8 +271,8 @@ function renderGuessScatterChart() {
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         xaxis           : {
-            title       : {text: '<b>Over-8</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, pad: 5},
-            tickfont    : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'},
+            title       : {text: `<b>Over-${roomSize}</b>`, font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
+            tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             gridcolor   : gridColor,
             showgrid    : true,
             tickformat  : '.1f',
@@ -326,8 +284,8 @@ function renderGuessScatterChart() {
             range       : [window.unifiedChartLimits.xMin, window.unifiedChartLimits.xMax]
         },
         yaxis           : {
-            title       : {text: '<b>Vintage</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, pad: 5},
-            tickfont    : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'},
+            title       : {text: '<b>Vintage</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
+            tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             tickangle   : -90,
             gridcolor   : gridColor,
             showgrid    : true,
@@ -339,13 +297,15 @@ function renderGuessScatterChart() {
             fixedrange  : false,
             range       : [window.unifiedChartLimits.yMin, window.unifiedChartLimits.yMax]
         },
-        margin      : {l: 75, r: 0, t: 25, b: 75},
+        margin      : isMobile ? {l: 45, r: 0, t: 10, b: 45} : {l: 75, r: 0, t: 25, b: 75},
         annotations : buildScatterAnnotations(scatterData, 'over8', 'vintage', 'gr')
     }, {responsive: true, displayModeBar: false});
 
     const guessChartDiv = document.getElementById('plotlyGuessChart');
 
-    if (guessChartDiv) {
+    if (guessChartDiv && !guessChartDiv._clickBound) {
+        guessChartDiv._clickBound = true;
+
         guessChartDiv.on('plotly_click', function(data) {
             if (!data.points || data.points.length === 0) return;
             const pointData = data.points[0];
@@ -358,32 +318,44 @@ function renderGuessScatterChart() {
     }
 }
 
-if (document.getElementById('plotlyListChart') && typeof arrowData !== 'undefined' && arrowData) {
-    window.listDataPool = {
-        "ALL": arrowData.map(d => ({
-            acronym     : d.acronym,
-            name        : d.name,
-            x           : d.x_start,
-            y           : d.y_start,
-            size        : d.rig_rate,
-            color       : d.grid_grs || d.rig_gr, 
-            hoverText   : `<b>${d.name}</b><br>Rig Over-8: ${d.x_start.toFixed(2)}<br>Rig Vintage: ${d.seasonal_vintage_start}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
-        })),
+function rebuildListDataPool() {
+    if (document.getElementById('plotlyListChart') && typeof arrowData !== 'undefined' && arrowData) {
+        window.listDataPool = {
+            "ALL": arrowData.map(d => ({
+                acronym     : d.acronym,
+                name        : d.name,
+                x           : d.x_start,
+                y           : d.y_start,
+                size        : d.rig_rate,
+                color       : d.grid_grs || d.rig_gr, 
+                hoverText   : `<b>${d.name}</b><br>Rig Over-${roomSize}: ${d.x_start.toFixed(2)}<br>Rig Vintage: ${d.seasonal_vintage_start}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
+            })),
 
-        "HIT": arrowData.map(d => ({
-            acronym     : d.acronym,
-            name        : d.name,
-            x           : d.x_hit, 
-            y           : d.y_hit,
-            size        : d.rig_rate, 
-            color       : d.grid_grs || d.rig_gr, 
-            hoverText   : `<b>${d.name}</b><br>Hit Rig Over-8: ${(d.x_hit !== undefined ? d.x_hit : d.x_end).toFixed(2)}<br>Hit Rig Vintage: ${d.seasonal_vintage || d.seasonal_vintage_end}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
-        }))
-    };
+            "HIT": arrowData.map(d => ({
+                acronym     : d.acronym,
+                name        : d.name,
+                x           : d.x_hit, 
+                y           : d.y_hit,
+                size        : d.rig_rate, 
+                color       : d.grid_grs || d.rig_gr, 
+                hoverText   : `<b>${d.name}</b><br>Hit Rig Over-${roomSize}: ${(d.x_hit !== undefined ? d.x_hit : d.x_end).toFixed(2)}<br>Hit Rig Vintage: ${d.seasonal_vintage || d.seasonal_vintage_end}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
+            }))
+        };
+    } else window.listDataPool = null;
 }
+
+rebuildListDataPool();
+
+window.refreshGuessListTab = function() {
+    rebuildListDataPool     ();
+    renderGuessScatterChart ();
+
+    if (watched && typeof renderListChart === 'function') renderListChart();
+};
 
 function renderListChart() {
     const isDark    = window.isDarkMode;
+    const isMobile  = window.innerWidth <= 640;
     const textColor = isDark ? '#ffffff' : '#000000';
     const paperBg   = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
     const plotBg    = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
@@ -412,18 +384,18 @@ function renderListChart() {
         y               : activeScatterSource.map(d => d.y),
         text            : activeScatterSource.map(d => d.acronym),
         hovertemplate   : activeScatterSource.map(d => d.hoverText),
-        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: 15}},
+        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}},
         mode            : 'markers',
         showlegend      : false,
         marker          : {
-            size        : activeScatterSource.map(d => Math.max(10, d.size * 1.5)),
+            size        : activeScatterSource.map(d => Math.max(10, d.size * 1.5) * (isMobile ? 0.65 : 1.0)),
             opacity     : 0.95,
             color       : activeScatterSource.map(d => d.color),
             colorscale  : [[0, hexToRgba(c0)], [0.7, hexToRgba(c0)], [0.8, hexToRgba(c1)], [0.9, hexToRgba(c2)], [1, hexToRgba(c2)]],
             showscale   : true,
             colorbar    : {
-                title       : {text: '<b>Rig GR</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, side: 'right'},
-                thickness   : 25,
+                title       : {text: '<b>Rig GR</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, side: 'right'},
+                thickness   : isMobile ? 14 : 25,
                 len         : 1.0,
                 y           : 0.5,
                 yanchor     : 'middle',
@@ -431,7 +403,7 @@ function renderListChart() {
                 tickmode    : 'array',
                 tickvals    : [0, 70, 80, 90, 100],
                 ticktext    : ['0', '70', '80', '90', '100'],
-                tickfont    : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'}
+                tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'}
             },
             line        : {color: isDark ? '#ffffff' : 'black', width: 0},
             cmin        : 0,
@@ -439,15 +411,15 @@ function renderListChart() {
         }
     });
 
-    const currentBounds = isGraphFocused ? getLocalizedChartBounds(activeScatterSource, 'x', 'y') : window.unifiedChartLimits;
+    const currentBounds = window.unifiedChartLimits;
 
     Plotly.newPlot('plotlyListChart', listTraces, {
         font            : {family: 'Segoe UI', color: textColor},
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         xaxis           : {
-            title       : {text: '<b>Over-8</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, pad: 5},
-            tickfont    : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'},
+            title       : {text: `<b>Over-${roomSize}</b>`, font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
+            tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             gridcolor   : gridColor,
             showgrid    : true,
             tickformat  : '.1f',
@@ -459,8 +431,8 @@ function renderListChart() {
             range       : [currentBounds.xMin, currentBounds.xMax]
         },
         yaxis           : {
-            title       : {text: '<b>Vintage</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, pad: 5},
-            tickfont    : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'},
+            title       : {text: '<b>Vintage</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
+            tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             tickangle   : -90,
             gridcolor   : gridColor,
             showgrid    : true,
@@ -472,7 +444,7 @@ function renderListChart() {
             fixedrange  : false,
             range       : [currentBounds.yMin, currentBounds.yMax]
         },
-        margin      : {l: 75, r: 0, t: 25, b: 75},
+        margin      : isMobile ? {l: 45, r: 0, t: 10, b: 45} : {l: 75, r: 0, t: 25, b: 75},
         annotations : buildScatterAnnotations(activeScatterSource, 'x', 'y', 'size')
     }, {responsive: true, displayModeBar: false});
 

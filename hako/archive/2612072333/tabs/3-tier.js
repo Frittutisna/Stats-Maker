@@ -8,10 +8,10 @@ function syncTierDropdownDOMState() {
     const groupC1   = document.getElementById("label_group_c1");
     const groupC2   = document.getElementById("label_group_c2");
 
-    if (optBase)    optBase     .innerText = isCount ? "Corrects"       : "Guess Rate";
-    if (optOver8)   optOver8    .innerText = isCount ? "Over-8 Hit"     : "Over-8 Distribution";
-    if (optRig)     optRig      .innerText = isCount ? "Rigs"           : "Rig Rate";
-    if (optChant)   optChant    .innerText = isCount ? "Chanting Hit"   : "Chanting Guess Rate";
+    if (optBase)    optBase     .innerText = isCount ? "Corrects"               : "Guess Rate";
+    if (optOver8)   optOver8    .innerText = isCount ? `Over-${roomSize} Hit`   : `Over-${roomSize} Distribution`;
+    if (optRig)     optRig      .innerText = isCount ? "Rigs"                   : "Rig Rate";
+    if (optChant)   optChant    .innerText = isCount ? "Chanting Hit"           : "Chanting Guess Rate";
     if (groupC1)    groupC1     .innerText = "General";
     if (groupC2)    groupC2     .innerText = "Contribution";
 
@@ -142,7 +142,7 @@ function updateTierHelpDropdown() {
             • <b>Rate:</b> Shows percentages<br>
             • <b>Count:</b> Shows raw counts<br><br>
             <b class="font-bold">Chart</b><br>
-            • <b>General:</b> Charts various metrics (Correct, Over-8, (Off) Rig, Chanting)<br>
+            • <b>General:</b> Charts various metrics (Correct, Over-${roomSize}, (Off) Rig, Chanting)<br>
             • <b>Contribution:</b> Charts direct contribution to life count (Lives Taken/Saved, Other Correct)<br>
             • <b>Time:</b> Charts Time aggregate metrics (Minimum, Mean, Median, Maximum, or Standard Deviation)<br><br>
             Click the <b class="bg-black text-white px-1 rounded">⚙</b> button to configure your view settings<br>
@@ -227,7 +227,7 @@ function renderTierCharts() {
 
         let totalSeen           = 0;
         let totalCorrect        = 0;
-        let x8Counts            = Array(8).fill(0);
+        let x8Counts            = Array(roomSize).fill(0);
         let totalRigs           = 0;
         let rigHits             = 0;
         let offListHits         = 0;
@@ -247,7 +247,7 @@ function renderTierCharts() {
         let livesSavedList      = [];
         let otherCorrectsList   = [];
 
-        let x8Lists = Array.from({length: 8}, () => []);
+        let x8Lists = Array.from({length: roomSize}, () => []);
 
         globalSearchData.forEach(song => {
             const roomPlayers   = (song.room_players        || []).map(p => p.toLowerCase());
@@ -297,7 +297,7 @@ function renderTierCharts() {
 
                 let numCorrect = guessers.length;
 
-                if (numCorrect >= 1 && numCorrect <= 8) {
+                if (numCorrect >= 1 && numCorrect <= roomSize) {
                     x8Counts[numCorrect - 1]++;
                     x8Lists[numCorrect - 1].push(bulletLabel);
                 }
@@ -380,7 +380,7 @@ function renderTierCharts() {
     let absoluteMaxCorrectsC1 = 0;
     let absoluteMaxCorrectsC2 = 0;
 
-    ["1", "2", "3", "4"].forEach((tr) => {
+    allTiers.forEach((tr) => {
         if (!tierStats[tr]) return;
 
         tierStats[tr].forEach(p => {
@@ -508,7 +508,7 @@ function renderTierCharts() {
         let pool = [];
 
         if (tabMode === "TIER") {
-            ["1", "2", "3", "4"].forEach((tr) => {
+            allTiers.forEach((tr) => {
                 if (!tierStats[tr] || tierStats[tr].length === 0) return;
                 let arr = [...tierStats[tr]].sort(sortingFn);
                 pool.push(...arr); pool.push({isSpacer: true});
@@ -518,14 +518,14 @@ function renderTierCharts() {
         }
 
         else {
-            ["1", "2", "3", "4"].forEach((tr) => {if (tierStats[tr]) pool.push(...tierStats[tr]);});
+            allTiers.forEach((tr) => {if (tierStats[tr]) pool.push(...tierStats[tr]);});
             pool.sort(sortingFn);
         }
 
         let yLabels         = [];
         let customHovers    = [];
         let rawItems        = [];
-        let multiData       = isSubDistribution ? Array.from({length: isSubDistribution === "X8" ? 8 : (isSubDistribution === "COUNT_BASE" ? 2 : (isSubDistribution === "COUNT_BOTH" ? 2 : 3))}, () => []) : [];
+        let multiData       = isSubDistribution ? Array.from({length: isSubDistribution === "X8" ? roomSize : (isSubDistribution === "COUNT_BASE" ? 2 : (isSubDistribution === "COUNT_BOTH" ? 2 : 3))}, () => []) : [];
         let singleXVals     = [];
 
         pool.forEach(p => {
@@ -575,8 +575,8 @@ function renderTierCharts() {
             let sa = 0;
             let sb = 0;
 
-            for (let i = 0; i < 8; i++) {
-                let name = `${i+1}/8`;
+            for (let i = 0; i < roomSize; i++) {
+                let name = `${i + 1}/${roomSize}`;
 
                 if (!hiddenTraces.includes(name)) {
                     sa += extractedA.traceData ? extractedA.traceData[i] : 0;
@@ -633,29 +633,29 @@ function renderTierCharts() {
     }
 
     else if (c1Sub === "OVER-8") {
-        let x8TraceHovers = Array.from({length: 8}, () => []);
+        let x8TraceHovers = Array.from({length: roomSize}, () => []);
 
         c1Data.rawItems.forEach(p => {
-            if (!p) {for (let i = 0; i < 8; i++) x8TraceHovers[i].push(""); return;}
+            if (!p) {for (let i = 0; i < roomSize; i++) x8TraceHovers[i].push(""); return;}
             let s = compilePlayerStatsFromSearch(getPlayerStringName(p.Player));
 
-            for (let i = 0; i < 8; i++) {
+            for (let i = 0; i < roomSize; i++) {
                 let sampleList      = formatSampleTextList(s.x8Lists[i]);
-                let fractionHeader  = `<b>${i + 1}/8</b>`;
+                let fractionHeader  = `<b>${i + 1}/${roomSize}</b>`;
                 let combinedTooltip = sampleList ? `${fractionHeader}<br>${sampleList}` : fractionHeader;
 
                 x8TraceHovers[i].push(combinedTooltip);
             }
         });
 
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < roomSize; i++) {
             c1Traces.push({
                 x                   : c1Data.multiData[i].slice().reverse(),
                 y                   : c1Data.yLabels.slice().reverse(),
                 type                : 'bar',
                 orientation         : 'h',
                 barmode             : 'stack',
-                name                : `${i+1}/8`,
+                name                : `${i + 1}/${roomSize}`,
                 marker              : {color: c8Colors[i]},
                 hovertext           : x8TraceHovers[i].slice().reverse(),
                 hoverinfo           : 'text',
@@ -698,14 +698,14 @@ function renderTierCharts() {
 
     if (globalChartMode === "COUNT") {
         if      (c1Sub === "BASE")      displayTitleC1 = "Corrects";
-        else if (c1Sub === "OVER-8")    displayTitleC1 = "Over-8 Hit";
+        else if (c1Sub === "OVER-8")    displayTitleC1 = `Over-${roomSize} Hit`;
         else if (c1Sub === "RIG")       displayTitleC1 = "Rigs";
         else if (c1Sub === "CHANT")     displayTitleC1 = "Chanting Hit";
     }
 
     else {
         if      (c1Sub === "BASE")      displayTitleC1 = "Guess Rate";
-        else if (c1Sub === "OVER-8")    displayTitleC1 = "Over-8 Distribution";
+        else if (c1Sub === "OVER-8")    displayTitleC1 = `Over-${roomSize} Distribution`;
         else if (c1Sub === "RIG")       displayTitleC1 = "Rig Rate";
         else if (c1Sub === "HIT")       displayTitleC1 = "Rig Guess Rate";
         else if (c1Sub === "OFF")       displayTitleC1 = "Off Rig Guess Rate";
@@ -723,7 +723,8 @@ function renderTierCharts() {
     if (globalChartMode === "RATE") rangeC1 = [0, 105];
     else                            rangeC1 = (c1Sub === "BASE" || c1Sub === "OVER-8") ? [0, absoluteMaxCorrectsC1 + 1] : null;
 
-    const titleC1       = `<span style="font-size: 30px;"><b>${displayTitleC1}</b></span>`;
+    const isMobile      = window.innerWidth <= 640;
+    const titleC1       = `<span style="font-size: ${isMobile ? 20 : 30}px;"><b>${displayTitleC1}</b></span>`;
     const hasLegends    = (c1Sub === "OVER-8" || (globalChartMode === "COUNT" && c1Sub === "BASE"));
 
     const layoutC1 = {
@@ -731,23 +732,23 @@ function renderTierCharts() {
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         title           : {text: titleC1, yref: 'container', y: 15, yanchor: 'top', font: {color: textColor}},
-        xaxis           : {type: 'linear', tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true, range: rangeC1},
-        yaxis           : {type: 'category', tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false, ticksuffix: " "},
+        xaxis           : {type: 'linear',      tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true,     range       : rangeC1},
+        yaxis           : {type: 'category',    tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false,    ticksuffix  : " "},
         bargap          : 0.0,
         barmode         : 'stack',
-        margin          : {l: 150, r: 0, t: hasLegends ? 100 : 50, b: 25},
-        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: 15}}, 
+        margin          : {l: isMobile ? 95 : 150, r: isMobile ? 8 : 0, t: hasLegends ? (isMobile ? 90 : 100) : (isMobile ? 45 : 50), b: 25},
+        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}}, 
         showlegend      : hasLegends,
         legend          : { 
-            font            : {color: textColor},
+            font            : {color: textColor, size: isMobile ? 10 : 12},
             orientation     : "h", 
             yanchor         : "bottom",
             y               : 1.01, 
             xanchor         : "center",
-            x               : 0.40, 
+            x               : isMobile ? 0.5 : 0.40, 
             traceorder      : "normal",
             entrywidthmode  : "pixels",
-            entrywidth      : (globalChartMode === "COUNT" && c1Sub === "BASE") ? 40 : 20
+            entrywidth      : (globalChartMode === "COUNT" && c1Sub === "BASE") ? (isMobile ? 32 : 40) : (isMobile ? 16 : 20)
         }
     };
 
@@ -1000,30 +1001,30 @@ function renderTierCharts() {
     }
 
     let rangeC2     = globalChartMode === "RATE" ? [0, 105] : [0, absoluteMaxCorrectsC2 + 1];
-    const titleC2   = `<span style="font-size: 30px;"><b>${displayTitleC2}</b></span>`;
+    const titleC2   = `<span style="font-size: ${isMobile ? 20 : 30}px;"><b>${displayTitleC2}</b></span>`;
 
     const layoutC2 = {
         font            : {family: 'Segoe UI', color: textColor},
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         title           : {text: titleC2, yref: 'container', y: 15, yanchor: 'top', font: {color: textColor}},
-        xaxis           : {type: 'linear', tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true, range: rangeC2},
-        yaxis           : {type: 'category', tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false, ticksuffix: " "},
+        xaxis           : {type: 'linear',      tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true,     range       : rangeC2},
+        yaxis           : {type: 'category',    tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false,    ticksuffix  : " "},
         bargap          : 0.0,
         barmode         : 'stack',
-        margin          : {l: 150, r: 0, t: 100, b: 25},
-        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: 15}}, 
+        margin          : {l: isMobile ? 95 : 150, r: isMobile ? 8 : 0, t: isMobile ? 90 : 100, b: 25},
+        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}}, 
         showlegend      : true,
         legend          : { 
-            font            : {color: textColor},
+            font            : {color: textColor, size: isMobile ? 10 : 12},
             orientation     : "h", 
             yanchor         : "bottom",
             y               : 1.01, 
             xanchor         : "center",
-            x               : 0.425, 
+            x               : isMobile ? 0.5 : 0.425, 
             traceorder      : "normal",
             entrywidthmode  : "pixels",
-            entrywidth      : 80
+            entrywidth      : isMobile ? 60 : 80
         }
     };
 
@@ -1181,18 +1182,18 @@ function renderTierCharts() {
     else if (c3Mode === "MAX")      displayTitleC3 = "Maximum Time";
     else if (c3Mode === "STDEV")    displayTitleC3 = "Time Standard Deviation";
 
-    const titleC3 = `<span style="font-size: 30px;"><b>${displayTitleC3}</b></span>`;
+    const titleC3 = `<span style="font-size: ${isMobile ? 20 : 30}px;"><b>${displayTitleC3}</b></span>`;
 
     const layoutC3 = {
         font            : {family: 'Segoe UI', color: textColor},
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         title           : {text: titleC3, yref: 'container', y: 15, yanchor: 'top', font: {color: textColor}},
-        xaxis           : {tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true, range: [0, 21], tickmode: 'array', tickvals: [0, 4, 8, 12, 16, 20]},
-        yaxis           : {tickfont: {size: 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false, ticksuffix: " "},
+        xaxis           : {tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: true,  range       : [0, 21], tickmode: 'array', tickvals: [0, 4, 8, 12, 16, 20]},
+        yaxis           : {tickfont: {size: isMobile ? 11 : 15, color: textColor, weight: 'bold'}, gridcolor: gridColor, fixedrange: true, showgrid: false, ticksuffix  : " "},
         bargap          : 0.0,
-        margin          : {l: 150, r: 0, t: 50, b: 25},
-        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: 15}},
+        margin          : {l: isMobile ? 95 : 150, r: isMobile ? 8 : 0, t: isMobile ? 45 : 50, b: 25},
+        hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}},
         showlegend      : false
     };
 

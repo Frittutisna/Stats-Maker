@@ -1,25 +1,32 @@
-const xLabels       = (numX === 8) ? ['5',  '10', '15', '20', '25', '30', '35'] : ['5',     '10', '15', '20', '25', '30', '35', '40'];
-const yLabels       = (numY === 8) ? [1995, 2000, 2005, 2010, 2015, 2020, 2025] : [1990,    1995, 2000, 2005, 2010, 2015, 2020, 2025];
-const matrixBins    = {};
-
-if (typeof songData !== 'undefined' && songData) {
-    songData.forEach(s => {
-        let xIdx    = Math.min(Math.floor(s.difficulty / 5), numX - 1);
-        let yIdx    = (numY === 8) ? ((s.vintage < 1995) ? 0 : Math.min(Math.floor((s.vintage - 1995) / 5) + 1, 7)) : Math.min(Math.max(Math.floor((s.vintage - 1985) / 5), 0), 8);
-        let key     = `${xIdx}-${yIdx}`;
-
-        if (!matrixBins[key]) matrixBins[key] = {count: 0, over8Sum: 0};
-
-        matrixBins[key].count++;
-        matrixBins[key].over8Sum += s.correct_count;
-    });
-}
-
+let xLabels     = [];
+let yLabels     = [];
+let matrixBins  = {};
 let zValues     = [];
 let textLabels  = [];
 let annotations = [];
 
-for (let i = 0; i < numY; i++) {
+function rebuildSongMatrixData() {
+    xLabels     = (numX === 8) ? ['5',  '10', '15', '20', '25', '30', '35'] : ['5',     '10', '15', '20', '25', '30', '35', '40'];
+    yLabels     = (numY === 8) ? [1995, 2000, 2005, 2010, 2015, 2020, 2025] : [1990,    1995, 2000, 2005, 2010, 2015, 2020, 2025];
+    matrixBins  = {};
+    zValues     = [];
+    textLabels  = [];
+    annotations = [];
+
+    if (typeof songData !== 'undefined' && songData) {
+        songData.forEach(s => {
+            let xIdx    = Math.min(Math.floor(s.difficulty / 5), numX - 1);
+            let yIdx    = (numY === 8) ? ((s.vintage < 1995) ? 0 : Math.min(Math.floor((s.vintage - 1995) / 5) + 1, 7)) : Math.min(Math.max(Math.floor((s.vintage - 1985) / 5), 0), 8);
+            let key     = `${xIdx}-${yIdx}`;
+
+            if (!matrixBins[key]) matrixBins[key] = {count: 0, over8Sum: 0};
+
+            matrixBins[key].count++;
+            matrixBins[key].over8Sum += s.correct_count;
+        });
+    }
+
+    for (let i = 0; i < numY; i++) {
     let rowZ    = [];
     let rowText = [];
 
@@ -78,7 +85,7 @@ for (let i = 0; i < numY; i++) {
                 })
                 .map(s => (s.startsWith('✓') || s.startsWith('✗')) ? s : `• ${s}`);
 
-            rowText.push(`<b>${diffStr}<br>${vintageStr}<br>Over-8: ${val.toFixed(2)}</b>`);
+            rowText.push(`<b>${diffStr}<br>${vintageStr}<br>Over-${roomSize}: ${val.toFixed(2)}</b>`);
 
             annotations.push({
                 x               : j,
@@ -92,13 +99,26 @@ for (let i = 0; i < numY; i++) {
 
         else {
             rowZ.push(null);
-            rowText.push(`<b>${vintageStr}<br>${diffStr}<br>Mean Over-8: N/A</b>`);
+            rowText.push(`<b>${vintageStr}<br>${diffStr}<br>Mean Over-${roomSize}: N/A</b>`);
         }
     }
 
     zValues     .push(rowZ);
     textLabels  .push(rowText);
+    }
 }
+
+rebuildSongMatrixData();
+
+window.refreshSongTab = function() {
+    rebuildSongMatrixData();
+    if (typeof renderSongHeatmap === 'function') renderSongHeatmap();
+};
+
+const songLowTick   = Math.round(0.375 * roomSize);
+const songHighTick  = roomSize - songLowTick;
+const songLowStop   = songLowTick / roomSize;
+const songHighStop  = songHighTick / roomSize;
 
 function getBgColor(val, minZ, maxZ, color0, color1, color2) {
     if (val === null || val === undefined || isNaN(val)) return 'rgba(0, 0, 0, 0)';
@@ -116,16 +136,16 @@ function getBgColor(val, minZ, maxZ, color0, color1, color2) {
     const rgb1 = parseHex(color1);
     const rgb2 = parseHex(color2);
 
-    if (norm <= 0.375) {
-        let t = norm / 0.375;
+    if (norm <= songLowStop) {
+        let t = norm / songLowStop;
 
         r = rgb0[0] + t * (rgb1[0] - rgb0[0]);
         g = rgb0[1] + t * (rgb1[1] - rgb0[1]);
         b = rgb0[2] + t * (rgb1[2] - rgb0[2]);
     }
 
-    else if (norm <= 0.625) {
-        let t = (norm - 0.375) / (0.25);
+    else if (norm <= songHighStop) {
+        let t = (norm - songLowStop) / (songHighStop - songLowStop);
 
         r = rgb1[0] + t * (rgb2[0] - rgb1[0]);
         g = rgb1[1] + t * (rgb2[1] - rgb1[1]);
@@ -137,11 +157,13 @@ function getBgColor(val, minZ, maxZ, color0, color1, color2) {
     return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
 }
 
-const bgColors = zValues.map(row => row.map(val => getBgColor(val, 0, 8, c0, c1, c2)));
+const bgColors = zValues.map(row => row.map(val => getBgColor(val, 0, roomSize, c0, c1, c2)));
 
 function updateSongHelpDropdown() {
     const dropdown = document.getElementById("songGuideDropdown");
     if (!dropdown) return;
+
+    const exVal = (roomSize * 0.7825).toFixed(2);
 
     dropdown.innerHTML = `
         <p class="font-bold pb-1 mb-1 text-sm text-black">Example</p>
@@ -149,8 +171,8 @@ function updateSongHelpDropdown() {
         <p class="text-xs font-normal">
             <b>Difficulty:</b> 25-30<br>
             <b>Vintage:</b> 2015-2020<br>
-            <b>Over-8:</b> 6.26<br>
-            This means that, on average, <b>6.26/8</b> people guessed songs from <b>2015-2020</b> with a difficulty of <b>25-30</b> correctly
+            <b>Over-${roomSize}:</b> ${exVal}<br>
+            This means that, on average, <b>${exVal}/${roomSize}</b> people guessed songs from <b>2015-2020</b> with a difficulty of <b>25-30</b> correctly
         </p>
     `;
 }
@@ -159,11 +181,13 @@ function renderSongHeatmap() {
     const targetNode = document.getElementById('plotlySongChart');
     if (!targetNode) return;
 
-    const isDark    = window.isDarkMode;
-    const textColor = isDark ? '#ffffff' : '#323232';
-    const paperBg   = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
-    const plotBg    = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
-    const gridColor = isDark ? '#3c3c3c' : '#f0f0f0';
+    const isDark                = window.isDarkMode;
+    const isMobile              = window.innerWidth <= 640;
+    const textColor             = isDark ? '#ffffff' : '#323232';
+    const paperBg               = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
+    const plotBg                = isDark ? '#323232' : 'rgba(0, 0, 0, 0)';
+    const gridColor             = isDark ? '#3c3c3c' : '#f0f0f0';
+    const responsiveAnnotations = annotations.map(a => ({...a, font: {...a.font, size: isMobile ? (numX > 8 ? 20 : 24) : (numX > 8 ? 50 : 60)}}));
 
     Plotly.newPlot('plotlySongChart', [{
         z           : zValues,
@@ -172,33 +196,33 @@ function renderSongHeatmap() {
         text        : textLabels,
         hoverinfo   : 'none',
         type        : 'heatmap',
-        colorscale  : [[0, c0], [0.375, c1], [0.625, c2], [1, c2]],
+        colorscale  : [[0, c0], [songLowStop, c1], [songHighStop, c2], [1, c2]],
         zmin        : 0,
-        zmax        : 8,
+        zmax        : roomSize,
         showscale   : true,
         colorbar    : {
-            title       : {text: '<b>Over-8</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, side: 'right'},
-            thickness   : 25,
+            title       : {text: `<b>Over-${roomSize}</b>`, font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, side: 'right'},
+            thickness   : isMobile ? 14 : 25,
             len         : 1.0,
             y           : 0.5,
             yanchor     : 'middle',
             x           : 1,
-            xpad        : -10,
+            xpad        : isMobile ? 2 : -10,
             tickmode    : 'array',
-            tickvals    : [0, 3, 5, 8],
-            ticktext    : ['0', '3', '5', '8'],
-            tickfont    : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'}
+            tickvals    : [0, songLowTick, songHighTick, roomSize],
+            ticktext    : ['0', String(songLowTick), String(songHighTick), String(roomSize)],
+            tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'}
         }
     }], {
-        font            : {family: 'Segoe UI', size: 50, color: textColor},
+        font            : {family: 'Segoe UI', size: isMobile ? 20 : 50, color: textColor},
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         xaxis           : {
-            title           : {text: '<b>Difficulty</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, pad: 5},
+            title           : {text: '<b>Difficulty</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
             tickmode        : 'array',
             tickvals        : Array.from({length: numX - 1}, (_, i) => i + 0.5),
             ticktext        : xLabels,
-            tickfont        : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'},
+            tickfont        : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             gridcolor       : gridColor,
             showgrid        : true,
             zeroline        : false,
@@ -206,14 +230,15 @@ function renderSongHeatmap() {
             ticks           : 'outside',
             ticklen         : 5,
             tickcolor       : 'rgba(0, 0, 0, 0)',
-            fixedrange      : true
+            fixedrange      : true,
+            constrain       : 'domain'
         },
         yaxis: {
-            title           : {text: '<b>Vintage</b>', font: {family: 'Segoe UI', size: 25, color: textColor, weight: 'bold'}, pad: 5},
+            title           : {text: '<b>Vintage</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
             tickmode        : 'array',
             tickvals        : Array.from({length: numY - 1}, (_, i) => i + 0.5),
             ticktext        : yLabels,
-            tickfont        : {family: 'Segoe UI', size: 20, color: textColor, weight: 'bold'},
+            tickfont        : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             tickangle       : -90,
             gridcolor       : gridColor,
             showgrid        : true,
@@ -222,10 +247,13 @@ function renderSongHeatmap() {
             ticks           : 'outside',
             ticklen         : 5,
             tickcolor       : 'rgba(0, 0, 0, 0)',
-            fixedrange      : true
+            fixedrange      : true,
+            scaleanchor     : 'x',
+            scaleratio      : 1,
+            constrain       : 'domain'
         },
-        annotations : annotations,
-        margin      : {l: 75, r: 0, t: 25, b: 75}
+        annotations : responsiveAnnotations,
+        margin      : isMobile ? {l: 45, r: 0, t: 10, b: 45} : {l: 75, r: 0, t: 25, b: 75}
     }, {responsive: true, displayModeBar: false});
 
     const songChartDiv = document.getElementById('plotlySongChart');

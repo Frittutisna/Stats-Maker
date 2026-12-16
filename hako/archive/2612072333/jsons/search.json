@@ -76,7 +76,8 @@
         "alts": [
             "Sangatsu no Lion"
         ],
-        "start_sample": 48
+        "start_sample": 48,
+        "round": 1
     },
     {
         "romaji": "30-sai no Hoken Taiiku",
@@ -139,7 +140,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 30
+        "start_sample": 30,
+        "round": 3
     },
     {
         "romaji": "Aggressive Retsuko",
@@ -206,8 +208,8 @@
             "notArz"
         ],
         "lives_taken_flat": [
-            "ilffam",
-            "progenitor"
+            "progenitor",
+            "ilffam"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -215,7 +217,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 4
+        "start_sample": 4,
+        "round": 6
     },
     {
         "romaji": "Ahiru no Sora",
@@ -274,7 +277,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 61
+        "start_sample": 61,
+        "round": 3
     },
     {
         "romaji": "AIKa: Special Trial",
@@ -333,7 +337,8 @@
         "alts": [
             "Agent Aika Moving Out"
         ],
-        "start_sample": 80
+        "start_sample": 80,
+        "round": 5
     },
     {
         "romaji": "Aikatsu Planet!",
@@ -403,7 +408,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 79
+        "start_sample": 79,
+        "round": 5
     },
     {
         "romaji": "Aikatsu Stars!",
@@ -471,7 +477,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 40
+        "start_sample": 40,
+        "round": 3
     },
     {
         "romaji": "Aikatsu! 10th Story: Mirai e no Starway",
@@ -539,7 +546,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 4
+        "start_sample": 4,
+        "round": 2
     },
     {
         "romaji": "Aikatsu! x PriPara the Movie: Deai no Kiseki!",
@@ -603,8 +611,8 @@
             "oolli"
         ],
         "lives_taken_flat": [
-            "chris",
-            "potassiumf"
+            "potassiumf",
+            "chris"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -612,7 +620,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 24
+        "start_sample": 24,
+        "round": 4
     },
     {
         "romaji": "Akazukin Chacha",
@@ -682,7 +691,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 14
+        "start_sample": 14,
+        "round": 1
     },
     {
         "romaji": "Akiba's Trip: The Animation",
@@ -752,7 +762,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 72
+        "start_sample": 72,
+        "round": 5
     },
     {
         "romaji": "Amagi Brilliant Park",
@@ -834,7 +845,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 119
+        "start_sample": 119,
+        "round": 6
     },
     {
         "romaji": "Ansatsu Kyoushitsu Season 2",
@@ -916,12 +928,13 @@
             1
         ],
         "alts": [
-            "Assassination Classroom the Movie: 365 Days' Time",
+            "Ansatsu Kyoushitsu Final Season",
             "Ansatsu Kyoushitsu: 365-nichi no Jikan",
-            "Assassination Classroom Final Season",
-            "Ansatsu Kyoushitsu Final Season"
+            "Assassination Classroom the Movie: 365 Days' Time",
+            "Assassination Classroom Final Season"
         ],
-        "start_sample": 48
+        "start_sample": 48,
+        "round": 3
     },
     {
         "romaji": "Araburu Kisetsu no Otome-domo yo.",
@@ -985,8 +998,8 @@
             "oolli"
         ],
         "lives_taken_flat": [
-            "hakohoka",
-            "bommie"
+            "bommie",
+            "hakohoka"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -994,7 +1007,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 143
+        "start_sample": 143,
+        "round": 6
     },
     {
         "romaji": "Bakuman.",
@@ -1065,7 +1079,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 15
+        "start_sample": 15,
+        "round": 1
     },
     {
         "romaji": "Bakuon!!",
@@ -1133,7 +1148,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 22
+        "start_sample": 22,
+        "round": 4
     },
     {
         "romaji": "Baribari Densetsu",
@@ -1187,7 +1203,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 125
+        "start_sample": 125,
+        "round": 2
     },
     {
         "romaji": "Bartender",
@@ -1252,7 +1269,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 36
+        "start_sample": 36,
+        "round": 2
     },
     {
         "romaji": "Beastars",
@@ -1345,7 +1363,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 29
+        "start_sample": 29,
+        "round": 6
     },
     {
         "romaji": "Bleach",
@@ -1427,7 +1446,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 46
+        "start_sample": 46,
+        "round": 5
     },
     {
         "romaji": "Bleach: Sennen Kessen-hen",
@@ -1502,7 +1522,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 26
+        "start_sample": 26,
+        "round": 4
     },
     {
         "romaji": "Boku no Hero Academia The Movie: Futari no Hero",
@@ -1580,7 +1601,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 43
+        "start_sample": 43,
+        "round": 4
     },
     {
         "romaji": "Bokura no Ameiro Protocol",
@@ -1649,7 +1671,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 59
+        "start_sample": 59,
+        "round": 6
     },
     {
         "romaji": "Boushoku no Berserk",
@@ -1725,7 +1748,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 16
+        "start_sample": 16,
+        "round": 1
     },
     {
         "romaji": "Bungo Stray Dogs Wan!",
@@ -1799,7 +1823,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 17
+        "start_sample": 17,
+        "round": 3
     },
     {
         "romaji": "Charlotte",
@@ -1892,7 +1917,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 21
+        "start_sample": 21,
+        "round": 3
     },
     {
         "romaji": "Cheburashka",
@@ -1943,7 +1969,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 189
+        "start_sample": 189,
+        "round": 2
     },
     {
         "romaji": "Chinzei Hachirou Tametomo",
@@ -2003,7 +2030,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 21
+        "start_sample": 21,
+        "round": 3
     },
     {
         "romaji": "Choboraunyopomi Gekijou Dai Ni Maku Ai Mai Mii: Mousou Catastrophe",
@@ -2066,7 +2094,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 8
+        "start_sample": 8,
+        "round": 2
     },
     {
         "romaji": "Choujin Koukousei-tachi wa Isekai demo Yoyuu de Ikinuku Youdesu!",
@@ -2144,7 +2173,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 52
+        "start_sample": 52,
+        "round": 5
     },
     {
         "romaji": "Cinderella Express",
@@ -2210,7 +2240,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 39
+        "start_sample": 39,
+        "round": 3
     },
     {
         "romaji": "Clevatess II: Majuu no Ou to Itsuwari no Yuusha Denshou",
@@ -2281,7 +2312,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 10
+        "start_sample": 10,
+        "round": 5
     },
     {
         "romaji": "Clevatess: Majuu no Ou to Akago to Shikabane no Yuusha",
@@ -2370,7 +2402,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 15
+        "start_sample": 15,
+        "round": 1
     },
     {
         "romaji": "Coquelicot-zaka kara",
@@ -2444,7 +2477,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 31
+        "start_sample": 31,
+        "round": 4
     },
     {
         "romaji": "D4DJ First Mix",
@@ -2512,7 +2546,8 @@
         "alts": [
             "D4DJ All Mix"
         ],
-        "start_sample": 30
+        "start_sample": 30,
+        "round": 5
     },
     {
         "romaji": "Danganronpa 3: The End of Kibougamine Gakuen - Kibou-hen",
@@ -2582,7 +2617,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 2
+        "start_sample": 2,
+        "round": 2
     },
     {
         "romaji": "Danjo no Yuujou wa Seiritsu Suru? (Iya, Shinai!!)",
@@ -2647,7 +2683,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 52
+        "start_sample": 52,
+        "round": 3
     },
     {
         "romaji": "Darker than Black: Kuro no Keiyakusha",
@@ -2733,7 +2770,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 22
+        "start_sample": 22,
+        "round": 1
     },
     {
         "romaji": "Date A Live",
@@ -2825,7 +2863,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 49
+        "start_sample": 49,
+        "round": 5
     },
     {
         "romaji": "Date A Live",
@@ -2917,7 +2956,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 39
+        "start_sample": 39,
+        "round": 6
     },
     {
         "romaji": "Date A Live II",
@@ -2989,8 +3029,8 @@
             "neoburnz"
         ],
         "lives_taken_flat": [
-            "neoburnz",
             "remielledan",
+            "neoburnz",
             "bommie"
         ],
         "lives_saved_flat": [],
@@ -3000,7 +3040,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 4
+        "start_sample": 4,
+        "round": 2
     },
     {
         "romaji": "Dead Mount Death Play",
@@ -3078,7 +3119,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 41
+        "start_sample": 41,
+        "round": 5
     },
     {
         "romaji": "Dear Boys",
@@ -3141,7 +3183,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 172
+        "start_sample": 172,
+        "round": 3
     },
     {
         "romaji": "Di Gi Charat Summer Special",
@@ -3207,7 +3250,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 21
+        "start_sample": 21,
+        "round": 3
     },
     {
         "romaji": "Doraemon",
@@ -3281,7 +3325,8 @@
             "Eiga Doraemon: Nobita no Himitsu Dougu Museum",
             "Doraemon: Nobita's Secret Gadget Museum"
         ],
-        "start_sample": 35
+        "start_sample": 35,
+        "round": 1
     },
     {
         "romaji": "Dumbbell Nan-Kilo Moteru?",
@@ -3358,7 +3403,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 154
+        "start_sample": 154,
+        "round": 2
     },
     {
         "romaji": "Dumbbell Nan-Kilo Moteru?",
@@ -3438,7 +3484,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 62
+        "start_sample": 62,
+        "round": 6
     },
     {
         "romaji": "Dungeon ni Deai o Motomeru no wa Machigatteiru Darou ka III",
@@ -3523,7 +3570,8 @@
         "alts": [
             "DanMachi III"
         ],
-        "start_sample": 58
+        "start_sample": 58,
+        "round": 4
     },
     {
         "romaji": "Dungeon ni Deai o Motomeru no wa Machigatteiru Darou ka IV",
@@ -3614,7 +3662,8 @@
         "alts": [
             "DanMachi IV"
         ],
-        "start_sample": 33
+        "start_sample": 33,
+        "round": 6
     },
     {
         "romaji": "Eien no Hou",
@@ -3670,7 +3719,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 53
+        "start_sample": 53,
+        "round": 6
     },
     {
         "romaji": "Eiga Crayon Shin-chan: Action Kamen vs Haigure Mao",
@@ -3733,10 +3783,11 @@
             3
         ],
         "alts": [
-            "Crayon Shin-chan",
-            "Shin Chan"
+            "Shin Chan",
+            "Crayon Shin-chan"
         ],
-        "start_sample": 35
+        "start_sample": 35,
+        "round": 5
     },
     {
         "romaji": "Eiga Daisuki Pompo-san",
@@ -3807,7 +3858,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 109
+        "start_sample": 109,
+        "round": 1
     },
     {
         "romaji": "Eiga Doraemon: Nobita no Nejimaki City Boukenki",
@@ -3868,7 +3920,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 60
+        "start_sample": 60,
+        "round": 4
     },
     {
         "romaji": "Eiga Doraemon: Nobita no Sousei Nikki",
@@ -3927,7 +3980,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 105
+        "start_sample": 105,
+        "round": 5
     },
     {
         "romaji": "Eiga Doraemon: Nobita to Buriki no Labyrinth",
@@ -3991,7 +4045,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 51
+        "start_sample": 51,
+        "round": 3
     },
     {
         "romaji": "Eiga Doraemon: Shin Nobita no Daimakyou - Peko to 5-nin no Tankentai",
@@ -4056,7 +4111,8 @@
         "alts": [
             "Doraemon"
         ],
-        "start_sample": 38
+        "start_sample": 38,
+        "round": 4
     },
     {
         "romaji": "Eromanga Sensei",
@@ -4147,7 +4203,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 23
+        "start_sample": 23,
+        "round": 2
     },
     {
         "romaji": "Fairy Tail: Final Season",
@@ -4216,10 +4273,10 @@
             "notArz"
         ],
         "lives_taken_flat": [
-            "hakohoka",
-            "neoburnz",
             "remielledan",
-            "bommie"
+            "neoburnz",
+            "bommie",
+            "hakohoka"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -4229,7 +4286,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 12
+        "start_sample": 12,
+        "round": 4
     },
     {
         "romaji": "Fake",
@@ -4296,7 +4354,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 70
+        "start_sample": 70,
+        "round": 6
     },
     {
         "romaji": "Fate/stay night: Heaven's Feel I. Presage Flower",
@@ -4381,7 +4440,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 242
+        "start_sample": 242,
+        "round": 4
     },
     {
         "romaji": "Fate/strange Fake",
@@ -4469,7 +4529,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 72
+        "start_sample": 72,
+        "round": 6
     },
     {
         "romaji": "Fate/Zero",
@@ -4556,7 +4617,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 63
+        "start_sample": 63,
+        "round": 6
     },
     {
         "romaji": "Fugou Keiji Balance: Unlimited",
@@ -4628,7 +4690,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 44
+        "start_sample": 44,
+        "round": 4
     },
     {
         "romaji": "Fushigi no Umi no Nadia",
@@ -4706,7 +4769,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 20
+        "start_sample": 20,
+        "round": 5
     },
     {
         "romaji": "Gambler Densetsu Tetsuya",
@@ -4771,7 +4835,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 48
+        "start_sample": 48,
+        "round": 6
     },
     {
         "romaji": "Garden of Remembrance",
@@ -4834,7 +4899,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 398
+        "start_sample": 398,
+        "round": 3
     },
     {
         "romaji": "Gekijouban Aikatsu Planet!",
@@ -4890,8 +4956,8 @@
             "oolli"
         ],
         "lives_taken_flat": [
-            "neoburnz",
-            "remielledan"
+            "remielledan",
+            "neoburnz"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -4899,7 +4965,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 3
+        "start_sample": 3,
+        "round": 5
     },
     {
         "romaji": "Gekijouban Hibike! Euphonium: Chikai no Finale",
@@ -4967,7 +5034,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 45
+        "start_sample": 45,
+        "round": 1
     },
     {
         "romaji": "Gekijouban Kimetsu no Yaiba: Mugenjou-hen Dai Isshou - Akaza Sairai",
@@ -5051,7 +5119,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 261
+        "start_sample": 261,
+        "round": 6
     },
     {
         "romaji": "Gekijouban Macross F: Sayonara no Tsubasa",
@@ -5125,7 +5194,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 95
+        "start_sample": 95,
+        "round": 4
     },
     {
         "romaji": "Gekijouban Pocket Monsters: Best Wishes! Shinsoku no Genesect - Mewtwo Kakusei",
@@ -5186,10 +5256,11 @@
             1
         ],
         "alts": [
-            "Pokémon: Black and White - Rival Destinies",
-            "Pocket Monsters: Best Wishes! Season 2"
+            "Pocket Monsters: Best Wishes! Season 2",
+            "Pokémon: Black and White - Rival Destinies"
         ],
-        "start_sample": 72
+        "start_sample": 72,
+        "round": 3
     },
     {
         "romaji": "Gekijouban Pole Princess!!",
@@ -5262,7 +5333,8 @@
         "alts": [
             "Pole Princess!!"
         ],
-        "start_sample": 76
+        "start_sample": 76,
+        "round": 1
     },
     {
         "romaji": "Gekijouban Sword Art Online: Progressive - Kuraki Yuuyami no Scherzo",
@@ -5335,7 +5407,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 83
+        "start_sample": 83,
+        "round": 3
     },
     {
         "romaji": "Gekijouban Youjo Senki",
@@ -5413,7 +5486,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 59
+        "start_sample": 59,
+        "round": 6
     },
     {
         "romaji": "Genjitsu no Yohane: Sunshine in the Mirror",
@@ -5489,10 +5563,11 @@
             3
         ],
         "alts": [
-            "Yohane The Parhelion: Sunshine in the Mirror Movie",
-            "Gekijou Soushuuhen Genjitsu no Yohane: Sunshine in the Mirror"
+            "Gekijou Soushuuhen Genjitsu no Yohane: Sunshine in the Mirror",
+            "Yohane The Parhelion: Sunshine in the Mirror Movie"
         ],
-        "start_sample": 23
+        "start_sample": 23,
+        "round": 6
     },
     {
         "romaji": "GetBackers",
@@ -5565,7 +5640,8 @@
         "alts": [
             "GetBackers: Dakkanya"
         ],
-        "start_sample": 29
+        "start_sample": 29,
+        "round": 1
     },
     {
         "romaji": "Gintama. Porori-hen",
@@ -5630,7 +5706,8 @@
         "alts": [
             "Gintama. Slip Arc"
         ],
-        "start_sample": 21
+        "start_sample": 21,
+        "round": 6
     },
     {
         "romaji": "Goodbye, Don Glees!",
@@ -5700,7 +5777,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 42
+        "start_sample": 42,
+        "round": 4
     },
     {
         "romaji": "Gotoubun no Hanayome∽",
@@ -5772,7 +5850,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 6
+        "start_sample": 6,
+        "round": 2
     },
     {
         "romaji": "Grisaia: Phantom Trigger the Animation",
@@ -5836,7 +5915,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 132
+        "start_sample": 132,
+        "round": 4
     },
     {
         "romaji": "Guilty Crown",
@@ -5921,7 +6001,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 141
+        "start_sample": 141,
+        "round": 2
     },
     {
         "romaji": "Gun-dou Musashi",
@@ -5984,7 +6065,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 12
+        "start_sample": 12,
+        "round": 6
     },
     {
         "romaji": "Hachigatsu no Cinderella Nine",
@@ -6051,7 +6133,8 @@
             "Cinderella Nine: The Story Continues",
             "Hachigatsu no Cinderella Nine: Tsuzuku, Monogatari"
         ],
-        "start_sample": 10
+        "start_sample": 10,
+        "round": 1
     },
     {
         "romaji": "Hachigatsu no Cinderella Nine",
@@ -6114,7 +6197,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 135
+        "start_sample": 135,
+        "round": 6
     },
     {
         "romaji": "Hai to Gensou no Grimgar",
@@ -6200,7 +6284,8 @@
         "alts": [
             "Grimgar of Fantasy and Ash"
         ],
-        "start_sample": 65
+        "start_sample": 65,
+        "round": 1
     },
     {
         "romaji": "Haiyore! Nyaruko-san W",
@@ -6274,7 +6359,8 @@
         "alts": [
             "Nyarko-san: Another Crawling Chaos W"
         ],
-        "start_sample": 2
+        "start_sample": 2,
+        "round": 3
     },
     {
         "romaji": "Hajime no Ippo: Rising",
@@ -6339,7 +6425,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 126
+        "start_sample": 126,
+        "round": 4
     },
     {
         "romaji": "Hataraku Maou-sama!",
@@ -6423,7 +6510,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 9
+        "start_sample": 9,
+        "round": 5
     },
     {
         "romaji": "Hataraku Saibou Black",
@@ -6497,7 +6585,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 17
+        "start_sample": 17,
+        "round": 1
     },
     {
         "romaji": "Hello World",
@@ -6570,7 +6659,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 67
+        "start_sample": 67,
+        "round": 2
     },
     {
         "romaji": "Hidamari Sketch",
@@ -6647,7 +6737,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 0
+        "start_sample": 0,
+        "round": 6
     },
     {
         "romaji": "Hime-sama, \"Goumon\" no Jikan desu",
@@ -6724,7 +6815,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 35
+        "start_sample": 35,
+        "round": 6
     },
     {
         "romaji": "Himitsu no Hana no Niwa",
@@ -6792,7 +6884,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 184
+        "start_sample": 184,
+        "round": 5
     },
     {
         "romaji": "Housenka",
@@ -6852,7 +6945,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 39
+        "start_sample": 39,
+        "round": 6
     },
     {
         "romaji": "Idoly Pride",
@@ -6925,7 +7019,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 32
+        "start_sample": 32,
+        "round": 4
     },
     {
         "romaji": "Idoly Pride",
@@ -6993,7 +7088,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 21
+        "start_sample": 21,
+        "round": 5
     },
     {
         "romaji": "Idoly Pride",
@@ -7071,7 +7167,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 43
+        "start_sample": 43,
+        "round": 6
     },
     {
         "romaji": "Imouto sae Ireba Ii.",
@@ -7147,7 +7244,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 42
+        "start_sample": 42,
+        "round": 3
     },
     {
         "romaji": "Inazuma Eleven",
@@ -7221,7 +7319,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 66
+        "start_sample": 66,
+        "round": 6
     },
     {
         "romaji": "Initial D: Fifth Stage",
@@ -7289,7 +7388,78 @@
             4
         ],
         "alts": [],
-        "start_sample": 41
+        "start_sample": 41,
+        "round": 5
+    },
+    {
+        "romaji": "Initial D: Fourth Stage",
+        "english": "Initial D: Fourth Stage",
+        "song": "MOVIN' UP MOVING NOW",
+        "artist_raw": "JEAN LOVE",
+        "artist_arr": [
+            "JEAN LOVE"
+        ],
+        "composer": "G.FOGLIA, L.GELMETTI, C.MORONI",
+        "arranger": "L.NEWFIELD & B.SINCLAIRE",
+        "type": "Insert",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=3396",
+        "anime_type": "TV",
+        "vintage": "Spring 2004",
+        "genres_raw": [
+            "Action",
+            "Drama",
+            "Sports"
+        ],
+        "tags_raw": [
+            "Cars",
+            "Seinen",
+            "CGI",
+            "Primarily Adult Cast",
+            "Rural"
+        ],
+        "difficulty": "28.50",
+        "video_url": "https://naedist.animemusicquiz.com/6b8fac.mp3",
+        "guessers_flat": [
+            "Dovixx",
+            "FurLain",
+            "notArz"
+        ],
+        "guessers_hover": [
+            "Team Progenitor: notArz (17.56), Dovixx (15.72)",
+            "Team miiarad: FurLain (14.71)"
+        ],
+        "listers_flat": [
+            "oolli",
+            "Ilffam",
+            "Progenitor"
+        ],
+        "listers_hover": [
+            "Team Progenitor: Progenitor, Ilffam",
+            "Team miiarad: oolli"
+        ],
+        "room_players": [
+            "Dovixx",
+            "FurLain",
+            "Ilffam",
+            "Progenitor",
+            "Serozero",
+            "miiarad",
+            "notArz",
+            "oolli"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [
+            "furlain"
+        ],
+        "correct_teams_flat": [
+            1,
+            4,
+            1
+        ],
+        "alts": [],
+        "start_sample": 38,
+        "round": 1
     },
     {
         "romaji": "Initial D: Fourth Stage",
@@ -7360,76 +7530,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 14
-    },
-    {
-        "romaji": "Initial D: Fourth Stage",
-        "english": "Initial D: Fourth Stage",
-        "song": "MOVIN' UP MOVING NOW",
-        "artist_raw": "JEAN LOVE",
-        "artist_arr": [
-            "JEAN LOVE"
-        ],
-        "composer": "G.FOGLIA, L.GELMETTI, C.MORONI",
-        "arranger": "L.NEWFIELD & B.SINCLAIRE",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=3396",
-        "anime_type": "TV",
-        "vintage": "Spring 2004",
-        "genres_raw": [
-            "Action",
-            "Drama",
-            "Sports"
-        ],
-        "tags_raw": [
-            "Cars",
-            "Seinen",
-            "CGI",
-            "Primarily Adult Cast",
-            "Rural"
-        ],
-        "difficulty": "28.50",
-        "video_url": "https://naedist.animemusicquiz.com/6b8fac.mp3",
-        "guessers_flat": [
-            "Dovixx",
-            "FurLain",
-            "notArz"
-        ],
-        "guessers_hover": [
-            "Team Progenitor: notArz (17.56), Dovixx (15.72)",
-            "Team miiarad: FurLain (14.71)"
-        ],
-        "listers_flat": [
-            "oolli",
-            "Ilffam",
-            "Progenitor"
-        ],
-        "listers_hover": [
-            "Team Progenitor: Progenitor, Ilffam",
-            "Team miiarad: oolli"
-        ],
-        "room_players": [
-            "Dovixx",
-            "FurLain",
-            "Ilffam",
-            "Progenitor",
-            "Serozero",
-            "miiarad",
-            "notArz",
-            "oolli"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [
-            "furlain"
-        ],
-        "correct_teams_flat": [
-            1,
-            4,
-            1
-        ],
-        "alts": [],
-        "start_sample": 38
+        "start_sample": 14,
+        "round": 1
     },
     {
         "romaji": "Initial D: Third Stage",
@@ -7498,7 +7600,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 188
+        "start_sample": 188,
+        "round": 3
     },
     {
         "romaji": "Irodorimidori",
@@ -7565,7 +7668,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 48
+        "start_sample": 48,
+        "round": 1
     },
     {
         "romaji": "Iwa Kakeru!: Sport Climbing Girls",
@@ -7633,7 +7737,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 54
+        "start_sample": 54,
+        "round": 6
     },
     {
         "romaji": "K-On!!",
@@ -7714,7 +7819,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 4
+        "start_sample": 4,
+        "round": 1
     },
     {
         "romaji": "Kageki Shoujo!!",
@@ -7780,7 +7886,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 3
+        "start_sample": 3,
+        "round": 6
     },
     {
         "romaji": "Kaguya-sama wa Kokurasetai: Ultra Romantic",
@@ -7866,7 +7973,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 13
+        "start_sample": 13,
+        "round": 2
     },
     {
         "romaji": "Kakkou no Iinazuke Season 2",
@@ -7936,7 +8044,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 24
+        "start_sample": 24,
+        "round": 2
     },
     {
         "romaji": "Kamiari Algorithm",
@@ -8006,7 +8115,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 111
+        "start_sample": 111,
+        "round": 4
     },
     {
         "romaji": "Kamisama no Memochou",
@@ -8070,7 +8180,8 @@
         "alts": [
             "It's the only NEET thing to do."
         ],
-        "start_sample": 2
+        "start_sample": 2,
+        "round": 4
     },
     {
         "romaji": "Kandagawa Jet Girls",
@@ -8133,7 +8244,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 6
+        "start_sample": 6,
+        "round": 6
     },
     {
         "romaji": "Kanojo mo Kanojo",
@@ -8220,7 +8332,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 31
+        "start_sample": 31,
+        "round": 6
     },
     {
         "romaji": "Kara no Kyoukai",
@@ -8306,7 +8419,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 251
+        "start_sample": 251,
+        "round": 5
     },
     {
         "romaji": "Kawaii dake ja Nai Shikimori-san",
@@ -8382,7 +8496,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 1
+        "start_sample": 1,
+        "round": 1
     },
     {
         "romaji": "Kawaisugi Crisis",
@@ -8450,7 +8565,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 19
+        "start_sample": 19,
+        "round": 5
     },
     {
         "romaji": "Kenka Dokugaku",
@@ -8518,7 +8634,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 133
+        "start_sample": 133,
+        "round": 1
     },
     {
         "romaji": "Kidou Senshi Gundam ZZ",
@@ -8603,7 +8720,8 @@
         "alts": [
             "Gintama'"
         ],
-        "start_sample": 62
+        "start_sample": 62,
+        "round": 2
     },
     {
         "romaji": "Kimi ga Aruji de Shitsuji ga Ore de",
@@ -8668,7 +8786,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 4
+        "start_sample": 4,
+        "round": 5
     },
     {
         "romaji": "Kimi o Aishita Hitori no Boku e",
@@ -8741,7 +8860,8 @@
             "To Every You I've Loved Before",
             "Boku ga Aishita Subete no Kimi e"
         ],
-        "start_sample": 255
+        "start_sample": 255,
+        "round": 3
     },
     {
         "romaji": "Kimi to Boku no Saigo no Senjou, Arui wa Sekai ga Hajimaru Seisen",
@@ -8817,7 +8937,8 @@
         "alts": [
             "Kimisen"
         ],
-        "start_sample": 27
+        "start_sample": 27,
+        "round": 3
     },
     {
         "romaji": "Kishuku Gakkou no Juliet",
@@ -8891,7 +9012,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 22
+        "start_sample": 22,
+        "round": 1
     },
     {
         "romaji": "Kono Subarashii Sekai ni Bakuen o!",
@@ -8973,7 +9095,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 0
+        "start_sample": 0,
+        "round": 3
     },
     {
         "romaji": "Kotoura-san",
@@ -9040,7 +9163,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 23
+        "start_sample": 23,
+        "round": 4
     },
     {
         "romaji": "Koukaku Kidoutai",
@@ -9123,7 +9247,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 17
+        "start_sample": 17,
+        "round": 2
     },
     {
         "romaji": "Koyomimonogatari",
@@ -9195,7 +9320,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 17
+        "start_sample": 17,
+        "round": 1
     },
     {
         "romaji": "Kuroko no Basuke: Winter Cup Soushuuhen",
@@ -9256,11 +9382,12 @@
             1
         ],
         "alts": [
+            "Kuroko's Basketball",
             "The basketball which Kuroko plays.",
-            "Kuroko no Basuke",
-            "Kuroko's Basketball"
+            "Kuroko no Basuke"
         ],
-        "start_sample": 31
+        "start_sample": 31,
+        "round": 4
     },
     {
         "romaji": "Kuroshitsuji",
@@ -9352,7 +9479,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 3
+        "start_sample": 3,
+        "round": 2
     },
     {
         "romaji": "Lost Song",
@@ -9419,7 +9547,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 75
+        "start_sample": 75,
+        "round": 5
     },
     {
         "romaji": "Lostorage Incited WIXOSS",
@@ -9475,7 +9604,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 0
+        "start_sample": 0,
+        "round": 4
     },
     {
         "romaji": "Love Live! The School Idol Movie",
@@ -9542,7 +9672,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 31
+        "start_sample": 31,
+        "round": 4
     },
     {
         "romaji": "Macross F",
@@ -9623,12 +9754,13 @@
             4
         ],
         "alts": [
-            "Macross FB7: Ore no Uta o Kike!",
             "Macross 7",
             "Macross FB7: Listen to My Song!",
+            "Macross FB7: Ore no Uta o Kike!",
             "Macross 7 Encore"
         ],
-        "start_sample": 29
+        "start_sample": 29,
+        "round": 5
     },
     {
         "romaji": "Macross Δ",
@@ -9704,7 +9836,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 15
+        "start_sample": 15,
+        "round": 1
     },
     {
         "romaji": "Maebashi Witches",
@@ -9787,7 +9920,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 23
+        "start_sample": 23,
+        "round": 4
     },
     {
         "romaji": "Magia Record: Mahou Shoujo Madoka☆Magica Gaiden 2nd Season - Kakusei Zenya",
@@ -9848,7 +9982,8 @@
             "Magia Record: Puella Magi Madoka Magica Side Story Final Season - The Dawn of the Ephemeral Dream",
             "Magia Record: Mahou Shoujo Madoka☆Magica Gaiden Final Season - Asaki Yume no Akatsuki"
         ],
-        "start_sample": 59
+        "start_sample": 59,
+        "round": 6
     },
     {
         "romaji": "Magic Kaito: Kid the Phantom Thief",
@@ -9919,12 +10054,13 @@
             3
         ],
         "alts": [
+            "Detective Conan",
             "Meitantei Conan",
-            "Magic Kaito",
             "Case Closed",
-            "Detective Conan"
+            "Magic Kaito"
         ],
-        "start_sample": 26
+        "start_sample": 26,
+        "round": 2
     },
     {
         "romaji": "Mahou Shoujo Lyrical Nanoha StrikerS",
@@ -10020,7 +10156,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 16
+        "start_sample": 16,
+        "round": 2
     },
     {
         "romaji": "Mahou Shoujo Lyrical Nanoha StrikerS",
@@ -10115,7 +10252,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 7
+        "start_sample": 7,
+        "round": 3
     },
     {
         "romaji": "Mahou Shoujo Nante Mou Ii desu kara.",
@@ -10195,7 +10333,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 11
+        "start_sample": 11,
+        "round": 2
     },
     {
         "romaji": "Mahoutsukai no Yome",
@@ -10282,7 +10421,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 97
+        "start_sample": 97,
+        "round": 5
     },
     {
         "romaji": "Mai no Mahou to Katei no Hi",
@@ -10332,8 +10472,8 @@
             "oolli"
         ],
         "lives_taken_flat": [
-            "furlain",
-            "serozero"
+            "serozero",
+            "furlain"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -10341,7 +10481,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 40
+        "start_sample": 40,
+        "round": 4
     },
     {
         "romaji": "Maou 2099",
@@ -10416,7 +10557,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 7
+        "start_sample": 7,
+        "round": 3
     },
     {
         "romaji": "Maria-sama ga Miteru: Haru",
@@ -10488,7 +10630,8 @@
         "alts": [
             "Maria Watches Over Us: Printemps"
         ],
-        "start_sample": 34
+        "start_sample": 34,
+        "round": 3
     },
     {
         "romaji": "Mashiro-iro Symphony: The Color of Lovers",
@@ -10557,7 +10700,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 0
+        "start_sample": 0,
+        "round": 6
     },
     {
         "romaji": "Mawaru Penguindrum",
@@ -10645,7 +10789,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 42
+        "start_sample": 42,
+        "round": 3
     },
     {
         "romaji": "Mayo Chiki!",
@@ -10719,7 +10864,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 0
+        "start_sample": 0,
+        "round": 3
     },
     {
         "romaji": "Mayo Elle Otokonoko",
@@ -10784,7 +10930,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 45
+        "start_sample": 45,
+        "round": 1
     },
     {
         "romaji": "Megami \"Isekai Tensei Nani ni Naritai desu ka\" Ore \"Yuusha no Rokkotsu de\"",
@@ -10860,7 +11007,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 4
+        "start_sample": 4,
+        "round": 1
     },
     {
         "romaji": "Meiji Tokyo Renka",
@@ -10928,7 +11076,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 49
+        "start_sample": 49,
+        "round": 5
     },
     {
         "romaji": "Meitantei Conan: Senritsu no Full Score",
@@ -10994,7 +11143,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 29
+        "start_sample": 29,
+        "round": 2
     },
     {
         "romaji": "Mekakucity Actors",
@@ -11062,9 +11212,9 @@
             "neoburnz"
         ],
         "lives_taken_flat": [
-            "chris",
             "jakemonkey",
-            "potassiumf"
+            "potassiumf",
+            "chris"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -11073,7 +11223,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 2
+        "start_sample": 2,
+        "round": 1
     },
     {
         "romaji": "Mermaid Melody: Pichi Pichi Pitch",
@@ -11150,7 +11301,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 54
+        "start_sample": 54,
+        "round": 4
     },
     {
         "romaji": "Metal Fight Beyblade",
@@ -11211,10 +11363,10 @@
             "notArz"
         ],
         "lives_taken_flat": [
-            "ilffam",
-            "notarz",
             "progenitor",
-            "dovixx"
+            "dovixx",
+            "ilffam",
+            "notarz"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -11224,7 +11376,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 10
+        "start_sample": 10,
+        "round": 3
     },
     {
         "romaji": "Metropolis",
@@ -11292,8 +11445,8 @@
             "oolli"
         ],
         "lives_taken_flat": [
-            "oolli",
             "serozero",
+            "oolli",
             "miiarad"
         ],
         "lives_saved_flat": [],
@@ -11305,7 +11458,8 @@
         "alts": [
             "Osamu Tezuka's Metropolis"
         ],
-        "start_sample": 152
+        "start_sample": 152,
+        "round": 6
     },
     {
         "romaji": "MF Ghost 3rd Season",
@@ -11359,7 +11513,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 28
+        "start_sample": 28,
+        "round": 6
     },
     {
         "romaji": "Midara na Ao-chan wa Benkyou ga Dekinai",
@@ -11431,7 +11586,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 35
+        "start_sample": 35,
+        "round": 5
     },
     {
         "romaji": "Mirai Koushi Harima SACLA",
@@ -11500,7 +11656,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 35
+        "start_sample": 35,
+        "round": 1
     },
     {
         "romaji": "Monogatari Series: Off & Monster Season",
@@ -11588,7 +11745,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 11
+        "start_sample": 11,
+        "round": 5
     },
     {
         "romaji": "Monster",
@@ -11680,7 +11838,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 37
+        "start_sample": 37,
+        "round": 6
     },
     {
         "romaji": "Mushoku Tensei II: Isekai Ittara Honki Dasu",
@@ -11743,7 +11902,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 8
+        "start_sample": 8,
+        "round": 6
     },
     {
         "romaji": "Naka no Hito Genome [Jikkyouchuu]",
@@ -11804,7 +11964,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 42
+        "start_sample": 42,
+        "round": 1
     },
     {
         "romaji": "Nanatsu no Taizai: Seisen no Shirushi",
@@ -11885,7 +12046,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 43
+        "start_sample": 43,
+        "round": 4
     },
     {
         "romaji": "Nejimaki Seirei Senki: Tenkyou no Alderamin",
@@ -11958,7 +12120,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 7
+        "start_sample": 7,
+        "round": 2
     },
     {
         "romaji": "Nihon e Youkoso Elf-san.",
@@ -12038,7 +12201,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 9
+        "start_sample": 9,
+        "round": 2
     },
     {
         "romaji": "Ninja Kamui",
@@ -12110,7 +12274,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 29
+        "start_sample": 29,
+        "round": 6
     },
     {
         "romaji": "Nukitashi the Animation",
@@ -12187,7 +12352,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 12
+        "start_sample": 12,
+        "round": 4
     },
     {
         "romaji": "Okusama ga Seitokaichou!",
@@ -12258,7 +12424,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 9
+        "start_sample": 9,
+        "round": 5
     },
     {
         "romaji": "On Your Mark",
@@ -12332,7 +12499,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 175
+        "start_sample": 175,
+        "round": 3
     },
     {
         "romaji": "One Piece: Jango no Dance Carnival",
@@ -12402,7 +12570,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 28
+        "start_sample": 28,
+        "round": 3
     },
     {
         "romaji": "One Room, Hiatari Futsuu, Tenshi-tsuki.",
@@ -12471,7 +12640,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 13
+        "start_sample": 13,
+        "round": 1
     },
     {
         "romaji": "Oomuro-ke",
@@ -12543,7 +12713,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 52
+        "start_sample": 52,
+        "round": 3
     },
     {
         "romaji": "Ooya-san wa Shishunki!",
@@ -12609,7 +12780,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 7
+        "start_sample": 7,
+        "round": 3
     },
     {
         "romaji": "Ore dake Level Up na Ken: Arise from the Shadow",
@@ -12676,7 +12848,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 17
+        "start_sample": 17,
+        "round": 3
     },
     {
         "romaji": "Ore dake Level Up na Ken: Arise from the Shadow",
@@ -12744,8 +12917,8 @@
             "notArz"
         ],
         "lives_taken_flat": [
-            "neoburnz",
-            "remielledan"
+            "remielledan",
+            "neoburnz"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -12753,7 +12926,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 27
+        "start_sample": 27,
+        "round": 4
     },
     {
         "romaji": "Oshare Majo Love and Berry: Shiawase no Mahou",
@@ -12816,7 +12990,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 2
+        "start_sample": 2,
+        "round": 3
     },
     {
         "romaji": "Overtake!",
@@ -12888,7 +13063,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 23
+        "start_sample": 23,
+        "round": 2
     },
     {
         "romaji": "Overtake!",
@@ -12965,7 +13141,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 22
+        "start_sample": 22,
+        "round": 2
     },
     {
         "romaji": "Overtake!",
@@ -13040,7 +13217,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 27
+        "start_sample": 27,
+        "round": 6
     },
     {
         "romaji": "Pandora Hearts",
@@ -13100,7 +13278,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 143
+        "start_sample": 143,
+        "round": 5
     },
     {
         "romaji": "Papillon Rose: New Season",
@@ -13167,7 +13346,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 38
+        "start_sample": 38,
+        "round": 1
     },
     {
         "romaji": "Paradox Live The Animation",
@@ -13245,7 +13425,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 24
+        "start_sample": 24,
+        "round": 3
     },
     {
         "romaji": "Paradox Live The Animation",
@@ -13308,8 +13489,8 @@
             "oolli"
         ],
         "lives_taken_flat": [
-            "neoburnz",
-            "remielledan"
+            "remielledan",
+            "neoburnz"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -13317,7 +13498,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 42
+        "start_sample": 42,
+        "round": 6
     },
     {
         "romaji": "Paripi Koumei",
@@ -13401,10 +13583,11 @@
             3
         ],
         "alts": [
-            "Ya Boy Kongming!: Road to Summer Sonia",
-            "Paripi Koumei: Road to Summer Sonia"
+            "Paripi Koumei: Road to Summer Sonia",
+            "Ya Boy Kongming!: Road to Summer Sonia"
         ],
-        "start_sample": 37
+        "start_sample": 37,
+        "round": 5
     },
     {
         "romaji": "Persona 5 the Animation",
@@ -13474,7 +13657,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 0
+        "start_sample": 0,
+        "round": 4
     },
     {
         "romaji": "Pia Carrot e Youkoso!!: Sayaka no Koi Monogatari",
@@ -13537,7 +13721,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 16
+        "start_sample": 16,
+        "round": 6
     },
     {
         "romaji": "Piano no Mori",
@@ -13597,7 +13782,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 18
+        "start_sample": 18,
+        "round": 4
     },
     {
         "romaji": "Pocket Monsters: Advance Generation - Rekkuu no Houmonsha Deoxys",
@@ -13665,7 +13851,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 68
+        "start_sample": 68,
+        "round": 3
     },
     {
         "romaji": "PriPara",
@@ -13736,7 +13923,8 @@
             "Gekijouban PriPara: Mi~nna Atsumare! Prism☆Tours",
             "Idol Time PriPara"
         ],
-        "start_sample": 1
+        "start_sample": 1,
+        "round": 1
     },
     {
         "romaji": "Qualidea Code",
@@ -13802,7 +13990,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 50
+        "start_sample": 50,
+        "round": 4
     },
     {
         "romaji": "Rainbow Finder: Tokimeki wa, Sugu Soba ni.",
@@ -13868,7 +14057,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 63
+        "start_sample": 63,
+        "round": 6
     },
     {
         "romaji": "Re:Creators",
@@ -13954,7 +14144,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 7
+        "start_sample": 7,
+        "round": 5
     },
     {
         "romaji": "Re:␣Hamatora",
@@ -14012,7 +14203,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 24
+        "start_sample": 24,
+        "round": 1
     },
     {
         "romaji": "Rewrite",
@@ -14083,7 +14275,8 @@
         "alts": [
             "Rewrite 2nd Season"
         ],
-        "start_sample": 41
+        "start_sample": 41,
+        "round": 1
     },
     {
         "romaji": "Romeo no Aoi Sora",
@@ -14159,7 +14352,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 10
+        "start_sample": 10,
+        "round": 3
     },
     {
         "romaji": "Rosario to Vampire Capu2",
@@ -14225,7 +14419,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 19
+        "start_sample": 19,
+        "round": 5
     },
     {
         "romaji": "Saikyou Tank no Meikyuu Kouryaku: Tairyoku 9999 no Rare Skill Mochi Tank, Yuusha Party o Tsuihou sareru",
@@ -14293,7 +14488,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 17
+        "start_sample": 17,
+        "round": 6
     },
     {
         "romaji": "Sakura Taisen",
@@ -14370,7 +14566,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 46
+        "start_sample": 46,
+        "round": 1
     },
     {
         "romaji": "Sansha Sanyou",
@@ -14433,7 +14630,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 72
+        "start_sample": 72,
+        "round": 4
     },
     {
         "romaji": "School Days",
@@ -14513,7 +14711,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 27
+        "start_sample": 27,
+        "round": 5
     },
     {
         "romaji": "Seishun Buta Yarou wa Santa Claus no Yume o Minai",
@@ -14579,7 +14778,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 0
+        "start_sample": 0,
+        "round": 4
     },
     {
         "romaji": "Selector Infected WIXOSS",
@@ -14651,7 +14851,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 51
+        "start_sample": 51,
+        "round": 1
     },
     {
         "romaji": "Senki Zesshou Symphogear G",
@@ -14739,7 +14940,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 13
+        "start_sample": 13,
+        "round": 4
     },
     {
         "romaji": "Senki Zesshou Symphogear XV",
@@ -14839,7 +15041,8 @@
         "alts": [
             "Senki Zesshou Symphogear AXZ"
         ],
-        "start_sample": 54
+        "start_sample": 54,
+        "round": 6
     },
     {
         "romaji": "Shikkakumon no Saikyou Kenja",
@@ -14915,7 +15118,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 10
+        "start_sample": 10,
+        "round": 6
     },
     {
         "romaji": "Shin Kyuuseishu Densetsu Hokuto no Ken: Yuria-den",
@@ -14975,7 +15179,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 226
+        "start_sample": 226,
+        "round": 5
     },
     {
         "romaji": "Shin no Nakama ja Nai to Yuusha no Party o Oidasareta node, Henkyou de Slow Life Suru Koto ni Shimashita",
@@ -15061,10 +15266,11 @@
             3
         ],
         "alts": [
-            "Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside Season 2",
-            "Shin no Nakama ja Nai to Yuusha no Party o Oidasareta node, Henkyou de Slow Life Suru Koto ni Shimashita 2nd"
+            "Shin no Nakama ja Nai to Yuusha no Party o Oidasareta node, Henkyou de Slow Life Suru Koto ni Shimashita 2nd",
+            "Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside Season 2"
         ],
-        "start_sample": 9
+        "start_sample": 9,
+        "round": 5
     },
     {
         "romaji": "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni Shinchou Sugiru",
@@ -15149,7 +15355,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 23
+        "start_sample": 23,
+        "round": 2
     },
     {
         "romaji": "Shinjiteita Nakama-tachi ni Dungeon Okuchi de Korosarekaketa ga Gift \"Mugen Gacha\" de Level 9999 no Nakama-tachi o Te ni Irete Moto Party Member to Sekai ni Fukushuu & \"Zamaa!\" Shimasu!",
@@ -15226,7 +15433,8 @@
         "alts": [
             "My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!"
         ],
-        "start_sample": 64
+        "start_sample": 64,
+        "round": 3
     },
     {
         "romaji": "Shiunji-ke no Kodomo-tachi",
@@ -15299,7 +15507,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 24
+        "start_sample": 24,
+        "round": 5
     },
     {
         "romaji": "Shokugeki no Souma: Shin no Sara",
@@ -15373,7 +15582,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 2
+        "start_sample": 2,
+        "round": 5
     },
     {
         "romaji": "Shoujo Shuumatsu Ryokou",
@@ -15454,7 +15664,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 95
+        "start_sample": 95,
+        "round": 2
     },
     {
         "romaji": "Shoujo☆Kageki Revue Starlight: Rondo Rondo Rondo",
@@ -15537,10 +15748,11 @@
             2
         ],
         "alts": [
-            "Shoujo☆Kageki Revue Starlight",
-            "Revue Starlight"
+            "Revue Starlight",
+            "Shoujo☆Kageki Revue Starlight"
         ],
-        "start_sample": 148
+        "start_sample": 148,
+        "round": 1
     },
     {
         "romaji": "Shuumatsu Nani Shitemasu ka? Isogashii desu ka? Sukutte Moratte Ii desu ka?",
@@ -15624,7 +15836,8 @@
         "alts": [
             "Sukasuka"
         ],
-        "start_sample": 3
+        "start_sample": 3,
+        "round": 5
     },
     {
         "romaji": "Shuumatsu Train Doko e Iku?",
@@ -15714,7 +15927,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 2
+        "start_sample": 2,
+        "round": 1
     },
     {
         "romaji": "Sousei no Onmyouji",
@@ -15790,7 +16004,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 18
+        "start_sample": 18,
+        "round": 1
     },
     {
         "romaji": "Sousei no Onmyouji",
@@ -15874,7 +16089,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 37
+        "start_sample": 37,
+        "round": 5
     },
     {
         "romaji": "Spy × Family",
@@ -15975,7 +16191,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 10
+        "start_sample": 10,
+        "round": 2
     },
     {
         "romaji": "Star Driver: Kagayaki no Takuto",
@@ -16053,7 +16270,8 @@
         "alts": [
             "Star Driver the Movie"
         ],
-        "start_sample": 54
+        "start_sample": 54,
+        "round": 2
     },
     {
         "romaji": "Stella no Mahou",
@@ -16114,9 +16332,9 @@
             "notArz"
         ],
         "lives_taken_flat": [
-            "hakohoka",
+            "remielledan",
             "neoburnz",
-            "remielledan"
+            "hakohoka"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -16125,7 +16343,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 49
+        "start_sample": 49,
+        "round": 3
     },
     {
         "romaji": "Super Mario Brothers: Peach-hime Kyuushutsu Daisakusen",
@@ -16189,7 +16408,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 39
+        "start_sample": 39,
+        "round": 1
     },
     {
         "romaji": "Super Real Mahjong: Mahjong Battle Scramble - Konran-teki Sento Mahjong",
@@ -16251,7 +16471,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 9
+        "start_sample": 9,
+        "round": 3
     },
     {
         "romaji": "Super Real Mahjong: Miki Kasumi Shouko no Hajimemashite",
@@ -16315,7 +16536,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 80
+        "start_sample": 80,
+        "round": 2
     },
     {
         "romaji": "Tamako Love Story",
@@ -16370,8 +16592,8 @@
             "oolli"
         ],
         "lives_taken_flat": [
-            "oolli",
-            "furlain"
+            "furlain",
+            "oolli"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -16379,7 +16601,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 37
+        "start_sample": 37,
+        "round": 2
     },
     {
         "romaji": "Tamayura: Sotsugyou Shashin Dai 4-bu - Ashita",
@@ -16437,7 +16660,8 @@
         "lives_saved_flat": [],
         "correct_teams_flat": [],
         "alts": [],
-        "start_sample": 92
+        "start_sample": 92,
+        "round": 3
     },
     {
         "romaji": "Tate no Yuusha no Nariagari",
@@ -16538,7 +16762,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 10
+        "start_sample": 10,
+        "round": 2
     },
     {
         "romaji": "Tenka Hyakken: Meiji-kan e Youkoso!",
@@ -16601,7 +16826,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 65
+        "start_sample": 65,
+        "round": 1
     },
     {
         "romaji": "Tensai Ouji no Akaji Kokka Saisei Jutsu",
@@ -16677,7 +16903,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 30
+        "start_sample": 30,
+        "round": 5
     },
     {
         "romaji": "Tensei shitara Slime Datta Ken: Coleus no Yume",
@@ -16760,7 +16987,8 @@
         "alts": [
             "Tensura: Coleus no Yume"
         ],
-        "start_sample": 15
+        "start_sample": 15,
+        "round": 3
     },
     {
         "romaji": "Terra Live",
@@ -16827,72 +17055,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 5
-    },
-    {
-        "romaji": "The iDOLM@STER Cinderella Girls: Anytime, Anywhere with Cinderella.",
-        "english": "The iDOLM@STER Cinderella Girls",
-        "song": "Absolute NIne",
-        "artist_raw": "new generations",
-        "artist_arr": [
-            "new generations"
-        ],
-        "composer": "hisakuni",
-        "arranger": "hisakuni",
-        "type": "Insert",
-        "chanting": "No",
-        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=23881",
-        "anime_type": "Special",
-        "vintage": "Winter 2016",
-        "genres_raw": [
-            "Music",
-            "Slice of Life"
-        ],
-        "tags_raw": [
-            "Idol",
-            "Acting"
-        ],
-        "difficulty": "25.90",
-        "video_url": "https://eudist.animemusicquiz.com/1llhi0.mp3",
-        "guessers_flat": [
-            "Keysha",
-            "RemielleDan",
-            "PotassiumF",
-            "Bommie",
-            "neoburnz"
-        ],
-        "guessers_hover": [
-            "Team neoburnz: neoburnz (8.29), Bommie (11.99), RemielleDan (13.24)",
-            "Team Jakemonkey: PotassiumF (11.51), Keysha (2.85)"
-        ],
-        "listers_flat": [
-            "Keysha"
-        ],
-        "listers_hover": [
-            "Team Jakemonkey: Keysha",
-            "Team neoburnz: None"
-        ],
-        "room_players": [
-            "Bommie",
-            "Chris",
-            "HakoHoka",
-            "Jakemonkey",
-            "Keysha",
-            "PotassiumF",
-            "RemielleDan",
-            "neoburnz"
-        ],
-        "lives_taken_flat": [],
-        "lives_saved_flat": [],
-        "correct_teams_flat": [
-            3,
-            2,
-            3,
-            2,
-            2
-        ],
-        "alts": [],
-        "start_sample": 2
+        "start_sample": 5,
+        "round": 2
     },
     {
         "romaji": "The iDOLM@STER Cinderella Girls: Anytime, Anywhere with Cinderella.",
@@ -16962,7 +17126,74 @@
             1
         ],
         "alts": [],
-        "start_sample": 37
+        "start_sample": 37,
+        "round": 1
+    },
+    {
+        "romaji": "The iDOLM@STER Cinderella Girls: Anytime, Anywhere with Cinderella.",
+        "english": "The iDOLM@STER Cinderella Girls",
+        "song": "Absolute NIne",
+        "artist_raw": "new generations",
+        "artist_arr": [
+            "new generations"
+        ],
+        "composer": "hisakuni",
+        "arranger": "hisakuni",
+        "type": "Insert",
+        "chanting": "No",
+        "ann_url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=23881",
+        "anime_type": "Special",
+        "vintage": "Winter 2016",
+        "genres_raw": [
+            "Music",
+            "Slice of Life"
+        ],
+        "tags_raw": [
+            "Idol",
+            "Acting"
+        ],
+        "difficulty": "25.90",
+        "video_url": "https://eudist.animemusicquiz.com/1llhi0.mp3",
+        "guessers_flat": [
+            "Keysha",
+            "RemielleDan",
+            "PotassiumF",
+            "Bommie",
+            "neoburnz"
+        ],
+        "guessers_hover": [
+            "Team neoburnz: neoburnz (8.29), Bommie (11.99), RemielleDan (13.24)",
+            "Team Jakemonkey: PotassiumF (11.51), Keysha (2.85)"
+        ],
+        "listers_flat": [
+            "Keysha"
+        ],
+        "listers_hover": [
+            "Team Jakemonkey: Keysha",
+            "Team neoburnz: None"
+        ],
+        "room_players": [
+            "Bommie",
+            "Chris",
+            "HakoHoka",
+            "Jakemonkey",
+            "Keysha",
+            "PotassiumF",
+            "RemielleDan",
+            "neoburnz"
+        ],
+        "lives_taken_flat": [],
+        "lives_saved_flat": [],
+        "correct_teams_flat": [
+            3,
+            2,
+            3,
+            2,
+            2
+        ],
+        "alts": [],
+        "start_sample": 2,
+        "round": 2
     },
     {
         "romaji": "The iDOLM@STER Movie: Kagayaki no Mukougawa e!",
@@ -17039,7 +17270,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 43
+        "start_sample": 43,
+        "round": 2
     },
     {
         "romaji": "Toaru Kagaku no Accelerator",
@@ -17109,7 +17341,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 47
+        "start_sample": 47,
+        "round": 2
     },
     {
         "romaji": "Toaru Kagaku no Railgun T",
@@ -17179,7 +17412,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 61
+        "start_sample": 61,
+        "round": 2
     },
     {
         "romaji": "Trapezium",
@@ -17252,7 +17486,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 58
+        "start_sample": 58,
+        "round": 5
     },
     {
         "romaji": "Tsubasa Chronicle",
@@ -17316,7 +17551,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 10
+        "start_sample": 10,
+        "round": 1
     },
     {
         "romaji": "Tsue to Tsurugi no Wistoria Season 2",
@@ -17395,7 +17631,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 42
+        "start_sample": 42,
+        "round": 5
     },
     {
         "romaji": "Uchuu no Hou: Elohim-hen",
@@ -17448,7 +17685,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 36
+        "start_sample": 36,
+        "round": 2
     },
     {
         "romaji": "Uma Musume: Cinderella Gray",
@@ -17527,7 +17765,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 11
+        "start_sample": 11,
+        "round": 4
     },
     {
         "romaji": "Uma Musume: Pretty Derby",
@@ -17610,7 +17849,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 16
+        "start_sample": 16,
+        "round": 5
     },
     {
         "romaji": "Uma Musume: Pretty Derby Season 3",
@@ -17686,7 +17926,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 105
+        "start_sample": 105,
+        "round": 3
     },
     {
         "romaji": "Uma Musume: Pretty Derby Season 3",
@@ -17754,7 +17995,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 94
+        "start_sample": 94,
+        "round": 3
     },
     {
         "romaji": "Umayuru",
@@ -17828,7 +18070,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 1
+        "start_sample": 1,
+        "round": 3
     },
     {
         "romaji": "Undead Girl Murder Farce",
@@ -17917,7 +18160,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 21
+        "start_sample": 21,
+        "round": 1
     },
     {
         "romaji": "UniteUp!",
@@ -17982,7 +18226,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 24
+        "start_sample": 24,
+        "round": 2
     },
     {
         "romaji": "Ushiro no Shoumen Kamui-san",
@@ -18052,7 +18297,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 1
+        "start_sample": 1,
+        "round": 3
     },
     {
         "romaji": "Uta no☆Prince-sama♪Maji Love Legend Star",
@@ -18115,8 +18361,8 @@
             "neoburnz"
         ],
         "lives_taken_flat": [
-            "neoburnz",
-            "remielledan"
+            "remielledan",
+            "neoburnz"
         ],
         "lives_saved_flat": [],
         "correct_teams_flat": [
@@ -18124,7 +18370,8 @@
             2
         ],
         "alts": [],
-        "start_sample": 55
+        "start_sample": 55,
+        "round": 2
     },
     {
         "romaji": "Violet Evergarden Gaiden: Eien to Jidou Shuki Ningyou",
@@ -18206,7 +18453,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 242
+        "start_sample": 242,
+        "round": 4
     },
     {
         "romaji": "ViVid Strike!",
@@ -18291,7 +18539,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 31
+        "start_sample": 31,
+        "round": 5
     },
     {
         "romaji": "Vivy: Fluorite Eye's Song",
@@ -18384,7 +18633,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 11
+        "start_sample": 11,
+        "round": 4
     },
     {
         "romaji": "Wake Up, Girls!",
@@ -18452,7 +18702,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 2
+        "start_sample": 2,
+        "round": 6
     },
     {
         "romaji": "Watashi no Shiawase na Kekkon",
@@ -18526,7 +18777,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 56
+        "start_sample": 56,
+        "round": 1
     },
     {
         "romaji": "World Dai Star",
@@ -18597,7 +18849,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 34
+        "start_sample": 34,
+        "round": 2
     },
     {
         "romaji": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 3rd Season",
@@ -18687,7 +18940,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 36
+        "start_sample": 36,
+        "round": 1
     },
     {
         "romaji": "Yozakura-san Chi no Daisakusen",
@@ -18764,7 +19018,8 @@
             1
         ],
         "alts": [],
-        "start_sample": 23
+        "start_sample": 23,
+        "round": 4
     },
     {
         "romaji": "Zan Sayonara Zetsubou Sensei",
@@ -18830,7 +19085,8 @@
             4
         ],
         "alts": [],
-        "start_sample": 3
+        "start_sample": 3,
+        "round": 5
     },
     {
         "romaji": "Zankyou no Terror",
@@ -18911,7 +19167,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 65
+        "start_sample": 65,
+        "round": 4
     },
     {
         "romaji": "Zero no Tsukaima: Princess no Rondo",
@@ -18983,7 +19240,8 @@
             3
         ],
         "alts": [],
-        "start_sample": 11
+        "start_sample": 11,
+        "round": 3
     },
     {
         "romaji": "Zoids Wild",
@@ -19044,6 +19302,7 @@
             4
         ],
         "alts": [],
-        "start_sample": 64
+        "start_sample": 64,
+        "round": 6
     }
 ]

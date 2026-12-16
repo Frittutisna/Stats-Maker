@@ -2,39 +2,95 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Tour Dashboard</title>
         <link rel="stylesheet" href="styles.css">
         <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     </head>
     <body class="p-5 select-none">
+        <script>try{if(localStorage.getItem('hakoTheme')==='dark')document.body.classList.add('dark-mode');}catch(e){}</script>
         <div id="customJsTooltip"></div>
-        <h2 id="dashboardTitle" class="text-4xl text-center font-bold">Tour Dashboard</h2>
+        <h2 id="dashboardTitle" class="text-2xl sm:text-4xl text-center font-bold">Tour Dashboard</h2>
         <div class="relative flex justify-center mb-1 z-50">
-            <button id="archiveDropdownToggle" class="text-xl text-center font-bold cursor-pointer select-none" onclick="toggleArchiveDropdown(event)">
+            <button id="archiveDropdownToggle" class="text-base sm:text-xl text-center font-bold cursor-pointer select-none" onclick="toggleArchiveDropdown(event)">
                 <span id="lastUpdatedSubtitleText">Last updated: Some time ago</span> <span class="text-[15px] align-middle">▼</span>
             </button>
             <div id="archiveDropdown" class="absolute top-full mt-1 bg-white border shadow-md flex-col hidden max-h-[300px] overflow-y-auto text-sm min-w-[100px]"></div>
         </div>
-        <div id="tabContainer" class="border-b flex justify-center mb-1">
-            <button id="darkModeToggleBtn" class="tab-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleDarkMode()">⦿</button>
-            <button id="langToggleBtn" class="tab-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleSearchLanguage()">JP</button>
-            <button class="tab-btn active-tab" onclick="switchDashboardTab(event, 'player-tab')">Player</button>
-            <button id="tourTabBtn" class="tab-btn" onclick="switchDashboardTab(event, 'tour-tab')">Tour</button>
+        <div id="roundSelectionRow" class="relative hidden flex-wrap items-center justify-center gap-1 mb-1 z-40 text-sm sm:text-base select-none">
+            <button id="roundModeAllBtn" class="round-mode-btn active-round-mode" onclick="selectRoundMode('all')">All</button>
+            <div class="relative inline-flex items-center">
+                <button id="roundModeAtBtn" class="round-mode-btn" onclick="selectRoundMode('at')">At</button>
+                <div id="roundAtPicker" class="relative hidden ml-1">
+                    <button id="roundAtToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundAtDropdown')">
+                        <span id="roundAtLabel">R1</span> <span class="text-[10px]">▼</span>
+                    </button>
+                    <div id="roundAtDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                </div>
+            </div>
+            <div class="relative inline-flex items-center">
+                <button id="roundModeBeforeBtn" class="round-mode-btn" onclick="selectRoundMode('before')">Before</button>
+                <div id="roundBeforePicker" class="relative hidden ml-1">
+                    <button id="roundBeforeToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundBeforeDropdown')">
+                        <span id="roundBeforeLabel">R3</span> <span class="text-[10px]">▼</span>
+                    </button>
+                    <div id="roundBeforeDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                </div>
+            </div>
+            <div class="relative inline-flex items-center">
+                <button id="roundModeAfterBtn" class="round-mode-btn" onclick="selectRoundMode('after')">After</button>
+                <div id="roundAfterPicker" class="relative hidden ml-1">
+                    <button id="roundAfterToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundAfterDropdown')">
+                        <span id="roundAfterLabel">R1</span> <span class="text-[10px]">▼</span>
+                    </button>
+                    <div id="roundAfterDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                </div>
+            </div>
+            <div class="relative inline-flex items-center">
+                <button id="roundModeBetweenBtn" class="round-mode-btn" onclick="selectRoundMode('between')">Between</button>
+                <div id="roundBetweenPicker" class="hidden items-center gap-1 ml-1">
+                    <div class="relative">
+                        <button id="roundBetweenStartToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundBetweenStartDropdown')">
+                            <span id="roundBetweenStartLabel">R2</span> <span class="text-[10px]">▼</span>
+                        </button>
+                        <div id="roundBetweenStartDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                    </div>
+                    <span class="font-bold">and</span>
+                    <div class="relative">
+                        <button id="roundBetweenEndToggle" class="round-picker-btn" onclick="toggleRoundDropdown(event, 'roundBetweenEndDropdown')">
+                            <span id="roundBetweenEndLabel">R3</span> <span class="text-[10px]">▼</span>
+                        </button>
+                        <div id="roundBetweenEndDropdown" class="round-dropdown absolute left-0 top-full mt-0.5 bg-white border shadow-md flex-col hidden max-h-[200px] overflow-y-auto min-w-full z-50"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="tabContainer" class="border-b flex flex-wrap justify-center mb-1">
+            <button id="darkModeToggleBtn" class="tab-btn tab-icon-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleDarkMode()">⦿</button>
+            <button id="langToggleBtn" class="tab-btn tab-icon-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleSearchLanguage()">JP</button>
+            <div id="mobileTabDropdownWrapper" class="relative hidden">
+                <button id="mobileTabDropdownToggle" class="tab-btn active-tab" onclick="toggleMobileTabDropdown(event)">
+                    <span id="mobileActiveTabLabel">Player</span> <span class="text-[11px] align-middle">▼</span>
+                </button>
+                <div id="mobileTabDropdown" class="absolute top-full left-0 mt-1 bg-white border shadow-md flex-col hidden w-full whitespace-nowrap text-sm z-50"></div>
+            </div>
+            <button class="tab-btn desktop-tab-btn active-tab" onclick="switchDashboardTab(event, 'player-tab')">Player</button>
+            <button id="tourTabBtn" class="tab-btn desktop-tab-btn" onclick="switchDashboardTab(event, 'tour-tab')">Tour</button>
             <div id="globalHelpWrapper" class="relative">
-                <button class="tab-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleGlobalHelp(event)">?</button>
-                <div id="playerGuideDropdown" class="bg-white border p-4 w-[500px] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
-                <div id="tierGuideDropdown" class="bg-white border p-4 w-[450px] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
-                <div id="guessGuideDropdown" class="bg-white border p-4 w-[450px] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
-                <div id="songGuideDropdown" class="bg-white border p-4 w-[450px] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
-                <div id="searchGuideDropdown" class="bg-white border p-4 w-[450px] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
-                <div id="quizGuideDropdown" class="bg-white border p-4 w-[450px] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
+                <button class="tab-btn tab-icon-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleGlobalHelp(event)">?</button>
+                <div id="playerGuideDropdown" class="bg-white border p-4 w-[500px] max-w-[calc(100vw-16px)] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
+                <div id="tierGuideDropdown" class="bg-white border p-4 w-[450px] max-w-[calc(100vw-16px)] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
+                <div id="guessGuideDropdown" class="bg-white border p-4 w-[450px] max-w-[calc(100vw-16px)] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
+                <div id="songGuideDropdown" class="bg-white border p-4 w-[450px] max-w-[calc(100vw-16px)] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
+                <div id="searchGuideDropdown" class="bg-white border p-4 w-[450px] max-w-[calc(100vw-16px)] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
+                <div id="quizGuideDropdown" class="bg-white border p-4 w-[450px] max-w-[calc(100vw-16px)] absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black"></div>
             </div>
             <div id="globalGearWrapper" class="relative">
-                <button class="tab-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleGlobalGear(event)">⚙</button>
-                <div class="absolute left-[40px] top-0 flex gap-0">
-                    <button id="globalQuizPauseBtn" class="tab-btn hidden" style="width: 40px; background-color: black; color: white;" onclick="toggleQuizPause()">❚❚</button>
-                    <button id="globalQuizReturnBtn" class="tab-btn hidden" style="width: 40px; background-color: black; color: white;" onclick="exitQuizEngine()">◀</button>
+                <button class="tab-btn tab-icon-btn" style="width: 40px; background-color: black; color: white;" onclick="toggleGlobalGear(event)">⚙</button>
+                <div class="quiz-controls-floating absolute left-[40px] top-0 flex gap-0">
+                    <button id="globalQuizPauseBtn" class="tab-btn tab-icon-btn hidden" style="width: 40px; background-color: black; color: white;" onclick="toggleQuizPause()">❚❚</button>
+                    <button id="globalQuizReturnBtn" class="tab-btn tab-icon-btn hidden" style="width: 40px; background-color: black; color: white;" onclick="exitQuizEngine()">◀</button>
                 </div>
                 <div id="playerColumnSettingsDropdown" class="bg-white border p-4 min-w-44 absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black flex flex-col gap-1">
                     <div id="playerMetricModeSection" class="hidden">
@@ -105,11 +161,6 @@
                         <label class="flex items-center gap-1 cursor-pointer py-0.5"><input type="radio" name="guessDisplayRadio" value="RIG" class="accent-black">Rigs</label>
                         <label class="flex items-center gap-1 cursor-pointer py-0.5"><input type="radio" name="guessDisplayRadio" value="HIT" class="accent-black">Rigs Hit</label>
                     </div>
-                    <div class="mt-1">
-                        <p class="font-bold border-b pb-1 mb-1">Focus</p>
-                        <label class="flex items-center gap-1 cursor-pointer py-0.5"><input type="radio" name="guessFocusRadio" value="ON" class="accent-black">On</label>
-                        <label class="flex items-center gap-1 cursor-pointer py-0.5"><input type="radio" name="guessFocusRadio" value="OFF" checked class="accent-black">Off</label>
-                    </div>
                 </div>
                 <div id="quizSettingsDropdown" class="bg-white border p-4 min-w-36 max-w-xs absolute right-0 top-[32px] hidden z-50 shadow-md text-left text-xs text-black flex flex-col gap-1">
                     <label class="flex items-center gap-2 cursor-pointer border-b pb-2 mb-2 font-bold text-sm">
@@ -134,9 +185,11 @@
                 </div>
             </div>
             <div id="tour-tab" class="tab-content">
-                <div class="table-center-wrapper">
+                <div class="w-full overflow-x-auto block">
                     <table class="main-table" id="tourStatsTable"></table>
-                    <div id="teamTableSpacer" class="my-1"></div>
+                </div>
+                <div id="teamTableSpacer" class="my-1"></div>
+                <div class="w-full overflow-x-auto block">
                     <table class="main-table" id="teamStatsTable"></table>
                 </div>
             </div>
@@ -156,18 +209,18 @@
                 </div>
             </div>
             <div id="song-tab" class="tab-content">
-                <div class="max-w-[800px] mx-auto">
-                    <div id="plotlySongChart" style="width:800px; height:800px;"></div>
+                <div class="max-w-[800px] mx-auto w-full">
+                    <div id="plotlySongChart" class="chart-square-container"></div>
                 </div>
             </div>
             <div id="guess-tab" class="tab-content">
-                <div class="max-w-[800px] mx-auto pt-2">
+                <div class="max-w-[800px] mx-auto w-full pt-2">
                     <div>
                         <div id="guessChartContainer">
-                            <div id="plotlyGuessChart" style="width:800px; height:800px;"></div>
+                            <div id="plotlyGuessChart" class="chart-square-container"></div>
                         </div>
                         <div id="listChartContainer" class="hidden">
-                            <div id="plotlyListChart" style="width:800px; height:800px;"></div>
+                            <div id="plotlyListChart" class="chart-square-container"></div>
                         </div>
                     </div>
                 </div>
@@ -187,59 +240,68 @@
             </div>
             <div id="quiz-tab" class="tab-content">
                 <div class="max-w-[1000px] mx-auto text-black text-sm font-normal">
-                    <div id="quizSetupScreen" class="flex flex-col gap-0.5 max-w-[250px] mx-auto">
-                        <div class="grid grid-cols-3 gap-1 text-center font-bold text-[20px] select-none">
+                    <div id="quizSetupScreen" class="flex flex-col gap-0.5 max-w-[280px] mx-auto">
+                        <div class="grid grid-cols-2 gap-1 text-center font-bold text-[20px] select-none">
                             <div>Song</div>
-                            <div class="col-span-2">Time</div>
+                            <div>Time</div>
                         </div>
-                        <div class="grid grid-cols-3 gap-1 items-center">
+                        <div class="grid grid-cols-2 gap-1 items-center">
                             <input type="number" id="quizSongCountInput" min="5" value="35" class="w-full h-[25px] px-1 border text-center font-mono text-base">
-                            <input type="number" id="quizSoundTimeInput" min="1" max="60" value="20" class="w-full h-[25px] px-1 border text-center font-mono text-base">
-                            <input type="number" id="quizExtraTimeInput" min="0" max="60" value="0" class="w-full h-[25px] px-1 border text-center font-mono text-base">
+                            <div class="relative w-full">
+                                <button id="quizTimeSelect" data-value="20+0" class="w-full h-[25px] border bg-white focus:outline-black cursor-pointer hover:bg-black hover:text-white flex items-center justify-center gap-1 whitespace-nowrap" onclick="toggleQuizDropdown(event, 'quizTimeDropdown')">
+                                    <span id="quizTimeText">20+0</span><span class="text-[10px]">▼</span>
+                                </button>
+                                <div id="quizTimeDropdown" class="absolute left-0 top-[25px] w-full bg-white border shadow-md flex flex-col hidden z-50 text-sm">
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizTimeSelect', 'quizTimeText', '5+0', '5+0', 'quizTimeDropdown', event)">5+0</button>
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizTimeSelect', 'quizTimeText', '2+8', '2+8', 'quizTimeDropdown', event)">2+8</button>
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizTimeSelect', 'quizTimeText', '15+0', '15+0', 'quizTimeDropdown', event)">15+0</button>
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white cursor-pointer" onclick="selectQuizDropdownOption('quizTimeSelect', 'quizTimeText', '20+0', '20+0', 'quizTimeDropdown', event)">20+0</button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="grid grid-cols-3 gap-1 text-center font-bold text-[20px] select-none">
+                        <div class="grid grid-cols-2 gap-1 text-center font-bold text-[20px] select-none">
                             <div>Sample</div>
-                            <div class="col-span-2">Mode</div>
+                            <div>Mode</div>
                         </div>
-                        <div class="grid grid-cols-3 gap-1 items-center">
-                        <div class="relative w-full">
-                            <button id="quizSampleSelect" data-value="actual" class="w-full h-[25px] border bg-white focus:outline-black cursor-pointer hover:bg-black hover:text-white flex items-center justify-center gap-1" onclick="toggleQuizDropdown(event, 'quizSampleDropdown')">
-                                <span id="quizSampleText">Actual</span><span class="text-[10px]">▼</span>
-                            </button>
-                            <div id="quizSampleDropdown" class="absolute left-0 top-[25px] w-full bg-white border shadow-md flex flex-col hidden z-50 text-sm">
-                                <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizSampleSelect', 'quizSampleText', 'start', 'Start', 'quizSampleDropdown', event)">Start</button>
-                                <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizSampleSelect', 'quizSampleText', 'actual', 'Actual', 'quizSampleDropdown', event)">Actual</button>
-                                <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizSampleSelect', 'quizSampleText', 'random', 'Random', 'quizSampleDropdown', event)">Random</button>
-                                <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white cursor-pointer" onclick="selectQuizDropdownOption('quizSampleSelect', 'quizSampleText', 'end', 'End', 'quizSampleDropdown', event)">End</button>
+                        <div class="grid grid-cols-2 gap-1 items-center">
+                            <div class="relative w-full">
+                                <button id="quizSampleSelect" data-value="actual" class="w-full h-[25px] border bg-white focus:outline-black cursor-pointer hover:bg-black hover:text-white flex items-center justify-center gap-1 whitespace-nowrap" onclick="toggleQuizDropdown(event, 'quizSampleDropdown')">
+                                    <span id="quizSampleText">Actual</span><span class="text-[10px]">▼</span>
+                                </button>
+                                <div id="quizSampleDropdown" class="absolute left-0 top-[25px] w-full bg-white border shadow-md flex flex-col hidden z-50 text-sm">
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizSampleSelect', 'quizSampleText', 'start', 'Start', 'quizSampleDropdown', event)">Start</button>
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizSampleSelect', 'quizSampleText', 'actual', 'Actual', 'quizSampleDropdown', event)">Actual</button>
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizSampleSelect', 'quizSampleText', 'random', 'Random', 'quizSampleDropdown', event)">Random</button>
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white cursor-pointer" onclick="selectQuizDropdownOption('quizSampleSelect', 'quizSampleText', 'end', 'End', 'quizSampleDropdown', event)">End</button>
+                                </div>
+                            </div>
+                            <div class="relative w-full">
+                                <button id="quizModeSelect" data-value="entry" class="w-full h-[25px] border bg-white focus:outline-black cursor-pointer hover:bg-black hover:text-white flex items-center justify-center gap-1 whitespace-nowrap" onclick="toggleQuizDropdown(event, 'quizModeDropdown')">
+                                    <span id="quizModeText">Entry</span><span class="text-[10px]">▼</span>
+                                </button>
+                                <div id="quizModeDropdown" class="absolute left-0 top-[25px] w-full bg-white border shadow-md flex flex-col hidden z-50 text-sm">
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizModeSelect', 'quizModeText', 'entry', 'Entry', 'quizModeDropdown', event)">Entry</button>
+                                    <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white cursor-pointer" onclick="selectQuizDropdownOption('quizModeSelect', 'quizModeText', 'mc', 'Multiple Choice', 'quizModeDropdown', event)">Multiple Choice</button>
+                                </div>
                             </div>
                         </div>
-                        <div class="relative col-span-2 w-full">
-                            <button id="quizModeSelect" data-value="entry" class="w-full h-[25px] border bg-white focus:outline-black cursor-pointer hover:bg-black hover:text-white flex items-center justify-center gap-1" onclick="toggleQuizDropdown(event, 'quizModeDropdown')">
-                                <span id="quizModeText">Entry</span><span class="text-[10px]">▼</span>
-                            </button>
-                            <div id="quizModeDropdown" class="absolute left-0 top-[25px] w-full bg-white border shadow-md flex flex-col hidden z-50 text-sm">
-                                <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white border-b cursor-pointer" onclick="selectQuizDropdownOption('quizModeSelect', 'quizModeText', 'entry', 'Entry', 'quizModeDropdown', event)">Entry</button>
-                                <button class="w-full text-center px-2 py-1 hover:bg-black hover:text-white cursor-pointer" onclick="selectQuizDropdownOption('quizModeSelect', 'quizModeText', 'mc', 'Multiple Choice', 'quizModeDropdown', event)">Multiple Choice</button>
-                            </div>
-                        </div>
-                        <button id="quizStartBtn" onclick="startQuizEngine()" class="col-span-3 w-full h-7 bg-black text-white font-bold text-base uppercase tracking-wider mt-0.5 cursor-pointer">Start</button>
+                        <button id="quizStartBtn" onclick="startQuizEngine()" class="w-full h-7 bg-black text-white font-bold text-base tracking-wider mt-0.5 cursor-pointer">Start</button>
                     </div>
-                </div>
                 <div id="quizActiveScreen" class="hidden flex flex-col gap-1 max-w-xl mx-auto">
-                        <div class="grid items-center font-bold text-xl py-0 select-none w-full" style="grid-template-columns: minmax(8rem, 1fr) minmax(0, auto) minmax(2.5rem, 1fr);">
+                        <div class="quiz-header-grid grid items-center font-bold text-base sm:text-xl py-0 select-none w-full" style="grid-template-columns: minmax(8rem, 1fr) minmax(0, auto) minmax(2.5rem, 1fr);">
                             <div id="quizScoreValue" class="text-left font-bold" style="font-family: 'Segoe UI', system-ui, sans-serif;">1/20: 0</div>
-                            <div id="quizResolutionLabel" class="min-w-0 px-2 text-center text-xl whitespace-nowrap overflow-hidden text-ellipsis font-bold" style="font-family: 'Segoe UI', system-ui, sans-serif;"></div>
+                            <div id="quizResolutionLabel" class="min-w-0 px-2 text-center text-base sm:text-xl whitespace-nowrap overflow-hidden text-ellipsis font-bold" style="font-family: 'Segoe UI', system-ui, sans-serif;"></div>
                             <div id="quizTimerValue" class="text-right font-bold" style="font-family: 'Segoe UI', system-ui, sans-serif;">0</div>
                         </div>
                         <div id="quizInterfaceBody" class="flex gap-1 items-stretch relative">
-                            <button id="quizSkipBtn" onclick="handleQuizSkipClick()" class="w-10 bg-black text-white text-xs font-bold hover:bg-gray-800 transition-all uppercase tracking-wider shrink-0 flex items-center justify-center rounded-none">Skip</button>
+                            <button id="quizSkipBtn" onclick="handleQuizSkipClick()" class="w-10 bg-black text-white text-xs font-bold hover:bg-gray-800 transition-all tracking-wider shrink-0 flex items-center justify-center rounded-none">Skip</button>
                             <div class="flex-1 relative">
                                 <input type="text" id="quizAnimeInput" autocomplete="off" class="w-full h-8 px-3 border text-sm focus:outline-black rounded-none">
                                 <div id="quizAutocompleteDropdown" class="absolute left-0 top-full w-full bg-white border border-t-0 shadow-md flex flex-col hidden z-[60] max-h-[160px] overflow-y-auto text-xs text-black"></div>
                             </div>
                         </div>
                         <div id="quizMcInterfaceBody" class="hidden flex gap-1 items-stretch w-full">
-                            <button id="quizMcSkipBtn" onclick="handleMcSkipClick()" class="w-10 bg-black text-white text-xs font-bold hover:bg-gray-800 transition-all uppercase tracking-wider shrink-0 flex items-center justify-center rounded-none">Skip</button>
+                            <button id="quizMcSkipBtn" onclick="handleMcSkipClick()" class="w-10 bg-black text-white text-xs font-bold hover:bg-gray-800 transition-all tracking-wider shrink-0 flex items-center justify-center rounded-none">Skip</button>
                             <div class="flex flex-col gap-1 flex-1 min-w-0 w-0">
                                 <button id="quizMcOpt1" onclick="handleMcOptionClick(this)" class="w-full h-8 px-2 border text-sm font-medium border-gray-300 hover:bg-gray-100 whitespace-nowrap overflow-hidden text-ellipsis rounded-none text-left bg-white text-black cursor-pointer"></button>
                                 <button id="quizMcOpt2" onclick="handleMcOptionClick(this)" class="w-full h-8 px-2 border text-sm font-medium border-gray-300 hover:bg-gray-100 whitespace-nowrap overflow-hidden text-ellipsis rounded-none text-left bg-white text-black cursor-pointer"></button>
