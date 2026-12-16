@@ -35,7 +35,7 @@ def compute_player_performance_scores(plist: list, analyzer, elo_map: dict, avg_
 
     for name in plist:
         tot         = analyzer.s_part[name]
-        uf_scaled   = (analyzer.p_usefulness_sum[name] * avg_rank * 8) / tot if tot else 0.0
+        uf_scaled   = (analyzer.p_usefulness_sum[name] * avg_rank * analyzer.room_size) / tot if tot else 0.0
         gr_val      = analyzer.c_counts[name] / tot if tot else 0.0
 
         try                 : elo = float(elo_map.get(name.lower(), 0.0))
@@ -99,20 +99,17 @@ def compute_player_rows(
     uf_delta_map    = getattr(analyzer, "_cached_uf_delta_map", {})
     valid_pairs     = []
 
+    rs      = analyzer.room_size
+    rev_cnt = rs - 1
+
     for name in plist:
         tot     = analyzer.s_part[name]
-        uf_calc = (analyzer.p_usefulness_sum[name] * avg_rank * 8) / tot if tot else 0.0
+        uf_calc = (analyzer.p_usefulness_sum[name] * avg_rank * rs) / tot if tot else 0.0
 
         try:
             e_val = float(elo_map.get(name.lower(), np.nan))
             if pd.notnull(e_val): valid_pairs.append((e_val, uf_calc))
         except (ValueError, TypeError): pass
-
-    if len(valid_pairs) > 1 and np.var([p[0] for p in valid_pairs]) > 0:
-        reg_elos                    = np.array([p[0] for p in valid_pairs])
-        reg_ufs                     = np.array([p[1] for p in valid_pairs])
-        slope_uf, intercept_uf      = np.polyfit(reg_elos, reg_ufs, 1)
-    else: slope_uf, intercept_uf    = 1.0, 0.0
 
     for name in analyzer.s_part:
         tot, cor    = analyzer.s_part[name], analyzer.c_counts[name]
@@ -167,7 +164,7 @@ def compute_player_rows(
             row.update({"GR Score": int(gr_d) if pd.notnull(gr_d) else np.nan})
         else: row.update({"GR Score": round(delta_gr, 2) if pd.notnull(delta_gr) else np.nan})
 
-        uf_val      = (analyzer.p_usefulness_sum[name] * avg_rank * 8) / tot if tot else 0.0
+        uf_val      = (analyzer.p_usefulness_sum[name] * avg_rank * rs) / tot if tot else 0.0
         delta_uf    = uf_val - history_baselines["UF"] if pd.notnull(history_baselines["UF"]) else np.nan
 
         row.update({
@@ -184,8 +181,8 @@ def compute_player_rows(
                 "Total Score"   : int(round(score_val)) if pd.notnull(score_val) else np.nan
             })
 
-        avg_over8 = analyzer.p_overs_sum[name] / cor if cor else np.nan
-        row.update({"1/8s": analyzer.e_counts[name], "2/8s": analyzer.p_two_e[name], "7/8s": analyzer.p_rev_e[name], "Mean Over-8": avg_over8})
+        avg_over = analyzer.p_overs_sum[name] / cor if cor else np.nan
+        row.update({f"1/{rs}s": analyzer.e_counts[name], f"2/{rs}s": analyzer.p_two_e[name], f"{rev_cnt}/{rs}s": analyzer.p_rev_e[name], f"Mean Over-{rs}": avg_over})
         if analyzer.use_teams: row.update({"Lives Taken": analyzer.p_pts[name], "Lives Saved": analyzer.p_blks[name]})
 
         for tid in active:
@@ -201,15 +198,13 @@ def compute_player_rows(
             else: row[f"{t_key} Δ"] = np.nan
 
         if watched:
-            rig_over8           = np.mean(analyzer.p_l_corr[name]) if analyzer.p_l_corr[name] else np.nan
+            rig_over            = np.mean(analyzer.p_l_corr[name]) if analyzer.p_l_corr[name] else np.nan
             current_rig_rate    = analyzer.p_rigs[name] / tot if tot else 0.0
             history_rg          = history_baselines.get("RG", np.nan)
             delta_rig_rate      = (current_rig_rate * 100) - history_rg if pd.notnull(history_rg) else np.nan
-
             current_rig_gr      = analyzer.p_rigs_h[name] / analyzer.p_rigs[name] if analyzer.p_rigs[name] else np.nan
             history_rig_gr      = history_baselines.get("ON", np.nan)
             delta_rig_gr        = (current_rig_gr * 100) - history_rig_gr if pd.notnull(current_rig_gr) and pd.notnull(history_rig_gr) else np.nan
-
             current_off_gr      = (cor - analyzer.p_rigs_h[name]) / (tot - analyzer.p_rigs[name]) if (tot - analyzer.p_rigs[name]) else np.nan
             history_off_gr      = history_baselines.get("OF", np.nan)
             delta_off_gr        = (current_off_gr * 100) - history_off_gr if pd.notnull(current_off_gr) and pd.notnull(history_off_gr) else np.nan
@@ -220,8 +215,8 @@ def compute_player_rows(
                 "Rig Rate Δ"    : round(delta_rig_rate, 2)                                          if pd.notnull(delta_rig_rate)           else np.nan,
                 "Solo Rigs"     : analyzer.p_l_solos[name],
                 "Solo Rig Rate" : analyzer.p_l_solos[name] / analyzer.p_rigs[name]                  if analyzer.p_rigs[name]                else np.nan,
-                "Rig Over-8"    : rig_over8,
-                "Over-8 Δ"      : rig_over8 - avg_over8,
+                f"Rig Over-{rs}": rig_over,
+                f"Over-{rs} Δ"  : rig_over - avg_over,
                 "Rig GR"        : current_rig_gr,
                 "Rig Δ"         : round(delta_rig_gr, 2)                                            if pd.notnull(delta_rig_gr)             else np.nan,
                 "Off GR"        : current_off_gr,
@@ -262,19 +257,23 @@ def compute_tour_stats(analyzer, use_teams: bool, watched: bool) -> list:
 
         return f"{win} ({val}{f', {gr:.2f}' if len(names) > 1 else ''})", win
 
+    rs      = analyzer.room_size
+    ts      = analyzer.team_size
+    rev_cnt = rs - 1
+
     stats = [
         ["Median Vintage",  format_year(round(np.median(analyzer.all_vint), 2))                             if analyzer.all_vint    else "N/A", None],
         ["Mean Difficulty", f"{np.mean(analyzer.all_diff):.2f}"                                             if analyzer.all_diff    else "N/A", None],
         ["Mean GR",         f"{100 * (analyzer.global_stats['tot_c'] / sum(analyzer.s_part.values())):.2f}" if analyzer.s_part      else "N/A", None],
 
-        ["Total 0/8s", analyzer.global_stats["blanks"],     "Total 0/8s"],
-        ["Total 1/8s", analyzer.global_stats["solos"],      "Total 1/8s"],
-        ["Total 2/8s", analyzer.global_stats["doubles"],    "Total 2/8s"],
-        ["Total 7/8s", analyzer.global_stats["sevens"],     "Total 7/8s"],
-        ["Total 8/8s", analyzer.global_stats["fulls"],      "Total 8/8s"],
+        [f"Total 0/{rs}s",          analyzer.global_stats["blanks"],    f"Total 0/{rs}s"],
+        [f"Total 1/{rs}s",          analyzer.global_stats["solos"],     f"Total 1/{rs}s"],
+        [f"Total 2/{rs}s",          analyzer.global_stats["doubles"],   f"Total 2/{rs}s"],
+        [f"Total {rev_cnt}/{rs}s",  analyzer.global_stats["sevens"],    f"Total {rev_cnt}/{rs}s"],
+        [f"Total {rs}/{rs}s",       analyzer.global_stats["fulls"],     f"Total {rs}/{rs}s"],
     ]
 
-    if use_teams: stats.append(["Total 4-0s", analyzer.global_stats["sweeps"], "Total 4-0s"])
+    if use_teams: stats.append([f"Total {ts}-0s", analyzer.global_stats["sweeps"], f"Total {ts}-0s"])
 
     pop_gen = analyzer.genre_c  .most_common(1)[0][0] if analyzer.genre_c   else "N/A"
     pop_tag = analyzer.tag_c    .most_common(1)[0][0] if analyzer.tag_c     else "N/A"
@@ -294,17 +293,17 @@ def compute_tour_stats(analyzer, use_teams: bool, watched: bool) -> list:
             ["Most Popular Genre",  f"{pop_gen} ({pop_gen_cnt})" if analyzer.genre_c    else "N/A", f"Genre: {pop_gen}"],
             ["Most Popular Tag",    f"{pop_tag} ({pop_tag_cnt})" if analyzer.tag_c      else "N/A", f"Tag: {pop_tag}"],
 
-            ["Most 1/8s",           f1, ("1/8s", w1)],
-            ["Most 2/8s",           f2, ("2/8s", w2)],
-            ["Most 7/8s",           f7, ("7/8s", w7)]
+            [f"Most 1/{rs}s",           f1, (f"1/{rs}s",        w1)],
+            [f"Most 2/{rs}s",           f2, (f"2/{rs}s",        w2)],
+            [f"Most {rev_cnt}/{rs}s",   f7, (f"{rev_cnt}/{rs}s", w7)]
     ])
 
     plist   = list(analyzer.s_part.keys())
     no_s    = sorted([n for n in plist if analyzer.e_counts[n] == 0 and analyzer.s_part[n] > 0], key = lambda x: analyzer.c_counts[x] / analyzer.s_part[x], reverse = True)
     yes_s   = sorted([n for n in plist if analyzer.e_counts[n] > 0 and analyzer.s_part[n] > 0], key = lambda x: analyzer.c_counts[x] / analyzer.s_part[x])
 
-    if no_s     : stats.append(["Highest GR Without 1/8s",  f"{no_s[0]}     ({100 * (analyzer.c_counts[no_s     [0]] / analyzer.s_part[no_s     [0]]):.2f})",   None])
-    if yes_s    : stats.append(["Lowest GR With 1/8s",      f"{yes_s[0]}    ({100 * (analyzer.c_counts[yes_s    [0]] / analyzer.s_part[yes_s    [0]]):.2f},     {analyzer.e_counts[yes_s[0]]})", ("1/8s", yes_s[0])])
+    if no_s     : stats.append([f"Highest GR Without 1/{rs}s",  f"{no_s[0]}     ({100 * (analyzer.c_counts[no_s     [0]] / analyzer.s_part[no_s     [0]]):.2f})",   None])
+    if yes_s    : stats.append([f"Lowest GR With 1/{rs}s",      f"{yes_s[0]}    ({100 * (analyzer.c_counts[yes_s    [0]] / analyzer.s_part[yes_s    [0]]):.2f},     {analyzer.e_counts[yes_s[0]]})", (f"1/{rs}s", yes_s[0])])
 
     if watched:
         conv        = []
@@ -448,17 +447,19 @@ def compute_team_rows(analyzer, assigns: dict, t1_lookup: dict) -> pd.DataFrame:
                 try                 : t_elos.append(float(v))
                 except Exception    : pass
 
+        rs = analyzer.room_size
+
         row = {
-            "Team Leader"   : leader_name,
-            "Mean Elo"      : np.mean(t_elos),
-            "Mean GR"       : np.mean(analyzer.t_c_ps[tid])     * 100,
-            "Total 1/8s"    : analyzer.t_solos[tid],
-            "Mean Over-8"   : np.mean(t_overs),
-            "Rig Synergy"   : np.mean(analyzer.t_on_syn[tid])   * 100,
-            "Off Synergy"   : np.mean(analyzer.t_off_syn[tid])  * 100,
-            "Shared Rigs"   : np.mean(analyzer.t_sh_rig[tid])   * 100,
-            "_tid"          : tid,
-            "_history"      : h_payload,
+            "Team Leader"       : leader_name,
+            "Mean Elo"          : np.mean(t_elos),
+            "Mean GR"           : np.mean(analyzer.t_c_ps[tid])     * 100,
+            f"Total 1/{rs}s"    : analyzer.t_solos[tid],
+            f"Mean Over-{rs}"   : np.mean(t_overs),
+            "Rig Synergy"       : np.mean(analyzer.t_on_syn[tid])   * 100,
+            "Off Synergy"       : np.mean(analyzer.t_off_syn[tid])  * 100,
+            "Shared Rigs"       : np.mean(analyzer.t_sh_rig[tid])   * 100,
+            "_tid"              : tid,
+            "_history"          : h_payload,
         }
 
         if getattr(analyzer, "text_var_wlt", "No") == "Yes" or h_payload["total_matches"] > 0:
@@ -474,7 +475,7 @@ def compute_team_rows(analyzer, assigns: dict, t1_lookup: dict) -> pd.DataFrame:
 def compute_tier_rows(analyzer, assigns: dict, has_chanting_songs: bool) -> tuple[list[dict], list[dict]]:
     rows1, rows2 = [], []
 
-    for tr in ["1", "2", "3", "4"]:
+    for tr in analyzer.tiers:
         tp = [n for n in analyzer.s_part if n.lower() in assigns and assigns[n.lower()][1] == tr]
         if not tp: continue
 

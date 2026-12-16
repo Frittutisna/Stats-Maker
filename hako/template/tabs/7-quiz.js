@@ -22,8 +22,8 @@ const quizConfig = [
     {id: "anime_type",  name: "Anime Type", type: "categorical",    subOptions: ["TV", "Movie", "OVA", "ONA", "Special"]},
     {id: "vintage",     name: "Vintage",    type: "range",          min: 1900,  max: 2026},
     {id: "difficulty",  name: "Difficulty", type: "range",          min: 0,     max: 100},
-    {id: "guessers",    name: "Correct",    type: "range",          min: 0,     max: 8},
-    {id: "listers",     name: "List",       type: "range",          min: 0,     max: 8}
+    {id: "guessers",    name: "Correct",    type: "range",          min: 0,     max: roomSize},
+    {id: "listers",     name: "List",       type: "range",          min: 0,     max: roomSize}
 ];
 
 function getNextQuizCycleState(curr) {

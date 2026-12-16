@@ -85,7 +85,7 @@ const searchHeadersConfig = [
         visible     : true,
         type        : "range",
         min         : 0,
-        max         : 8,
+        max         : roomSize,
         step        : 1
     },
     {
@@ -94,7 +94,7 @@ const searchHeadersConfig = [
         visible     : false, 
         type        : "range",        
         min         : 0,
-        max         : 8,
+        max         : roomSize,
         step        : 1
     }
 ];
@@ -626,7 +626,7 @@ function evaluateQuery(song, key, operator, value) {
 
         case "sweep": {
             const tids      = song.correct_teams_flat || [];
-            const isSweep   = tids.length === 4 && tids.every(id => id === tids[0]);
+            const isSweep   = tids.length === teamSize && tids.every(id => id === tids[0]);
 
             return (value === "yes" || value === "true") ? isSweep : !isSweep;
         }

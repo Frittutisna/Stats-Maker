@@ -99,7 +99,7 @@ class JSONEditor(tk.Tk):
         control_h = 20
 
         self.add_player_frame = tk.Frame(action_frame, bg = "white")
-        if len(self.players) < 8: self.add_player_frame.pack(side = tk.LEFT)
+        if len(self.players) < 10: self.add_player_frame.pack(side = tk.LEFT)
 
         tk.Label(self.add_player_frame, text = "New Player:", bg = "white", fg = "black", font = self.font_regular).pack(side = tk.LEFT, padx = (0, 5))
 

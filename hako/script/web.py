@@ -16,7 +16,15 @@ def render_dashboard_player(
     player_song_details : dict,
     df_base             : pd.DataFrame,
 ) -> tuple[list[dict], dict, list[int], list[bool]]:
-    rows, eligibility = [], []
+    rows, eligibility   = [], []
+    rs                  = analyzer.room_size
+    rev_cnt             = rs - 1
+    solo_col            = f"1/{rs}s"
+    double_col          = f"2/{rs}s"
+    rev_col             = f"{rev_cnt}/{rs}s"
+    mean_over_col       = f"Mean Over-{rs}"
+    rig_over_col        = f"Rig Over-{rs}"
+    over_delta_col      = f"Over-{rs} Δ"
 
     for name in sorted_players:
         row_data    = df_base.loc[df_base["Player"].str.startswith(name)].iloc[0] if any(df_base["Player"].str.startswith(name)) else None
@@ -57,16 +65,16 @@ def render_dashboard_player(
 
             row.update({
                 "GR"            : {"count": float(row_data["GR"] * 100), "details": [f"{cor}/{tot}"] + analyzer.player_song_details[name]["Overall"]},
-                "GR Δ"          : float (row_data["GR Δ"])                  if pd.notnull(row_data.get("GR Δ")) else np.nan,
-                "GR Score"      : int   (round(row_data["GR Score"]))       if "GR Score"       in row_data     else np.nan,
-                "UF"            : float (row_data["UF"])                    if "UF"             in row_data     else np.nan,
-                "UF Δ"          : float (row_data["UF Δ"])                  if pd.notnull(row_data.get("UF Δ")) else np.nan,
-                "UF Score"      : int   (round(row_data["UF Score"]))       if "UF Score"       in row_data     else np.nan,
-                "Total Score"   : int   (round(row_data["Total Score"]))    if "Total Score"    in row_data     else np.nan,
-                "1/8s"          : int   (row_data["1/8s"]),
-                "2/8s"          : int   (row_data["2/8s"]),
-                "7/8s"          : int   (row_data["7/8s"]),
-                "Mean Over-8"   : float (row_data["Mean Over-8"])   if pd.notnull(row_data["Mean Over-8"])  else np.nan,
+                "GR Δ"          : float (row_data["GR Δ"])                  if pd.notnull(row_data.get("GR Δ"))         else np.nan,
+                "GR Score"      : int   (round(row_data["GR Score"]))       if pd.notnull(row_data.get("GR Score"))     else np.nan,
+                "UF"            : float (row_data["UF"])                    if pd.notnull(row_data.get("UF"))           else np.nan,
+                "UF Δ"          : float (row_data["UF Δ"])                  if pd.notnull(row_data.get("UF Δ"))         else np.nan,
+                "UF Score"      : int   (round(row_data["UF Score"]))       if pd.notnull(row_data.get("UF Score"))     else np.nan,
+                "Total Score"   : int   (round(row_data["Total Score"]))    if pd.notnull(row_data.get("Total Score"))  else np.nan,
+                solo_col        : int   (row_data[solo_col]),
+                double_col      : int   (row_data[double_col]),
+                rev_col         : int   (row_data[rev_col]),
+                mean_over_col   : float (row_data[mean_over_col])           if pd.notnull(row_data[mean_over_col])      else np.nan,
             })
 
             if analyzer.use_teams: row.update({"Lives Taken": int(row_data["Lives Taken"]), "Lives Saved": int(row_data["Lives Saved"])})
@@ -97,12 +105,12 @@ def render_dashboard_player(
                     "Rig Rate Δ"    : float (row_data["Rig Rate Δ"])                                                                                                    if pd.notnull(row_data.get("Rig Rate Δ"))   else np.nan,
                     "Solo Rigs"     : int   (row_data["Solo Rigs"]),
                     "Solo Rig Rate" : float (row_data["Solo Rig Rate"]      * 100),
-                    "Rig Over-8"    : float (row_data["Rig Over-8"])                                                                                                    if pd.notnull(row_data["Rig Over-8"])       else np.nan,
-                    "Over-8 Δ"      : float (row_data["Over-8 Δ"])                                                                                                      if pd.notnull(row_data["Over-8 Δ"])         else np.nan,
+                    rig_over_col    : float (row_data[rig_over_col])                                                                                                    if pd.notnull(row_data[rig_over_col])       else np.nan,
+                    over_delta_col  : float (row_data[over_delta_col])                                                                                                  if pd.notnull(row_data[over_delta_col])     else np.nan,
                     "Rig GR"        : {"count": float(row_data["Rig GR"]    * 100), "details": [f"{succ_rig}/{tot_rig}"] + analyzer.player_song_details[name]["Rigs"]}  if pd.notnull(row_data["Rig GR"])           else np.nan,
-                    "Rig Δ"         : float (row_data["Rig Δ"])                                                                                                      if pd.notnull(row_data.get("Rig Δ"))     else np.nan,
+                    "Rig Δ"         : float (row_data["Rig Δ"])                                                                                                         if pd.notnull(row_data.get("Rig Δ"))        else np.nan,
                     "Off GR"        : {"count": float(row_data["Off GR"]    * 100), "details": [f"{succ_off}/{tot_off}"] + off_details}                                 if pd.notnull(row_data["Off GR"])           else np.nan,
-                    "Off Δ"         : float (row_data["Off Δ"])                                                                                                      if pd.notnull(row_data.get("Off Δ"))     else np.nan,
+                    "Off Δ"         : float (row_data["Off Δ"])                                                                                                         if pd.notnull(row_data.get("Off Δ"))        else np.nan,
                     "Rig Surplus"   : float (row_data["Rig Surplus"]        * 100)
                 })
 
@@ -147,7 +155,7 @@ def render_dashboard_player(
             succ_chan       = analyzer.p_chan_c[name]
             row["Chant GR"] = {"count": float(row_data["Chant GR"] * 100), "details": [f"{succ_chan}/{seen_chan}"] + analyzer.player_song_details[name]["Chant"]} if pd.notnull(row_data["Chant GR"]) else np.nan
 
-        for key in ["1/8s", "2/8s", "7/8s", "Lives Taken", "Lives Saved", "Solo Rigs"]:
+        for key in [solo_col, double_col, rev_col, "Lives Taken", "Lives Saved", "Solo Rigs"]:
             if key not in row               : continue
             if key in ["Rigs", "Solo Rigs"] : player_song_details[name][key].sort(key = lambda s: s[2:].strip().lower())
             else                            : player_song_details[name][key].sort(key = str.lower)
@@ -173,17 +181,17 @@ def render_dashboard_player(
     desc_cols = [
         "Elo", "GR", "GR Δ", "GR Score",
         "UF", "UF Δ", "UF Score", "Total Score",
-        "1/8s", "2/8s", "Lives Taken", "Lives Saved",
+        solo_col, double_col, "Lives Taken", "Lives Saved",
         "OP GR", "OP Δ", "ED GR", "ED Δ", "IN GR", "IN Δ",
         "Rigs", "Rig Rate", "Rig Rate Δ",
         "Solo Rigs", "Solo Rig Rate",
-        "Over-8 Δ", "Rig GR", "Rig Δ",
+        over_delta_col, "Rig GR", "Rig Δ",
         "Off GR", "Off Δ", "Rig Surplus",
         "Median Vintage Hit", "Chant GR"
     ]
 
-    asc_cols    = ["7/8s", "Median Time", "Mean Over-8", "Rig Over-8", "Mean Difficulty Hit"]
-    int_cols    = ["GR Score", "UF Score", "Total Score", "1/8s", "2/8s", "7/8s", "Lives Taken", "Lives Saved", "Rigs", "Solo Rigs"]
+    asc_cols    = [rev_col, "Median Time", mean_over_col, rig_over_col, "Mean Difficulty Hit"]
+    int_cols    = ["GR Score", "UF Score", "Total Score", solo_col, double_col, rev_col, "Lives Taken", "Lives Saved", "Rigs", "Solo Rigs"]
     rate_cols   = ["GR", "OP GR", "ED GR", "IN GR", "Chant GR", "Rig GR", "Off GR"]
     stats_hl    = {}
 
@@ -290,11 +298,15 @@ def render_dashboard_team(analyzer, df_teams: pd.DataFrame, team_song_details: d
     team_rows, team_hl_rules = [], {}
     if not analyzer.use_teams: return team_rows, team_hl_rules
 
+    rs              = analyzer.room_size
+    total_solo_col  = f"Total 1/{rs}s"
+    mean_over_col   = f"Mean Over-{rs}"
+
     for _, row_data in df_teams.iterrows():
         tid = row_data["_tid"]
         h   = row_data["_history"]
 
-        team_song_details[tid]["Total 1/8s"].sort(key = str.lower)
+        team_song_details[tid][total_solo_col].sort(key = str.lower)
         details_hover = []
 
         if h["total_matches"] > 0:
@@ -320,8 +332,8 @@ def render_dashboard_team(analyzer, df_teams: pd.DataFrame, team_song_details: d
             "Team Leader"   : row_data["Team Leader"],
             "Mean Elo"      : float(row_data["Mean Elo"]),
             "Mean GR"       : float(row_data["Mean GR"]),
-            "Total 1/8s"    : {"count": int(row_data["Total 1/8s"]), "details": team_song_details[tid]["Total 1/8s"]},
-            "Mean Over-8"   : float(row_data["Mean Over-8"]),
+            total_solo_col  : {"count": int(row_data[total_solo_col]), "details": team_song_details[tid][total_solo_col]},
+            mean_over_col   : float(row_data[mean_over_col]),
             "Rig Synergy"   : float(row_data["Rig Synergy"]),
             "Off Synergy"   : float(row_data["Off Synergy"]),
             "Shared Rigs"   : float(row_data["Shared Rigs"]),
@@ -336,8 +348,8 @@ def render_dashboard_team(analyzer, df_teams: pd.DataFrame, team_song_details: d
 
     if team_rows:
         df_teams_temp   = pd.DataFrame(team_rows)
-        desc            = ["Mean Elo", "Mean GR", "Total 1/8s", "Rig Synergy", "Off Synergy", "Shared Rigs", "Win Record"]
-        asc             = ["Mean Over-8"]
+        desc            = ["Mean Elo", "Mean GR", total_solo_col, "Rig Synergy", "Off Synergy", "Shared Rigs", "Win Record"]
+        asc             = [mean_over_col]
 
         for col in df_teams_temp.columns:
             if col.startswith("_"): continue
@@ -365,7 +377,7 @@ def render_dashboard_team(analyzer, df_teams: pd.DataFrame, team_song_details: d
 
         for k, v in row.items():
             if      k.startswith("_")                                       : continue
-            if      k in ["Total 1/8s", "Win Record", "Team Leader"]        : f_dict[k] = v
+            if      k in [total_solo_col, "Win Record", "Team Leader"]      : f_dict[k] = v
             elif    pd.isnull(v) or (isinstance(v, float) and np.isnan(v))  : f_dict[k] = "N/A"
             else                                                            : f_dict[k] = f"{float(v):.2f}"
 
@@ -559,21 +571,24 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
     render_tier_merged                          = render_dashboard_tier(analyzer, rows1, rows2, analyzer.player_song_details)
     render_songs                                = render_dashboard_song(analyzer)
 
+    rs = analyzer.room_size
+    ts = analyzer.team_size
+
     explanations = {
         "Player"                    : "★ New player<br>▲ Subbed in<br>▼ Subbed out",
         "GR Score"                  : "0-100 score measuring this player's GR against their Elo<br>50 means they're playing to expectations",
         "UF"                        : "Usefulness<br>Calculates this player's contribution to their team, scaled by Elo and songs played",
         "UF Score"                  : "0-100 score measuring this player's UF against their Elo<br>50 means they're playing to expectations",
         "Total Score"               : "(GR Score + UF Score) / 2<br>50 means they're playing to expectations",
-        "Mean Over-8"               : "Average of correct guessers across songs this player/team guessed correctly",
+        f"Mean Over-{rs}"           : "Average of correct guessers across songs this player/team guessed correctly",
         "Lives Taken"               : "Count of points won against the opposing team<br>Correct guessers exclusively on their team",
         "Lives Saved"               : "Count of blocks achieved against the opposing team<br>Lone correct guesser for their team whilst the opposing team also has correct guesser(s)",
         "Solo Rigs"                 : "Count of songs exclusively from this player's list",
-        "Rig Over-8"                : "Average of correct guessers across songs from this player's list",
-        "Over-8 Δ"                  : "Rig Over-8 - Mean Over-8<br>Calculates the difficulty gap between this player's list and correct guesses",
+        f"Rig Over-{rs}"            : "Average of correct guessers across songs from this player's list",
+        f"Over-{rs} Δ"              : f"Rig Over-{rs} - Mean Over-{rs}<br>Calculates the difficulty gap between this player's list and correct guesses",
         "Rig Surplus"               : "100 * (Correct - Rig) / Correct<br>Calculates this player's performance against their own list<br>Positive value means they're playing above their rig count",
         "Median Time"               : "Median guess time across songs this player guessed correctly",
-        "Total 4-0s"                : "Count of songs where all players from one team guessed correctly and all players from the other team missed",
+        f"Total {ts}-0s"            : "Count of songs where all players from one team guessed correctly and all players from the other team missed",
         "Rig Synergy"               : "Average team guess rate across songs from its own members' lists",
         "Off Synergy"               : "Average team guess rate across songs from the opposing team member's lists",
         "Shared Rigs"               : "Calculates how much songs are shared across its own members' lists",
@@ -586,6 +601,8 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
         "prefix"                : prefix,
         "use_teams"             : use_teams,
         "watched"               : watched,
+        "team_size"             : ts,
+        "room_size"             : rs,
         "num_x"                 : num_x,
         "num_y"                 : num_y,
         "c0"                    : COLOR_0,
@@ -636,7 +653,7 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
                             if (c_p.lower() in analyzer.assignments and analyzer.assignments[c_p.lower()][0] == tid):
                                 analyzer.assignments[m_p.lower()] = analyzer.assignments[c_p.lower()]
 
-            if len(final_members) < 8:
+            if len(final_members) < rs:
                 for tid in t_in_f: final_members.update(analyzer.rosters[tid])
 
         room_players_list = sorted(list(final_members))
@@ -712,7 +729,7 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
                 team_buckets = defaultdict(list)
 
                 for p in target_players:
-                    tid, _ = analyzer.assignments.get(p.lower(), (None, "5"))
+                    tid, _ = analyzer.assignments.get(p.lower(), (None, str(ts + 1)))
                     team_buckets[tid].append(p)
 
                 sorted_tids = sorted([t for t in team_buckets.keys() if t is not None])
@@ -720,7 +737,7 @@ def create_dashboard_html(analyzer, path: Path, use_teams: bool, watched: bool):
 
                 for tid in sorted_tids:
                     leader_name = analyzer.t1_lookup.get(tid, f"Team {tid}")
-                    pts_sorted  = sorted(team_buckets[tid], key = lambda x: analyzer.assignments.get(x.lower(), (None, "5"))[1])
+                    pts_sorted  = sorted(team_buckets[tid], key = lambda x: analyzer.assignments.get(x.lower(), (None, str(ts + 1)))[1])
                     p_strings   = [f"{p} ({guess_times.get(p.lower(), 'N/A')})" for p in pts_sorted] if include_times else pts_sorted
 
                     hover_lines.append(f"Team {leader_name}: {', '.join(p_strings)}")

@@ -19,21 +19,21 @@ function renderTourTable() {
 
     const getTourClickHandler = (metric, displayVal, encodedDetails) => {
         const key           = metric.trim();
-        const fractionMatch = key.match(/^Total (\d)\/8s$/);
+        const fractionMatch = key.match(/^Total (\d+)\/\d+s$/);
 
         if (fractionMatch)                                  return ` onclick="searchTourFraction(${fractionMatch[1]})"`;
-        if (key === "Most Popular Genre"    && displayVal)  return ` onclick="searchTourMetadata('genre',   '${displayVal}')"`;
-        if (key === "Most Popular Tag"      && displayVal)  return ` onclick="searchTourMetadata('tag',     '${displayVal}')"`;
-        if (key === "Total 4-0s")                           return ` onclick="searchPlayerMetricFromTable('sweep:yes')"`;
+        if (key === "Most Popular Genre"    && displayVal)  return ` onclick="searchTourMetadata('genre', '${displayVal}')"`;
+        if (key === "Most Popular Tag"      && displayVal)  return ` onclick="searchTourMetadata('tag', '${displayVal}')"`;
+        if (key === sweepColName)                           return ` onclick="searchPlayerMetricFromTable('sweep:yes')"`;
 
-        const mostFractionMatch = key.match(/^Most (\d)\/8s$/);
-        if (mostFractionMatch) return ` onclick="sortPlayerColumnFromTour('${mostFractionMatch[1]}/8s', false)"`;
+        const mostFractionMatch = key.match(/^Most (\d+)\/(\d+)s$/);
+        if (mostFractionMatch) return ` onclick="sortPlayerColumnFromTour('${mostFractionMatch[1]}/${mostFractionMatch[2]}s', false)"`;
 
-        if (key === "Highest GR Without 1/8s")                                                              return ` onclick="searchPlayerFilterFromTour    ('solos=0', 'GR', false)"`;
-        if (key === "Lowest GR Without 1/8s")                                                               return ` onclick="searchPlayerFilterFromTour    ('solos=0', 'GR', true)"`;
-        if (key === "Highest GR With 1/8s")                                                                 return ` onclick="searchPlayerFilterFromTour    ('solos>0', 'GR', false)"`;
-        if (key === "Lowest GR With 1/8s")                                                                  return ` onclick="searchPlayerFilterFromTour    ('solos>0', 'GR', true)"`;
-        if ((key === "Best Solo Rig Converter" || key === "Worst Solo Rig Converter") && encodedDetails)    return ` onclick="searchSoloRigConverter        (this)"`;
+        if (key     === `Highest GR Without ${soloColName}`)                                                return ` onclick="searchPlayerFilterFromTour('solos=0', 'GR', false)"`;
+        if (key     === `Lowest GR Without ${soloColName}`)                                                 return ` onclick="searchPlayerFilterFromTour('solos=0', 'GR', true)"`;
+        if (key     === `Highest GR With ${soloColName}`)                                                   return ` onclick="searchPlayerFilterFromTour('solos>0', 'GR', false)"`;
+        if (key     === `Lowest GR With ${soloColName}`)                                                    return ` onclick="searchPlayerFilterFromTour('solos>0', 'GR', true)"`;
+        if ((key    === "Best Solo Rig Converter" || key === "Worst Solo Rig Converter") && encodedDetails) return ` onclick="searchSoloRigConverter(this)"`;
 
         return "";
     };
@@ -136,7 +136,7 @@ function renderTeamTable() {
                 let encodedDetails  = encodeURIComponent(JSON.stringify(rawCell.details));
                 let clickHandler    = "";
 
-                if (h === "Total 1/8s") clickHandler = ` onclick="searchTeamSolos('${row["Team Leader"]}')"`;
+                if (h === totalSoloName) clickHandler = ` onclick="searchTeamSolos('${row["Team Leader"]}')"`;
                 tbody += `<td class="${cellStyle.trim()}" data-songs="${encodedDetails}" data-metric="${h}"${clickHandler}>${finalVal}</td>`;
             }
 

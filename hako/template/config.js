@@ -1,6 +1,9 @@
 const {
     prefix, use_teams, watched,
-    num_x: numX, num_y: numY,
+    team_size   : teamSize = 4,
+    room_size   : roomSize = 8,
+    num_x       : numX,
+    num_y       : numY,
     c0, c1, c2,
 
     json_players        : players,
@@ -52,14 +55,25 @@ dynamicStyles.innerHTML = `
 
 document.head.appendChild(dynamicStyles);
 
+const revCount      = roomSize - 1;
+const soloColName   = `1/${roomSize}s`;
+const doubleColName = `2/${roomSize}s`;
+const revColName    = `${revCount}/${roomSize}s`;
+const meanOverName  = `Mean Over-${roomSize}`;
+const rigOverName   = `Rig Over-${roomSize}`;
+const overDeltaName = `Over-${roomSize} Δ`;
+const totalSoloName = `Total 1/${roomSize}s`;
+const sweepColName  = `Total ${teamSize}-0s`;
+const allTiers      = Array.from({length: teamSize}, (_, i) => String(i + 1));
+
 const thickBorderColumns = new Set([
     "Player",
     "Tier",
-    "Mean Over-8",
+    meanOverName,
     "Lives Saved",
     "Rig Rate Δ",
     "Solo Rig Rate",
-    "Over-8 Δ",
+    overDeltaName,
     "Rig Surplus",
     "Metric",
     "Value",
@@ -70,7 +84,7 @@ const thickBorderColumns = new Set([
     "Chant GR"
 ]);
 
-window.unifiedChartLimits = {xMin: 0, xMax: 8, yMin: 1980, yMax: 2026, dtickY: 5};
+window.unifiedChartLimits = {xMin: 0, xMax: roomSize, yMin: 1980, yMax: 2026, dtickY: 5};
 
 if (typeof scatterData !== 'undefined' && scatterData) {
     const allXValues = [...scatterData.map(d => d.over8)];
@@ -200,4 +214,4 @@ function generateLinearColors(startHex, endHex, steps) {
     return arr;
 }
 
-const c8Colors = generateLinearColors(c2, c0, 8);
+const c8Colors = generateLinearColors(c2, c0, roomSize);

@@ -1,12 +1,7 @@
-# Hako Stats v2.0.0
+# Hako Stats v2.0.1
 
 ## Changelog
-1. Added Light/Dark toggle for PNG outputs
-2. Hid Challonge prompt without Challonge link
-3. Improved mobile layout
-4. Added persistence for language/theme preferences
-5. Removed Focus Mode from the Guess/List
-6. Updated Quiz setup
+1. Added 3v3 and 5v5 implementation
 
 ## Note
 1. To use with **Dry Stats**, move to the same level as `assets`

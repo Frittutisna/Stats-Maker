@@ -238,7 +238,7 @@ function renderGuessScatterChart() {
         y               : scatterData.map(d => d.vintage),
         text            : scatterData.map(d => d.acronym),
         customdata      : scatterData.map(d => [d.name, d.over8.toFixed(2), d.seasonal_vintage, d.gr.toFixed(2), Math.round(d.performance)]),
-        hovertemplate   : '<b>%{customdata[0]}</b><br>Mean Over-8: %{customdata[1]}<br>Median Vintage: %{customdata[2]}<br>GR: %{customdata[3]}<br>Score: %{customdata[4]}<extra></extra>',
+        hovertemplate   : `<b>%{customdata[0]}</b><br>Mean Over-${roomSize}: %{customdata[1]}<br>Median Vintage: %{customdata[2]}<br>GR: %{customdata[3]}<br>Score: %{customdata[4]}<extra></extra>`,
         hoverlabel      : {align: 'left', font: {family: 'Segoe UI', size: isMobile ? 12 : 15}},
         mode            : 'markers',
         showlegend      : false,
@@ -271,7 +271,7 @@ function renderGuessScatterChart() {
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         xaxis           : {
-            title       : {text: '<b>Over-8</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
+            title       : {text: `<b>Over-${roomSize}</b>`, font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
             tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             gridcolor   : gridColor,
             showgrid    : true,
@@ -325,7 +325,7 @@ if (document.getElementById('plotlyListChart') && typeof arrowData !== 'undefine
             y           : d.y_start,
             size        : d.rig_rate,
             color       : d.grid_grs || d.rig_gr, 
-            hoverText   : `<b>${d.name}</b><br>Rig Over-8: ${d.x_start.toFixed(2)}<br>Rig Vintage: ${d.seasonal_vintage_start}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
+            hoverText   : `<b>${d.name}</b><br>Rig Over-${roomSize}: ${d.x_start.toFixed(2)}<br>Rig Vintage: ${d.seasonal_vintage_start}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
         })),
 
         "HIT": arrowData.map(d => ({
@@ -335,7 +335,7 @@ if (document.getElementById('plotlyListChart') && typeof arrowData !== 'undefine
             y           : d.y_hit,
             size        : d.rig_rate, 
             color       : d.grid_grs || d.rig_gr, 
-            hoverText   : `<b>${d.name}</b><br>Hit Rig Over-8: ${(d.x_hit !== undefined ? d.x_hit : d.x_end).toFixed(2)}<br>Hit Rig Vintage: ${d.seasonal_vintage || d.seasonal_vintage_end}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
+            hoverText   : `<b>${d.name}</b><br>Hit Rig Over-${roomSize}: ${(d.x_hit !== undefined ? d.x_hit : d.x_end).toFixed(2)}<br>Hit Rig Vintage: ${d.seasonal_vintage || d.seasonal_vintage_end}<br>Rig Rate: ${(d.grid_rate !== undefined ? d.grid_rate : d.rig_rate).toFixed(2)}<br>Rig GR: ${d.rig_gr.toFixed(2)}<extra></extra>`
         }))
     };
 }
@@ -405,7 +405,7 @@ function renderListChart() {
         paper_bgcolor   : paperBg,
         plot_bgcolor    : plotBg,
         xaxis           : {
-            title       : {text: '<b>Over-8</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
+            title       : {text: `<b>Over-${roomSize}</b>`, font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, pad: 5},
             tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'},
             gridcolor   : gridColor,
             showgrid    : true,

@@ -36,14 +36,18 @@ def create_player_png(
     avg_rank    = np.mean(valid_elos) if valid_elos else 1.0
     df, mask    = compute_player_rows(analyzer, elo_map, apps, exp_map, base_exp, new_players, watched, active, t_labels, avg_rank)
     df_png      = df.copy()
+    rs          = analyzer.room_size
+    mean_over   = f"Mean Over-{rs}"
+    rig_over    = f"Rig Over-{rs}"
+    over_delta  = f"Over-{rs} Δ"
 
     if "Elo"                    in df_png.columns: df_png["Elo"]                    = pd.to_numeric(df_png["Elo"],                  errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
     if "UF"                     in df_png.columns: df_png["UF"]                     = pd.to_numeric(df_png["UF"],                   errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
     if "Total Score"            in df_png.columns: df_png["Total Score"]            = pd.to_numeric(df_png["Total Score"],          errors = "coerce").map(lambda x: f"{round(x)}"  if pd.notnull(x) else "N/A")
     if "Median Time"            in df_png.columns: df_png["Median Time"]            = pd.to_numeric(df_png["Median Time"],          errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
-    if "Mean Over-8"            in df_png.columns: df_png["Mean Over-8"]            = pd.to_numeric(df_png["Mean Over-8"],          errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
-    if "Rig Over-8"             in df_png.columns: df_png["Rig Over-8"]             = pd.to_numeric(df_png["Rig Over-8"],           errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
-    if "Over-8 Δ"               in df_png.columns: df_png["Over-8 Δ"]               = pd.to_numeric(df_png["Over-8 Δ"],             errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
+    if mean_over                in df_png.columns: df_png[mean_over]                = pd.to_numeric(df_png[mean_over],              errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
+    if rig_over                 in df_png.columns: df_png[rig_over]                 = pd.to_numeric(df_png[rig_over],               errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
+    if over_delta               in df_png.columns: df_png[over_delta]               = pd.to_numeric(df_png[over_delta],             errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
     if "Mean Difficulty Hit"    in df_png.columns: df_png["Mean Difficulty Hit"]    = pd.to_numeric(df_png["Mean Difficulty Hit"],  errors = "coerce").map(lambda x: f"{x:.2f}"     if pd.notnull(x) else "N/A")
 
     pct_cols    = (["GR"] + [t_labels[t] for t in active] + (["Rig Rate", "Solo Rig Rate", "Rig Surplus", "Rig GR", "Off GR"] if watched else []) + ["Chant GR"])
@@ -80,10 +84,12 @@ def create_team_png(analyzer, assigns: dict, t1_lookup: dict, path: Path):
     if "Win Record" in df_png.columns and ((df_png["Win Record"].astype(str) == "0-0-0").all() or (df_png["Win Record"].astype(str) == "0-0").all()): df_png = df_png.drop(columns=["Win Record"])
     watched_valid = analyzer.missing_list_count <= 5
 
+    rs = analyzer.room_size
+
     if not watched_valid:
         df_png      = df_png.drop(columns=["Rig Synergy", "Off Synergy", "Shared Rigs"], errors="ignore")
-        num_cols    = ["Mean Elo", "Mean GR", "Mean Over-8"]
-    else: num_cols  = ["Mean Elo", "Mean GR", "Mean Over-8", "Rig Synergy", "Off Synergy", "Shared Rigs"]
+        num_cols    = ["Mean Elo", "Mean GR", f"Mean Over-{rs}"]
+    else: num_cols  = ["Mean Elo", "Mean GR", f"Mean Over-{rs}", "Rig Synergy", "Off Synergy", "Shared Rigs"]
 
     for c in num_cols: df_png[c] = pd.to_numeric(df_png[c], errors = "coerce").map(lambda x: f"{x:.2f}" if pd.notnull(x) else "N/A")
     export_png(analyzer, df_png, path, "Team.png", "Team Statistics")
@@ -376,9 +382,9 @@ def create_scatter_png(analyzer, path: Path, list_mode: bool = False, elo_map: d
                 arrowprops              = dict(arrowstyle = "-", color = fg_color, shrinkA = 15)
             )
 
-        ax.set_title    (cfg["title"],  weight = "bold", fontname = "Segoe UI", fontsize = 50, pad      = 15,   color = fg_color)
-        ax.set_xlabel   ("Over-8",      weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5,    color = fg_color)
-        ax.set_ylabel   ("Vintage",     weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5,    color = fg_color)
+        ax.set_title    (cfg["title"],                  weight = "bold", fontname = "Segoe UI", fontsize = 50, pad      = 15,   color = fg_color)
+        ax.set_xlabel   (f"Over-{analyzer.room_size}",  weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5,    color = fg_color)
+        ax.set_ylabel   ("Vintage",                     weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = 5,    color = fg_color)
 
         ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda val, _: str(int(val))))
         plt.setp(ax.get_yticklabels(), rotation = 90, va = "center")
@@ -439,7 +445,10 @@ def create_song_png(analyzer, path: Path):
     fig.patch   .set_facecolor(bg_color)
     ax          .set_facecolor(bg_color)
 
-    cmap_song = mc.LinearSegmentedColormap.from_list("song_cmap", [(0, COLOR_0), (0.375, COLOR_1), (0.625, COLOR_2), (1, COLOR_2)])
+    rs          = analyzer.room_size
+    low_tick    = round(0.375 * rs)
+    high_tick   = rs - low_tick
+    cmap_song   = mc.LinearSegmentedColormap.from_list("song_cmap", [(0, COLOR_0), (low_tick / rs, COLOR_1), (high_tick / rs, COLOR_2), (1, COLOR_2)])
 
     for y_idx in range(num_y):
         for x_idx in range(num_x):
@@ -447,8 +456,8 @@ def create_song_png(analyzer, path: Path):
 
             if count == 0: facecolor = bg_color
             else:
-                avg_over8 = over8_sums[y_idx, x_idx] / count
-                facecolor = cmap_song(avg_over8 / 8.0)
+                avg_over    = over8_sums[y_idx, x_idx] / count
+                facecolor   = cmap_song(avg_over / float(rs))
 
             rect = plt.Rectangle((x_idx, y_idx), 1, 1, facecolor = facecolor, edgecolor = "none")
             ax.add_patch(rect)
@@ -491,14 +500,15 @@ def create_song_png(analyzer, path: Path):
     for spine in ax.spines.values(): spine.set_edgecolor(fg_color)
     ax.grid(False)
 
-    norm    = mc.Normalize(vmin = 0.0, vmax = 8.0)
+    norm    = mc.Normalize(vmin = 0.0, vmax = float(rs))
     sm      = plt.cm.ScalarMappable(cmap = cmap_song, norm = norm)
 
     sm.set_array([])
 
-    cbar = fig.colorbar(sm, ax = ax, pad = 0.005, aspect = 40, ticks = [0, 3, 5, 8])
-    cbar.set_label("Over-8", weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = -12.5, color = fg_color)
-    cbar.ax.set_yticklabels(["0", "3", "5", "8"])
+    cbar_ticks = [0, low_tick, high_tick, rs]
+    cbar = fig.colorbar(sm, ax = ax, pad = 0.005, aspect = 40, ticks = cbar_ticks)
+    cbar.set_label(f"Over-{rs}", weight = "bold", fontname = "Segoe UI", fontsize = 25, labelpad = -12.5, color = fg_color)
+    cbar.ax.set_yticklabels([str(t) for t in cbar_ticks])
     cbar.ax.tick_params(labelsize = 20, length = 0, colors = fg_color)
     cbar.outline.set_edgecolor(fg_color)
 
@@ -517,22 +527,25 @@ def export_png(analyzer, df: pd.DataFrame, path: Path, fname: str, title: str, m
 
     if cols_to_drop: df = df.drop(columns = cols_to_drop)
 
+    rs      = analyzer.room_size
+    rev_cnt = rs - 1
+
     desc = [
         "Elo", "GR", "GR Δ", "GR Score",
         "UF", "UF Δ", "UF Score", "Total Score",
-        "1/8s", "2/8s", "Lives Taken", "Lives Saved",
+        f"1/{rs}s", f"2/{rs}s", "Lives Taken", "Lives Saved",
         "OP GR", "OP Δ", "ED GR", "ED Δ", "IN GR", "IN Δ",
         "Rigs", "Rig Rate", "Rig Rate Δ",
         "Solo Rigs", "Solo Rig Rate",
-        "Over-8 Δ", "Rig GR", "Rig Δ",
+        f"Over-{rs} Δ", "Rig GR", "Rig Δ",
         "Off GR", "Off Δ", "Rig Surplus",
         "Median Vintage Hit", "Chant GR",
-        "Mean Elo", "Mean GR", "Total 1/8s", "Rig Synergy",
+        "Mean Elo", "Mean GR", f"Total 1/{rs}s", "Rig Synergy",
         "Off Synergy", "Shared Rigs", "Win Record"
     ]
 
-    asc     = ["7/8s", "Median Time", "Mean Over-8", "Rig Over-8", "Mean Difficulty Hit"]
-    rest    = ["1/8s", "2/8s", "7/8s", "Lives Taken", "Lives Saved", "Rigs"]
+    asc     = [f"{rev_cnt}/{rs}s", "Median Time", f"Mean Over-{rs}", f"Rig Over-{rs}", "Mean Difficulty Hit"]
+    rest    = [f"1/{rs}s", f"2/{rs}s", f"{rev_cnt}/{rs}s", "Lives Taken", "Lives Saved", "Rigs"]
     stats   = {}
     elo_col = "Elo" if "Elo" in df.columns else "Mean Elo" if "Mean Elo" in df.columns else None
     elo_ser = pd.to_numeric(df[elo_col], errors = "coerce").fillna(0.0) if elo_col else pd.Series(0.0, index = df.index)
@@ -608,7 +621,7 @@ def export_png(analyzer, df: pd.DataFrame, path: Path, fname: str, title: str, m
         gv_series   = pd.to_numeric(df["GR"].astype(str).str.replace("%", ""), errors = "coerce")
         borders     = get_threshold_borders(analyzer, gv_series)
 
-    col_borders = {"Player", "Total Score", "Mean Over-8", "Lives Saved", "IN Δ", "Rig Rate Δ", "Solo Rig Rate", "Over-8 Δ", "Rig Surplus", "Median Vintage Hit", "Metric", "Value", "Team Leader"}
+    col_borders = {"Player", "Total Score", f"Mean Over-{rs}", "Lives Saved", "IN Δ", "Rig Rate Δ", "Solo Rig Rate", f"Over-{rs} Δ", "Rig Surplus", "Median Vintage Hit", "Metric", "Value", "Team Leader"}
 
     if "Total Score"    not in df.columns : col_borders.add("GR Score") if "GR Score" in df.columns else col_borders.add("GR")
     if "IN Δ"           not in df.columns : col_borders.add("IN GR")

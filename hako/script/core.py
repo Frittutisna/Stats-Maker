@@ -26,6 +26,9 @@ class TourAnalyzer:
         self.script_dir     = Path(__file__).parent.parent.absolute()
         self.tour_dir       = self.script_dir / DIR_TOURS / self.tour_id
         self.browser_path   = find_browser()
+        self.team_size      = 4
+        self.room_size      = 8
+        self.tiers          = ["1", "2", "3", "4"]
 
         self.s_part             = defaultdict(int)
         self.c_counts           = defaultdict(int)
@@ -159,10 +162,12 @@ class TourAnalyzer:
             all_known,
             sub_candidates_raw,
             original_players_display,
+            detected_team_size,
         ) = load_team_data(self.tour_dir, all_known, self.id_database, self.subbed_players_set, self.main_roster_names)
 
         self.missing_list_count = 0
         self.tour_types         = set()
+        max_room_players        = 0
 
         for path in self.json_paths:
             with open(path, encoding = "utf-8") as f: data = json.load(f)
@@ -170,12 +175,28 @@ class TourAnalyzer:
             songs = data.get("songs", [])
             if not songs: continue
 
+            file_players = set()
+
             for song in songs:
                 st = song.get("songInfo", {}).get("type")
 
                 if st in [1, 2, 3]                  : self.tour_types.add(st)
                 if not song.get("listStates", [])   : self.missing_list_count += 1
 
+                for p in song.get("correctGuessPlayers", []):
+                    if      isinstance(p, str)                  : file_players.add(p)
+                    elif    isinstance(p, dict) and "name" in p : file_players.add(p["name"])
+
+                for ls in song.get("listStates", []):
+                    if isinstance(ls, dict) and "name" in ls: file_players.add(ls["name"])
+
+            if len(file_players) > max_room_players: max_room_players = len(file_players)
+
+        if self.use_teams   : self.team_size = detected_team_size
+        else                : self.team_size = max(3, min(5, math.ceil(max_room_players / 2))) if max_room_players > 0 else 4
+
+        self.room_size      = self.team_size * 2
+        self.tiers          = [str(i) for i in range(1, self.team_size + 1)]
         total_jsons         = len(self.json_paths)
         team_count          = len(self.rosters) if self.use_teams else 0
         baseline_initial    = int(total_jsons // (team_count / 2)) if team_count > 0 else 1
@@ -396,9 +417,9 @@ class TourAnalyzer:
                     team_roster     = self.rosters[tid]
                     present_in_team = {p for p in raw_f_players if p.lower() in self.assignments and self.assignments[p.lower()][0] == tid}
 
-                    if len(present_in_team) < 4:
+                    if len(present_in_team) < self.team_size:
                         missing_candidates  = list(team_roster - present_in_team)
-                        needed_count        = 4 - len(present_in_team)
+                        needed_count        = self.team_size - len(present_in_team)
 
                         if len(missing_candidates) > needed_count:
                             dialog = AskPlayerSelectionDialog(None, f"Ambiguous 0/0 Player in {path.name}", f"Which player is missing/playing for Team {self.t1_lookup.get(tid, tid)} in {path.name}?", sorted(missing_candidates))
@@ -467,7 +488,7 @@ class TourAnalyzer:
                 self.all_diff   .append(safe_diff)
                 self.song_data  .append({"vintage": yr if yr is not None else 0, "difficulty": safe_diff, "correct_count": int(len(correct))})
 
-                song_line_hover = f"{anime_name} {type_fmt}: {song_name} by {artist_name} ({vint_pretty}/{safe_diff:.2f}: {len(correct)}/8)"
+                song_line_hover = f"{anime_name} {type_fmt}: {song_name} by {artist_name} ({vint_pretty}/{safe_diff:.2f}: {len(correct)}/{self.room_size})"
 
                 if isinstance(si.get("animeGenre"), list): self.genre_c .update(si.get("animeGenre"))
                 if isinstance(si.get("animeTags"),  list): self.tag_c   .update([t for t in si.get("animeTags") if t not in EXCLUDED_TAGS])
@@ -485,22 +506,25 @@ class TourAnalyzer:
 
                     self.matrix_song_details[f"{x_idx_v}-{y_idx_v}"].append(song_line_hover)
 
-                if len(correct) == 0: self.tour_song_details["Total 0/8s"].append(song_line)
+                rs      = self.room_size
+                rev_cnt = rs - 1
+
+                if len(correct) == 0: self.tour_song_details[f"Total 0/{rs}s"].append(song_line)
 
                 elif len(correct) == 1:
                     sw_v = list(correct)[0]
-                    self.tour_song_details["Total 1/8s"].append(f"{song_line} ({sw_v})")
-                    if sw_v.lower() in self.assignments: self.team_song_details[self.assignments[sw_v.lower()][0]]["Total 1/8s"].append(f"{song_line} ({sw_v})")
+                    self.tour_song_details[f"Total 1/{rs}s"].append(f"{song_line} ({sw_v})")
+                    if sw_v.lower() in self.assignments: self.team_song_details[self.assignments[sw_v.lower()][0]][f"Total 1/{rs}s"].append(f"{song_line} ({sw_v})")
 
                 elif len(correct) == 2:
                     p_list_v = list(correct)
-                    self.tour_song_details["Total 2/8s"].append(f"{song_line} ({p_list_v[0]}/{p_list_v[1]})")
+                    self.tour_song_details[f"Total 2/{rs}s"].append(f"{song_line} ({p_list_v[0]}/{p_list_v[1]})")
 
                 elif apply_rev and len(final_members - correct) == 1:
                     missing_player_v = list(final_members - correct)[0]
-                    self.tour_song_details["Total 7/8s"].append(f"{song_line} ({missing_player_v})")
+                    self.tour_song_details[f"Total {rev_cnt}/{rs}s"].append(f"{song_line} ({missing_player_v})")
 
-                elif len(final_members - correct) == 0: self.tour_song_details["Total 8/8s"].append(song_line)
+                elif len(final_members - correct) == 0: self.tour_song_details[f"Total {rs}/{rs}s"].append(song_line)
 
                 if amt_correct == 0:
                     for name in final_members: self.p_zero_e[name] += 1
@@ -530,25 +554,25 @@ class TourAnalyzer:
                                 if len(c_my_team) == 0 and len(c_opp_team) > 0: self.p_zero_x_rigs[r_name] += 1
 
                 for sw_v in active_correct:
-                    if amt_correct == 1: self.player_song_details[sw_v]["1/8s"].append(song_line)
+                    if amt_correct == 1: self.player_song_details[sw_v][f"1/{rs}s"].append(song_line)
 
                     elif amt_correct == 2:
                         opp_player_v    = (list(active_correct)[1] if sw_v.casefold() == list(active_correct)[0].casefold() and len(active_correct) > 1 else list(active_correct)[0])
                         t_sw_v          = self.assignments.get(sw_v         .lower(), (None,))[0] if self.use_teams else None
                         t_opp_v         = self.assignments.get(opp_player_v .lower(), (None,))[0] if self.use_teams else None
 
-                        if t_sw_v is not None and t_opp_v is not None and t_sw_v == t_opp_v : self.player_song_details[sw_v]["2/8s"].append(f"{song_line} (covered by {opp_player_v})")
-                        else                                                                : self.player_song_details[sw_v]["2/8s"].append(f"{song_line} (blocked by {opp_player_v})")
+                        if t_sw_v is not None and t_opp_v is not None and t_sw_v == t_opp_v : self.player_song_details[sw_v][f"2/{rs}s"].append(f"{song_line} (covered by {opp_player_v})")
+                        else                                                                : self.player_song_details[sw_v][f"2/{rs}s"].append(f"{song_line} (blocked by {opp_player_v})")
 
                     if safe_diff > 0    : self.p_hit_diff[sw_v].append(safe_diff)
                     if yr is not None   : self.p_hit_vint[sw_v].append(extract_year(si.get("vintage")))
 
-                if amt_correct <= 3:
+                if amt_correct <= self.team_size - 1:
                     for sw_v in active_correct: self.p_three_or_below[sw_v] += 1
 
                 if apply_rev and len(final_members - correct) == 1:
                     missing_player_v = list(final_members - correct)[0]
-                    self.player_song_details[missing_player_v]["7/8s"].append(song_line)
+                    self.player_song_details[missing_player_v][f"{rev_cnt}/{rs}s"].append(song_line)
 
                 if isinstance(si.get("animeGenre"), list):
                     for gen in si.get("animeGenre"): self.tour_song_details[f"Genre: {gen}"].append(song_line)
@@ -607,10 +631,10 @@ class TourAnalyzer:
                             s_v = sorted(list(active_correct - {n_v}))
                             sC_v = len(s_v)
                             tag_v = (
-                                "(0/8)"
+                                f"(0/{rs})"
                                 if sC_v == 0 else f"(stolen by {s_v[0]})"
                                 if sC_v == 1 else f"(stolen by {s_v[0]}/{s_v[1]})"
-                                if sC_v == 2 else f"({amt_correct}/8)"
+                                if sC_v == 2 else f"({amt_correct}/{rs})"
                             )
 
                             if n_v in active_correct and amt_correct == 1   : self.player_song_details[n_v]["Solo Rig Conversions"].append(f"✓ {song_line}")
@@ -623,17 +647,17 @@ class TourAnalyzer:
                         tA, tB = t_list[0], t_list[1]
                         cA, cB = correct & self.rosters[tA], correct & self.rosters[tB]
 
-                        if len(cA) == 4 and not cB:
+                        if len(cA) == self.team_size and not cB:
                             self.t_sweeps[tA]           += 1
                             self.global_stats["sweeps"] += 1
 
-                        if len(cB) == 4 and not cA:
+                        if len(cB) == self.team_size and not cA:
                             self.t_sweeps[tB]           += 1
                             self.global_stats["sweeps"] += 1
 
-                        if (len(cA & final_members) == 4 and not (cB & final_members)) or (
-                            len(cB & final_members) == 4 and not (cA & final_members)): 
-                            self.tour_song_details["Total 4-0s"].append(song_line)
+                        if (len(cA & final_members) == self.team_size and not (cB & final_members)) or (
+                            len(cB & final_members) == self.team_size and not (cA & final_members)): 
+                            self.tour_song_details[f"Total {self.team_size}-0s"].append(song_line)
 
                         for cur, opp in [(tA, tB), (tB, tA)]:
                             cC, oC = correct & self.rosters[cur], correct & self.rosters[opp]
@@ -652,7 +676,7 @@ class TourAnalyzer:
                                 for p_v in cC_v: self.player_song_details[p_v]["Lives Taken"].append(f"{song_line} (from Team {oL_v})")
 
                             if len(cC_v) == 1 and len(oC_v) > 0:
-                                oP_v = sorted(list(oC_v), key=lambda x: self.assignments.get(x.lower(), (None, "5"))[1])
+                                oP_v = sorted(list(oC_v), key=lambda x: self.assignments.get(x.lower(), (None, str(self.team_size + 1)))[1])
 
                                 opp_tag_v = (
                                     f"(from {oP_v[0]} in Team {oL_v})"
@@ -668,13 +692,13 @@ class TourAnalyzer:
                         ros     = self.rosters[tid]
                         c_on_t  = correct & ros
 
-                        self.t_c_ps[tid].append(len(c_on_t) / 4.0)
+                        self.t_c_ps[tid].append(len(c_on_t) / float(self.team_size))
                         if yr is not None: self.t_vint[tid].append(yr)
 
                         if s_riggers & ros:
-                            self.t_on_syn       [tid].append(len(c_on_t)                / 4.0)
-                            self.t_sh_rig       [tid].append((len(s_riggers & ros) - 1) / 3.0)
-                        else: self.t_off_syn    [tid].append(len(c_on_t)                / 4.0)
+                            self.t_on_syn       [tid].append(len(c_on_t)                / float(self.team_size))
+                            self.t_sh_rig       [tid].append((len(s_riggers & ros) - 1) / float(max(1, self.team_size - 1)))
+                        else: self.t_off_syn    [tid].append(len(c_on_t)                / float(self.team_size))
 
                 if len(final_members - correct) == 0: self.global_stats["fulls"] += 1
 
@@ -701,9 +725,10 @@ class TourAnalyzer:
 
                 amtcorrect = len(correct)
 
-                if amtcorrect > 0:
-                    teamsize    = 4
-                    uf_song     = sum(math.comb(2 * teamsize - (i + 2), amtcorrect - 1) / math.comb(2 * teamsize - 1, amtcorrect - 1) for i in range(teamsize)) / teamsize
+                if 0 < amtcorrect <= self.room_size:
+                    teamsize    = self.team_size
+                    denom       = math.comb(2 * teamsize - 1, amtcorrect - 1)
+                    uf_song     = sum(math.comb(2 * teamsize - (i + 2), amtcorrect - 1) / denom for i in range(teamsize)) / teamsize if denom else 0.0
 
                     for name in final_members:
                         if name in correct: self.p_usefulness_sum[name] += uf_song
@@ -757,7 +782,7 @@ class TourAnalyzer:
                     cA      = {self.assignments[p.lower()][1]: p for p in raw_f_players if p.lower() in self.assignments and self.assignments[p.lower()][0] == tA}
                     cB      = {self.assignments[p.lower()][1]: p for p in raw_f_players if p.lower() in self.assignments and self.assignments[p.lower()][0] == tB}
 
-                    for tr in ["1", "2", "3", "4"]:
+                    for tr in self.tiers:
                         pA, pB = cA.get(tr), cB.get(tr)
 
                         if pA and pB:
@@ -949,7 +974,7 @@ class TourAnalyzer:
                 cor = self.c_counts[name]
                 gr  = (cor / tot * 100) if tot else 0.0
 
-                uf_val      = (self.p_usefulness_sum    [name] * avg_rank * 8) / tot    if tot else 0.0
+                uf_val      = (self.p_usefulness_sum    [name] * avg_rank * self.room_size) / tot    if tot else 0.0
                 erigs       = self.e_counts             [name]
                 got_78      = self.p_rev_e              [name]
                 avg_8       = (self.p_overs_sum         [name] / cor)                   if cor else ""
@@ -1079,7 +1104,7 @@ class TourAnalyzer:
                             for ls_item in s.get("listStates", []):
                                 if      isinstance(ls_item, dict) and "name" in ls_item : raw_match_players.add(ls_item["name"])
 
-                    active_players_set  = raw_match_players if raw_match_players else set(list(self.s_part.keys())[:8])
+                    active_players_set  = raw_match_players if raw_match_players else set(list(self.s_part.keys())[:self.room_size])
                     english_arr         = [safe_get     (s, "songInfo", "animeNames",   "english")      for s in songs]
                     romaji_arr          = [safe_get     (s, "songInfo", "animeNames",   "romaji")       for s in songs]
                     artist_arr          = [safe_get     (s, "songInfo", "artist")                       for s in songs]

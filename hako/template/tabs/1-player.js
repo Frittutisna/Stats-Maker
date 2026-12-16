@@ -5,43 +5,43 @@ let globalMetricHighlights  = {};
 const playerHeadersMasterConfig = [
     {id: "player",              name: "Player",                 ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "text",           locked: true},
     {id: "team",                name: "Team",                   ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "categorical",    subOptions: []},
-    {id: "tier",                name: "Tier",                   ascMetric: true,    teamReq: true,  watchedReq: false,  def: false, type: "categorical",    subOptions: ["1", "2", "3", "4"]},
-    {id: "elo",                 name: "Elo",                    ascMetric: false,   teamReq: true,  watchedReq: false,  def: true,  type: "range",          min: -10,   max: 200,   step: 1},
-    {id: "guessrate",           name: "GR",                     ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "guessratedelta",      name: "GR Δ",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: -100,  max: 100,   step: 1},
-    {id: "grscore",             name: "GR Score",               ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,     max: 50,    step: 1},
-    {id: "uf",                  name: "UF",                     ascMetric: false,   teamReq: true,  watchedReq: false,  def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "ufdelta",             name: "UF Δ",                   ascMetric: false,   teamReq: true,  watchedReq: false,  def: true,  type: "range",          min: -100,  max: 100,   step: 1},
-    {id: "ufscore",             name: "UF Score",               ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "range",          min: 0,     max: 50,    step: 1},
-    {id: "totalscore",          name: "Total Score",            ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "18s",                 name: "1/8s",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "28s",                 name: "2/8s",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "78s",                 name: "7/8s",                   ascMetric: true,    teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "meanover8",           name: "Mean Over-8",            ascMetric: true,    teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,     max: 8,     step: 0.01},
-    {id: "livestaken",          name: "Lives Taken",            ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "livessaved",          name: "Lives Saved",            ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "opguessrate",         name: "OP GR",                  ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "opdelta",             name: "OP Δ",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: -100,  max: 100,   step: 1},
-    {id: "edguessrate",         name: "ED GR",                  ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "eddelta",             name: "ED Δ",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: -100,  max: 100,   step: 1},
-    {id: "inguessrate",         name: "IN GR",                  ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "indelta",             name: "IN Δ",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: -100,  max: 100,   step: 1},
-    {id: "rigs",                name: "Rigs",                   ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "rigrate",             name: "Rig Rate",               ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "rigratedelta",        name: "Rig Rate Δ",             ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: -100,  max: 100,   step: 1},
-    {id: "solorigs",            name: "Solo Rigs",              ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "solorigrate",         name: "Solo Rig Rate",          ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "rigover8",            name: "Rig Over-8",             ascMetric: true,    teamReq: false, watchedReq: true,   def: false, type: "range",          min: 0,     max: 8,     step: 0.01},
-    {id: "over8delta",          name: "Over-8 Δ",               ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: -8,    max: 8,     step: 1},
-    {id: "rigguessrate",        name: "Rig GR",                 ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "rigdelta",            name: "Rig Δ",                  ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: -100,  max: 100,   step: 1},
-    {id: "offguessrate",        name: "Off GR",                 ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: 0,     max: 100,   step: 1},
-    {id: "offdelta",            name: "Off Δ",                  ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: -100,  max: 100,   step: 1},
-    {id: "rigsurplus",          name: "Rig Surplus",            ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: -1000, max: 100,   step: 0.01},
-    {id: "meandifficultyhit",   name: "Mean Difficulty Hit",    ascMetric: true,    teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,     max: 100,   step: 0.01},
-    {id: "medianvintagehit",    name: "Median Vintage Hit",     ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: 1900,  max: 2026,  step: 1},
-    {id: "mediantime",          name: "Median Time",            ascMetric: true,    teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,     max: 20,    step: 0.01},
-    {id: "chantguessrate",      name: "Chant GR",               ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,     max: 100,   step: 1}
+    {id: "tier",                name: "Tier",                   ascMetric: true,    teamReq: true,  watchedReq: false,  def: false, type: "categorical",    subOptions: allTiers},
+    {id: "elo",                 name: "Elo",                    ascMetric: false,   teamReq: true,  watchedReq: false,  def: true,  type: "range",          min: -10,       max: 200,       step: 1},
+    {id: "guessrate",           name: "GR",                     ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "guessratedelta",      name: "GR Δ",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: -100,      max: 100,       step: 1},
+    {id: "grscore",             name: "GR Score",               ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,         max: 50,        step: 1},
+    {id: "uf",                  name: "UF",                     ascMetric: false,   teamReq: true,  watchedReq: false,  def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "ufdelta",             name: "UF Δ",                   ascMetric: false,   teamReq: true,  watchedReq: false,  def: true,  type: "range",          min: -100,      max: 100,       step: 1},
+    {id: "ufscore",             name: "UF Score",               ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "range",          min: 0,         max: 50,        step: 1},
+    {id: "totalscore",          name: "Total Score",            ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "18s",                 name: soloColName,              ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "28s",                 name: doubleColName,            ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "78s",                 name: revColName,               ascMetric: true,    teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "meanover8",           name: meanOverName,             ascMetric: true,    teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,         max: roomSize,  step: 0.01},
+    {id: "livestaken",          name: "Lives Taken",            ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "livessaved",          name: "Lives Saved",            ascMetric: false,   teamReq: true,  watchedReq: false,  def: false, type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "opguessrate",         name: "OP GR",                  ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "opdelta",             name: "OP Δ",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: -100,      max: 100,       step: 1},
+    {id: "edguessrate",         name: "ED GR",                  ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "eddelta",             name: "ED Δ",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: -100,      max: 100,       step: 1},
+    {id: "inguessrate",         name: "IN GR",                  ascMetric: false,   teamReq: false, watchedReq: false,  def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "indelta",             name: "IN Δ",                   ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: -100,      max: 100,       step: 1},
+    {id: "rigs",                name: "Rigs",                   ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "rigrate",             name: "Rig Rate",               ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "rigratedelta",        name: "Rig Rate Δ",             ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: -100,      max: 100,       step: 1},
+    {id: "solorigs",            name: "Solo Rigs",              ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "solorigrate",         name: "Solo Rig Rate",          ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "rigover8",            name: rigOverName,              ascMetric: true,    teamReq: false, watchedReq: true,   def: false, type: "range",          min: 0,         max: roomSize,  step: 0.01},
+    {id: "over8delta",          name: overDeltaName,            ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: -roomSize, max: roomSize,  step: 1},
+    {id: "rigguessrate",        name: "Rig GR",                 ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "rigdelta",            name: "Rig Δ",                  ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: -100,      max: 100,       step: 1},
+    {id: "offguessrate",        name: "Off GR",                 ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: 0,         max: 100,       step: 1},
+    {id: "offdelta",            name: "Off Δ",                  ascMetric: false,   teamReq: false, watchedReq: true,   def: true,  type: "range",          min: -100,      max: 100,       step: 1},
+    {id: "rigsurplus",          name: "Rig Surplus",            ascMetric: false,   teamReq: false, watchedReq: true,   def: false, type: "range",          min: -1000,     max: 100,       step: 0.01},
+    {id: "meandifficultyhit",   name: "Mean Difficulty Hit",    ascMetric: true,    teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,         max: 100,       step: 0.01},
+    {id: "medianvintagehit",    name: "Median Vintage Hit",     ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: 1900,      max: 2026,      step: 1},
+    {id: "mediantime",          name: "Median Time",            ascMetric: true,    teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,         max: 20,        step: 0.01},
+    {id: "chantguessrate",      name: "Chant GR",               ascMetric: false,   teamReq: false, watchedReq: false,  def: false, type: "range",          min: 0,         max: 100,       step: 1}
 ];
 
 let activePlayerHeadersConfig = playerHeadersMasterConfig.filter(col => {
@@ -423,19 +423,31 @@ function cacheGlobalHighlights() {
 
 function evaluatePlayerConstraint(playerRow, key, operator, value) {
     const aliasMap = {
-        "gr"            : "guessrate",
-        "usefulness"    : "uf",
-        "solos"         : "18s",
-        "doubles"       : "28s",
-        "sevens"        : "78s",
-        "opgr"          : "opguessrate",
-        "edgr"          : "edguessrate",
-        "ingr"          : "inguessrate",
-        "riggr"         : "rigguessrate",
-        "offgr"         : "offguessrate",
-        "difficulty"    : "meandifficultyhit",
-        "vintage"       : "medianvintagehit",
-        "chantgr"       : "chantguessrate"
+        "gr"                            : "guessrate",
+        "usefulness"                    : "uf",
+        "solos"                         : "18s",
+        "doubles"                       : "28s",
+        "fives"                         : "78s",
+        "sevens"                        : "78s",
+        "nines"                         : "78s",
+        "revs"                          : "78s",
+        [`1/${roomSize}s`]              : "18s",
+        [`2/${roomSize}s`]              : "28s",
+        [`${revCount}/${roomSize}s`]    : "78s",
+        [`1${roomSize}s`]               : "18s",
+        [`2${roomSize}s`]               : "28s",
+        [`${revCount}${roomSize}s`]     : "78s",
+        [`meanover${roomSize}`]         : "meanover8",
+        [`rigover${roomSize}`]          : "rigover8",
+        [`over${roomSize}delta`]        : "over8delta",
+        "opgr"                          : "opguessrate",
+        "edgr"                          : "edguessrate",
+        "ingr"                          : "inguessrate",
+        "riggr"                         : "rigguessrate",
+        "offgr"                         : "offguessrate",
+        "difficulty"                    : "meandifficultyhit",
+        "vintage"                       : "medianvintagehit",
+        "chantgr"                       : "chantguessrate"
     };
 
     const lookupKey     = aliasMap[key] || key;
@@ -641,7 +653,7 @@ function sortAndRenderPlayers() {
                 if (h.name !== "Team" && h.name !== "Tier" && isWorst)  cellStyle += "highlight-worst ";
             }
 
-            let intCols = ["Tier", "GR Score", "UF Score", "Total Score", "1/8s", "2/8s", "7/8s", "Lives Taken", "Lives Saved", "Rigs", "Solo Rigs"];
+            let intCols = ["Tier", "GR Score", "UF Score", "Total Score", soloColName, doubleColName, revColName, "Lives Taken", "Lives Saved", "Rigs", "Solo Rigs"];
             let formattedVal;
 
             if      (displayVal === undefined || displayVal === null || displayVal === "N/A")   formattedVal = "N/A";
@@ -657,9 +669,9 @@ function sortAndRenderPlayers() {
 
             if (parseFloat(displayVal) > 0) {
                 if      (h.name === "GR")               clickHandler = ` onclick="searchPlayerMetricFromTable('correct:${currentPlayerName}')"`;
-                else if (h.name === "1/8s")             clickHandler = ` onclick="searchPlayerMetricFromTable('correct:${currentPlayerName} correct:1')"`;
-                else if (h.name === "2/8s")             clickHandler = ` onclick="searchPlayerMetricFromTable('correct:${currentPlayerName} correct:2')"`;
-                else if (h.name === "7/8s")             clickHandler = ` onclick="searchPlayerMetricFromTable('correct!:${currentPlayerName} correct:7')"`;
+                else if (h.name === soloColName)        clickHandler = ` onclick="searchPlayerMetricFromTable('correct:${currentPlayerName} correct:1')"`;
+                else if (h.name === doubleColName)      clickHandler = ` onclick="searchPlayerMetricFromTable('correct:${currentPlayerName} correct:2')"`;
+                else if (h.name === revColName)         clickHandler = ` onclick="searchPlayerMetricFromTable('correct!:${currentPlayerName} correct:${revCount}')"`;
                 else if (h.name === "Lives Taken")      clickHandler = ` onclick="searchPlayerMetricFromTable('lifetaken:${currentPlayerName}')"`;
                 else if (h.name === "Lives Saved")      clickHandler = ` onclick="searchPlayerMetricFromTable('lifesaved:${currentPlayerName}')"`;
                 else if (h.name === "OP GR")            clickHandler = ` onclick="searchPlayerMetricFromTable('correct:${currentPlayerName} songtype:op')"`;
@@ -756,6 +768,8 @@ function updatePlayerHelpDropdown() {
         `;
     }
 
+    const revAlias = revCount === 5 ? "fives" : (revCount === 9 ? "nines" : "sevens");
+
     dropdown.innerHTML = `
         <p class="font-bold border-b pb-1 mb-1">Guide</p>
         <p class="mb-1 pt-1 text-xs">
@@ -765,12 +779,12 @@ function updatePlayerHelpDropdown() {
             <code class="bg-gray-200 px-1 rounded font-mono text-xs">usefulness</code>, 
             <code class="bg-gray-200 px-1 rounded font-mono text-xs">guess rate</code> with 
             <code class="bg-gray-200 px-1 rounded font-mono text-xs">gr</code>, 
-            <code class="bg-gray-200 px-1 rounded font-mono text-xs">1/8s</code> with 
+            <code class="bg-gray-200 px-1 rounded font-mono text-xs">${soloColName}</code> with 
             <code class="bg-gray-200 px-1 rounded font-mono text-xs">solos</code>, 
-            <code class="bg-gray-200 px-1 rounded font-mono text-xs">2/8s</code> with 
+            <code class="bg-gray-200 px-1 rounded font-mono text-xs">${doubleColName}</code> with 
             <code class="bg-gray-200 px-1 rounded font-mono text-xs">doubles</code>, and 
-            <code class="bg-gray-200 px-1 rounded font-mono text-xs">7/8s</code> with 
-            <code class="bg-gray-200 px-1 rounded font-mono text-xs">sevens</code><br><br>
+            <code class="bg-gray-200 px-1 rounded font-mono text-xs">${revColName}</code> with 
+            <code class="bg-gray-200 px-1 rounded font-mono text-xs">${revAlias}</code><br><br>
             Combine query terms using explicit <code class="bg-gray-200 px-1 rounded font-mono text-xs">and/or</code> keywords<br>
             Group precedence with <code class="bg-gray-200 px-1 rounded font-mono text-xs">(brackets)</code><br>
             Wrap multi-word values in <code class="bg-gray-200 px-1 rounded font-mono text-xs">"double-quotes"</code><br><br>

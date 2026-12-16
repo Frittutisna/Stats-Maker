@@ -78,7 +78,7 @@ for (let i = 0; i < numY; i++) {
                 })
                 .map(s => (s.startsWith('✓') || s.startsWith('✗')) ? s : `• ${s}`);
 
-            rowText.push(`<b>${diffStr}<br>${vintageStr}<br>Over-8: ${val.toFixed(2)}</b>`);
+            rowText.push(`<b>${diffStr}<br>${vintageStr}<br>Over-${roomSize}: ${val.toFixed(2)}</b>`);
 
             annotations.push({
                 x               : j,
@@ -92,13 +92,18 @@ for (let i = 0; i < numY; i++) {
 
         else {
             rowZ.push(null);
-            rowText.push(`<b>${vintageStr}<br>${diffStr}<br>Mean Over-8: N/A</b>`);
+            rowText.push(`<b>${vintageStr}<br>${diffStr}<br>Mean Over-${roomSize}: N/A</b>`);
         }
     }
 
     zValues     .push(rowZ);
     textLabels  .push(rowText);
 }
+
+const songLowTick   = Math.round(0.375 * roomSize);
+const songHighTick  = roomSize - songLowTick;
+const songLowStop   = songLowTick / roomSize;
+const songHighStop  = songHighTick / roomSize;
 
 function getBgColor(val, minZ, maxZ, color0, color1, color2) {
     if (val === null || val === undefined || isNaN(val)) return 'rgba(0, 0, 0, 0)';
@@ -116,16 +121,16 @@ function getBgColor(val, minZ, maxZ, color0, color1, color2) {
     const rgb1 = parseHex(color1);
     const rgb2 = parseHex(color2);
 
-    if (norm <= 0.375) {
-        let t = norm / 0.375;
+    if (norm <= songLowStop) {
+        let t = norm / songLowStop;
 
         r = rgb0[0] + t * (rgb1[0] - rgb0[0]);
         g = rgb0[1] + t * (rgb1[1] - rgb0[1]);
         b = rgb0[2] + t * (rgb1[2] - rgb0[2]);
     }
 
-    else if (norm <= 0.625) {
-        let t = (norm - 0.375) / (0.25);
+    else if (norm <= songHighStop) {
+        let t = (norm - songLowStop) / (songHighStop - songLowStop);
 
         r = rgb1[0] + t * (rgb2[0] - rgb1[0]);
         g = rgb1[1] + t * (rgb2[1] - rgb1[1]);
@@ -137,11 +142,13 @@ function getBgColor(val, minZ, maxZ, color0, color1, color2) {
     return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
 }
 
-const bgColors = zValues.map(row => row.map(val => getBgColor(val, 0, 8, c0, c1, c2)));
+const bgColors = zValues.map(row => row.map(val => getBgColor(val, 0, roomSize, c0, c1, c2)));
 
 function updateSongHelpDropdown() {
     const dropdown = document.getElementById("songGuideDropdown");
     if (!dropdown) return;
+
+    const exVal = (roomSize * 0.7825).toFixed(2);
 
     dropdown.innerHTML = `
         <p class="font-bold pb-1 mb-1 text-sm text-black">Example</p>
@@ -149,8 +156,8 @@ function updateSongHelpDropdown() {
         <p class="text-xs font-normal">
             <b>Difficulty:</b> 25-30<br>
             <b>Vintage:</b> 2015-2020<br>
-            <b>Over-8:</b> 6.26<br>
-            This means that, on average, <b>6.26/8</b> people guessed songs from <b>2015-2020</b> with a difficulty of <b>25-30</b> correctly
+            <b>Over-${roomSize}:</b> ${exVal}<br>
+            This means that, on average, <b>${exVal}/${roomSize}</b> people guessed songs from <b>2015-2020</b> with a difficulty of <b>25-30</b> correctly
         </p>
     `;
 }
@@ -174,12 +181,12 @@ function renderSongHeatmap() {
         text        : textLabels,
         hoverinfo   : 'none',
         type        : 'heatmap',
-        colorscale  : [[0, c0], [0.375, c1], [0.625, c2], [1, c2]],
+        colorscale  : [[0, c0], [songLowStop, c1], [songHighStop, c2], [1, c2]],
         zmin        : 0,
-        zmax        : 8,
+        zmax        : roomSize,
         showscale   : true,
         colorbar    : {
-            title       : {text: '<b>Over-8</b>', font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, side: 'right'},
+            title       : {text: `<b>Over-${roomSize}</b>`, font: {family: 'Segoe UI', size: isMobile ? 14 : 25, color: textColor, weight: 'bold'}, side: 'right'},
             thickness   : isMobile ? 14 : 25,
             len         : 1.0,
             y           : 0.5,
@@ -187,8 +194,8 @@ function renderSongHeatmap() {
             x           : 1,
             xpad        : isMobile ? 2 : -10,
             tickmode    : 'array',
-            tickvals    : [0, 3, 5, 8],
-            ticktext    : ['0', '3', '5', '8'],
+            tickvals    : [0, songLowTick, songHighTick, roomSize],
+            ticktext    : ['0', String(songLowTick), String(songHighTick), String(roomSize)],
             tickfont    : {family: 'Segoe UI', size: isMobile ? 11 : 20, color: textColor, weight: 'bold'}
         }
     }], {

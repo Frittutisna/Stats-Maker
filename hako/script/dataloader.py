@@ -203,10 +203,10 @@ def load_team_data(
     subbed_players_set  : set[str],
     main_roster_names   : set[str],
     alias_url           : str = None
-) -> tuple[bool, dict, dict, dict, defaultdict, set, list, list]:
+) -> tuple[bool, dict, dict, dict, defaultdict, set, list, list, int]:
     codes = tour_dir / TXT_CODE
 
-    if not codes.exists() or os.path.getsize(codes) == 0    : return False, {}, {}, {}, defaultdict(set), all_known, [], list(all_known)
+    if not codes.exists() or os.path.getsize(codes) == 0    : return False, {}, {}, {}, defaultdict(set), all_known, [], list(all_known), 4
     with open(codes, "r", encoding = "utf-8") as f          : lines = [line.strip() for line in f if line.strip()]
 
     has_avg     = any(l.lower().startswith(("average", "avg")) for l in lines)
@@ -227,7 +227,7 @@ def load_team_data(
         if not has_avg  : error_details.append("Missing (Average: Elo) line")
 
         messagebox.showerror("Invalid Code File", "\n".join(error_details))
-        return False, {}, {}, {}, defaultdict(set), all_known, [], list(all_known)
+        return False, {}, {}, {}, defaultdict(set), all_known, [], list(all_known), 4
 
     elo_map         = {}
     assignments     = {}
@@ -302,6 +302,7 @@ def load_team_data(
 
     idx                 = 1
     sub_candidates_raw  = []
+    team_sizes          = []
 
     for line in lines:
         if line.lower().startswith("subs:"):
@@ -320,12 +321,14 @@ def load_team_data(
         mems = re.findall(TEAMS_RE, line.split("|")[0])
         if not mems: continue
 
+        team_sizes.append(len(mems))
+
         p_captain, _    = mems[0]
         c_match         = find_best_match(p_captain)
         ename           = c_match if c_match else p_captain
         t1_lookup[idx]  = ename
 
-        for i, (p_in, _) in enumerate(mems[:4]):
+        for i, (p_in, _) in enumerate(mems):
             tier    = str(i + 1)
             match   = find_best_match(p_in)
 
@@ -356,6 +359,8 @@ def load_team_data(
                     f.write(f"{k}, {v}\n")
                     existing_pairs.add((k_low, v_low))
 
+    team_size = Counter(team_sizes).most_common(1)[0][0] if team_sizes else 4
+
     return (
         True,
         elo_map,
@@ -365,4 +370,5 @@ def load_team_data(
         all_known,
         sub_candidates_raw,
         original_players_display,
+        team_size
     )
