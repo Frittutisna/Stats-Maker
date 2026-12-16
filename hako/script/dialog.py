@@ -276,14 +276,21 @@ class TourMetadataDialog(UnifiedDialog):
         saved_mode          = None
         saved_theme         = None
 
-        if self.tour_dir and (self.tour_dir / TXT_MODE).exists():
+        if self.tour_dir and (self.tour_dir / TXT_CONFIG).exists():
             try:
-                with open(self.tour_dir / TXT_MODE, "r", encoding = "utf-8") as f: saved_mode = f.read().strip()
-            except Exception: pass
+                with open(self.tour_dir / TXT_CONFIG, "r", encoding = "utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line: continue
 
-        if self.tour_dir and (self.tour_dir / TXT_THEME).exists():
-            try:
-                with open(self.tour_dir / TXT_THEME, "r", encoding = "utf-8") as f: saved_theme = f.read().strip()
+                        sep = "=" if "=" in line else ":" if ":" in line else None
+                        if not sep: continue
+
+                        key, val    = [part.strip() for part in line.split(sep, 1)]
+                        key_low     = key.lower()
+
+                        if      key_low == "mode"   : saved_mode    = val
+                        elif    key_low == "theme"  : saved_theme   = val
             except Exception: pass
 
         initial_mode    = saved_mode    if saved_mode   in ["Tour", "Ant"]      else ("Ant" if self.has_ant_creds else "Tour")
@@ -846,8 +853,9 @@ class TourMetadataDialog(UnifiedDialog):
     def on_confirm(self):
         if self.tour_dir:
             try:
-                with open(self.tour_dir / TXT_MODE,     "w", encoding = "utf-8") as f: f.write(self.mode_var    .get())
-                with open(self.tour_dir / TXT_THEME,    "w", encoding = "utf-8") as f: f.write(self.theme_var   .get())
+                cfg_path = self.tour_dir / TXT_CONFIG
+                cfg_path.parent.mkdir(parents = True, exist_ok = True)
+                with open(cfg_path, "w", encoding = "utf-8") as f: f.write(f"mode    = {self.mode_var.get()}\ntheme   ={self.theme_var.get()}\n")
             except Exception: pass
 
         try                 : base_exp = int(self.spin.get())

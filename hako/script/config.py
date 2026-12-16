@@ -31,8 +31,7 @@ THRESH_TIME = 17.5
 THRESH_WTCH = 5
 TXT_ALIAS   = os.path.join("txt", "alias.txt")
 TXT_CODE    = os.path.join("txt", "code.txt")
-TXT_MODE    = os.path.join("txt", "mode.txt")
-TXT_THEME   = os.path.join("txt", "theme.txt")
+TXT_CONFIG  = os.path.join("txt", "config.txt")
 TXT_SUB     = os.path.join("txt", "sub.txt")
 
 ANT_URL_ALIAS   = "https://docs.google.com/spreadsheets/d/1JjI2GaHjAGr6dABR9Mo_mZ0CdKbXrvlKHnIpttr22uo/export?format=csv&gid=0"
